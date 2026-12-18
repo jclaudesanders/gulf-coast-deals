@@ -417,6 +417,90 @@ def clean_description(
 
 # ---------------- Direct Store URL Resolution & Expiration Helpers ----------------
 
+STORE_DOMAINS: Dict[str, tuple[str, ...]] = {
+    "tractor supply": ("tractorsupply.com",),
+    "home depot": ("homedepot.com",),
+    "lowe's": ("lowes.com",),
+    "walmart": ("walmart.com",),
+    "sam's club": ("samsclub.com",),
+    "harbor freight": ("harborfreight.com",),
+    "ace hardware": ("acehardware.com",),
+    "rouses markets": ("rouses.com",),
+    "dollar general": ("dollargeneral.com",),
+    "aldi": ("aldi.us",),
+    "winn-dixie": ("winndixie.com",),
+    "target": ("target.com",),
+    "best buy": ("bestbuy.com",),
+    "academy sports": ("academy.com",),
+    "michaels": ("michaels.com",),
+    "autozone": ("autozone.com",),
+    "o'reilly auto parts": ("oreillyauto.com",),
+    "advance auto parts": ("advanceautoparts.com",),
+    "jcpenney": ("jcpenney.com",),
+    "belk": ("belk.com",),
+    "dick's sporting goods": ("dickssportinggoods.com",),
+    "office depot / officemax": ("officedepot.com", "officemax.com"),
+    "save a lot": ("savealot.com",),
+    "greer's cashsaver": ("greers.com",),
+    "ollie's bargain outlet": ("ollies.us", "ollies.com"),
+    "neco's family market": ("necosfamilymarket.com",),
+    "froogle's": ("froogels.com",),
+    "azure standard": ("azurestandard.com",),
+    # Official restaurant sites for high-signal restaurant deals
+    "chick-fil-a": ("chick-fil-a.com",),
+    "popeyes": ("popeyes.com",),
+    "raising cane's": ("raisingcanes.com",),
+    "wendy's": ("wendys.com",),
+    "mcdonald's": ("mcdonalds.com",),
+    "burger king": ("bk.com",),
+    "taco bell": ("tacobell.com",),
+    "sonic": ("sonicdrivein.com",),
+    "chipotle": ("chipotle.com",),
+    "domino's": ("dominos.com",),
+    "pizza hut": ("pizzahut.com",),
+    "papa johns": ("papajohns.com",),
+    "little caesars": ("littlecaesars.com",),
+    "starbucks": ("starbucks.com",),
+    "dunkin'": ("dunkindonuts.com",),
+    "panera": ("panerabread.com",),
+    "subway": ("subway.com",),
+    "jersey mike's": ("jerseymikes.com",),
+    "firehouse subs": ("firehousesubs.com",),
+    "jimmy john's": ("jimmyjohns.com",),
+    "chili's": ("chilis.com",),
+    "applebee's": ("applebees.com",),
+    "outback steakhouse": ("outback.com",),
+    "texas roadhouse": ("texasroadhouse.com",),
+    "olive garden": ("olivegarden.com",),
+    "wingstop": ("wingstop.com",),
+    "buffalo wild wings": ("buffalowildwings.com",),
+    "zaxby's": ("zaxbys.com",),
+    "panda express": ("pandaexpress.com",),
+    "krispy kreme": ("krispykreme.com",),
+    "dairy queen": ("dairyqueen.com",),
+    "arby's": ("arbys.com",),
+    "whataburger": ("whataburger.com",),
+    "kfc": ("kfc.com",),
+    "ihop": ("ihop.com",),
+}
+
+AGGREGATOR_BLOCKLIST: tuple[str, ...] = (
+    "slickdeals.net",
+    "slickdeals.com",
+    "flipp.com",
+    "wishabi.com",
+    "dealnews.com",
+    "hip2save.com",
+    "krazycouponlady.com",
+    "thekrazycouponlady.com",
+    "bradsdeals.com",
+    "hfqpdb.com",
+    "retailmenot.com",
+    "couponfollow.com",
+    "offers.com",
+    "groupon.com",
+)
+
 STORE_SEARCH_URLS: Dict[str, str] = {
     "tractor supply": "https://www.tractorsupply.com/tsc/search/{query_plus}",
     "home depot": "https://www.homedepot.com/s/{query_path}",
@@ -446,6 +530,41 @@ STORE_SEARCH_URLS: Dict[str, str] = {
     "neco's family market": "https://necosfamilymarket.com/",
     "froogle's": "https://www.froogels.com/",
     "azure standard": "https://www.azurestandard.com/shop/search/{query_plus}",
+    "chick-fil-a": "https://www.chick-fil-a.com/",
+    "popeyes": "https://www.popeyes.com/offers",
+    "raising cane's": "https://www.raisingcanes.com/",
+    "wendy's": "https://www.wendys.com/",
+    "mcdonald's": "https://www.mcdonalds.com/us/en-us/deals.html",
+    "burger king": "https://www.bk.com/offers",
+    "taco bell": "https://www.tacobell.com/",
+    "sonic": "https://www.sonicdrivein.com/deals",
+    "chipotle": "https://www.chipotle.com/",
+    "domino's": "https://www.dominos.com/en/pages/order/coupon",
+    "pizza hut": "https://www.pizzahut.com/deals",
+    "papa johns": "https://www.papajohns.com/order/specials",
+    "little caesars": "https://littlecaesars.com/en-us/deals/",
+    "starbucks": "https://www.starbucks.com/",
+    "dunkin'": "https://www.dunkindonuts.com/",
+    "panera": "https://www.panerabread.com/",
+    "subway": "https://www.subway.com/",
+    "jersey mike's": "https://www.jerseymikes.com/",
+    "firehouse subs": "https://www.firehousesubs.com/",
+    "jimmy john's": "https://www.jimmyjohns.com/",
+    "chili's": "https://www.chilis.com/",
+    "applebee's": "https://www.applebees.com/en/specials",
+    "outback steakhouse": "https://www.outback.com/offers",
+    "texas roadhouse": "https://www.texasroadhouse.com/",
+    "olive garden": "https://www.olivegarden.com/",
+    "wingstop": "https://www.wingstop.com/",
+    "buffalo wild wings": "https://www.buffalowildwings.com/promos/",
+    "zaxby's": "https://www.zaxbys.com/",
+    "panda express": "https://www.pandaexpress.com/",
+    "krispy kreme": "https://www.krispykreme.com/offers",
+    "dairy queen": "https://www.dairyqueen.com/en-us/deals/",
+    "arby's": "https://www.arbys.com/deals/",
+    "whataburger": "https://whataburger.com/",
+    "kfc": "https://www.kfc.com/",
+    "ihop": "https://www.ihop.com/",
 }
 
 _EXPIRED_TEXT_RE = re.compile(
@@ -541,18 +660,66 @@ def build_store_search_url(store: str, item_name: str) -> str:
     )
 
 
-def _extract_clean_http_url(raw: Any) -> str:
+def _host_matches_domain(host: str, domain: str) -> bool:
+    h = host.strip().lower().rstrip(".")
+    d = domain.strip().lower().rstrip(".")
+    return h == d or h.endswith("." + d)
+
+
+def is_aggregator_url(url: Any) -> bool:
+    """Return True if a URL belongs to a deal aggregator, forum, or coupon site."""
+    if not url:
+        return False
+    low = str(url).strip().lower()
+    host = (urlparse(low).hostname or "").lower()
+    if host:
+        return any(_host_matches_domain(host, dom) for dom in AGGREGATOR_BLOCKLIST)
+    return any(dom in low for dom in AGGREGATOR_BLOCKLIST)
+
+
+def url_matches_store_domain(url: Any, store: Optional[str]) -> bool:
+    """Return True ONLY if url's hostname belongs to the official retailer domain for `store`.
+
+    Always rejects deal aggregators (slickdeals.net, flipp.com, wishabi.com,
+    dealnews.com, hip2save.com, krazycouponlady.com, bradsdeals.com, etc.).
+    """
+    if not url:
+        return False
+    parsed = urlparse(str(url).strip())
+    if parsed.scheme.lower() not in ("http", "https"):
+        return False
+    host = (parsed.hostname or "").lower()
+    if not host or "." not in host:
+        return False
+    if any(_host_matches_domain(host, dom) for dom in AGGREGATOR_BLOCKLIST):
+        return False
+    if not store or not store.strip():
+        return True
+    allowed = STORE_DOMAINS.get(store.strip().lower())
+    if not allowed:
+        return True
+    return any(_host_matches_domain(host, dom) for dom in allowed)
+
+
+def _extract_clean_http_url(raw: Any, *, store: Optional[str] = None) -> str:
     if not raw:
         return ""
     text = str(raw).strip().replace(r"\/", "/").strip('"').strip("'")
     if not text.lower().startswith(("http://", "https://")):
         return ""
-    if is_expired_text_or_url(url=text) or is_flipp_or_wishabi_url(text) or is_generic_azure_homepage(text):
+    if (
+        is_expired_text_or_url(url=text)
+        or is_flipp_or_wishabi_url(text)
+        or is_aggregator_url(text)
+        or is_generic_azure_homepage(text)
+    ):
         return ""
     parsed = urlparse(text)
     if parsed.scheme.lower() not in ("http", "https") or not parsed.netloc or "." not in parsed.netloc:
         return ""
     if any(ch.isspace() for ch in text):
+        return ""
+    if store and not url_matches_store_domain(text, store):
         return ""
     return text
 
@@ -564,16 +731,17 @@ def resolve_deal_url(
     *,
     extra_candidates: Optional[Sequence[Any]] = None,
 ) -> str:
-    """Resolve a direct retailer URL, NEVER returning flipp.com or wishabi.com.
+    """Resolve an official retailer URL enforced by STORE_DOMAINS (never aggregators/forums).
 
-    1. Prefer any clean non-Flipp/non-Wishabi/non-expired URL from extra_candidates or raw_url.
-    2. Otherwise, generate a clean direct search URL on the retailer's website.
+    1. Keep a scraped/feed URL ONLY if its hostname matches STORE_DOMAINS[store]
+       (and is not an aggregator, expired link, or bare Azure homepage).
+    2. Otherwise build a clean direct retailer search URL via build_store_search_url().
     """
     candidates: List[Any] = list(extra_candidates or [])
     if raw_url is not None:
         candidates.append(raw_url)
     for cand in candidates:
-        clean = _extract_clean_http_url(cand)
+        clean = _extract_clean_http_url(cand, store=store)
         if clean:
             return clean
     return build_store_search_url(store, item_name)

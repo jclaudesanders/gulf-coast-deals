@@ -349,9 +349,11 @@ def check_and_push_ntfy_alerts(
             break
 
         title, body, priority = format_ntfy_deal_payload(deal)
+        deal_store = str(deal.get("store") or "")
+        deal_title = str(deal.get("title") or "")
         click_target = (
-            sanitize_url(deal.get("url"))
-            or resolve_deal_url(str(deal.get("store") or ""), str(deal.get("title") or ""), deal.get("url"))
+            sanitize_url(deal.get("url"), store=deal_store)
+            or resolve_deal_url(deal_store, deal_title, deal.get("url"))
             or fallback_click_url
         )
         ok, _ = send_ntfy_push(

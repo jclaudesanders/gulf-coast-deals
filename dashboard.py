@@ -23,12 +23,14 @@ from collectors.common import (
     CST_TZ,
     build_store_search_url,
     clean_description,
+    is_aggregator_url,
     is_date_expired_cst,
     is_expired_text_or_url,
     is_flipp_or_wishabi_url,
     is_generic_azure_homepage,
     is_meat_deal,
     resolve_deal_url,
+    url_matches_store_domain,
 )
 from db import DealsDB, PROJECT_ROOT
 
@@ -191,12 +193,13 @@ def is_expired_url(raw_url: Any) -> bool:
     return "/expired/" in str(raw_url).lower()
 
 
-def sanitize_url(raw_url: Any) -> str:
-    """Return a clean direct http(s) retailer URL or '' if invalid/Flipp/Wishabi/expired/non-http.
+def sanitize_url(raw_url: Any, *, store: Optional[str] = None) -> str:
+    """Return a clean official retailer http(s) URL or '' if invalid/aggregator/off-domain/expired.
 
     - Extracts URLs from dicts, JSON strings, or backslash-escaped strings.
-    - Rejects flipp.com and wishabi.com URLs (callers resolve direct store search URLs instead).
-    - Rejects /expired/ URLs and non-http(s) schemes (javascript:, data:, file:, relative).
+    - Rejects deal aggregators/forums (slickdeals.net, flipp.com, wishabi.com, dealnews.com, etc.).
+    - When `store` is supplied, enforces STORE_DOMAINS[store] allowlist strictly.
+    - Rejects /expired/, bare Azure homepage, and non-http(s) schemes (javascript:, data:, file:).
     """
     if raw_url is None:
         return ""
@@ -229,13 +232,20 @@ def sanitize_url(raw_url: Any) -> str:
             return ""
         text = m_http.group(0).rstrip(".,);]}")
 
-    if is_expired_url(text) or is_flipp_or_wishabi_url(text) or is_generic_azure_homepage(text):
+    if (
+        is_expired_url(text)
+        or is_flipp_or_wishabi_url(text)
+        or is_aggregator_url(text)
+        or is_generic_azure_homepage(text)
+    ):
         return ""
 
     parsed = urlparse(text)
     if parsed.scheme.lower() not in ("http", "https"):
         return ""
     if not parsed.netloc or "." not in parsed.netloc or any(ch.isspace() for ch in text):
+        return ""
+    if store and not url_matches_store_domain(text, store):
         return ""
     return text
 
@@ -528,7 +538,7 @@ def render_dashboard_html(
         tags = json.loads(r["tags_json"] or "[]")
         raw_meta = json.loads(r["raw_json"] or "{}")
         raw_url_str = str(r["url"] or "").strip()
-        clean_url = sanitize_url(raw_url_str)
+        clean_url = sanitize_url(raw_url_str, store=store)
 
         cached_cat_entry = category_cache.get(make_category_key(store, raw_title))
         llm_cat = raw_meta.get("llm_category") or (cached_cat_entry["category"] if cached_cat_entry else None)

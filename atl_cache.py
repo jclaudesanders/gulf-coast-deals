@@ -83,6 +83,16 @@ def prune_atl_cache(
             continue
         if entry.get("lowest_price") is None or entry.get("last_price") is None:
             continue
+        # Enforce strict official retailer domain allowlist on loaded/saved cached deal URLs
+        meta = entry.get("meta")
+        if isinstance(meta, dict) and entry.get("source") != "gas" and meta.get("url"):
+            store_name = str(entry.get("store") or "")
+            item_title = str(meta.get("title") or entry.get("item") or "")
+            if store_name:
+                meta = dict(meta)
+                meta["url"] = resolve_deal_url(store_name, item_title, meta.get("url"))
+                entry = dict(entry)
+                entry["meta"] = meta
         cleaned[key] = entry
     return cleaned
 
