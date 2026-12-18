@@ -20,7 +20,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-from collectors.common import fetch_with_retry, load_fixture_file, strip_html
+from collectors.common import fetch_urls_parallel, fetch_with_retry, load_fixture_file, strip_html
 from collectors.flyers import is_today_only_sale
 from db import DealsDB
 
@@ -600,12 +600,10 @@ def collect_rss_deals(
     if fixture_xml is not None:
         raw_entries.extend(parse_rss_xml(fixture_xml))
     else:
-        for feed in feeds:
-            url = feed.get("url")
-            name = feed.get("name", url)
-            if not url:
-                continue
-            res = fetch_with_retry(url, config, logger=logger)
+        valid_feeds = [f for f in feeds if f.get("url")]
+        specs = [{"url": f["url"]} for f in valid_feeds]
+        for feed, res in zip(valid_feeds, fetch_urls_parallel(specs, config, logger=logger)):
+            name = feed.get("name", feed["url"])
             if res.ok:
                 raw_entries.extend(parse_rss_xml(res.text))
             else:
@@ -652,12 +650,10 @@ def collect_rss_deals(
         if fx_rest is not None:
             rest_entries.extend(parse_rss_xml(fx_rest))
         elif fixtures_dir is None:
-            for rfeed in rest_cfg.get("feeds", []):
-                rurl = rfeed.get("url")
-                rname = rfeed.get("name", rurl)
-                if not rurl:
-                    continue
-                res = fetch_with_retry(rurl, config, logger=logger)
+            rfeeds = [rf for rf in rest_cfg.get("feeds", []) if rf.get("url")]
+            rspecs = [{"url": rf["url"]} for rf in rfeeds]
+            for rfeed, res in zip(rfeeds, fetch_urls_parallel(rspecs, config, logger=logger)):
+                rname = rfeed.get("name", rfeed["url"])
                 if res.ok:
                     rest_entries.extend(parse_rss_xml(res.text))
                 else:

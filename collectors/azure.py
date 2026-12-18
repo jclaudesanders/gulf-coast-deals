@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 from urllib.parse import quote_plus
 
-from collectors.common import fetch_with_retry, load_fixture_file, strip_html
+from collectors.common import fetch_urls_parallel, fetch_with_retry, load_fixture_file, strip_html
 from db import DealsDB, PROJECT_ROOT, utc_now_iso
 from importer import match_existing_staple
 from units import calculate_unit_price, parse_pack_size
@@ -208,18 +208,15 @@ def collect_azure_prices(
     if fixture_text is not None:
         products.extend(parse_azure_catalog(fixture_text, source_url="https://www.azurestandard.com/shop"))
     else:
-        # Query only Azure-relevant seeded/configured staples so 100+ auto-populated club staples don't stall HTTP runs
+        # Query only Azure-relevant seeded/configured staples in parallel
         query_staples = [s for s in staples if s.get("azure_query") or s.get("is_seeded")][:15] or staples[:10]
-        for staple in query_staples:
-            query = staple.get("azure_query") or staple["canonical_name"]
-            url = url_tpl.format(query=quote_plus(query))
-            res = fetch_with_retry(url, config, logger=logger)
+        queries = [staple.get("azure_query") or staple["canonical_name"] for staple in query_staples]
+        specs = [{"url": url_tpl.format(query=quote_plus(q))} for q in queries]
+        for query, spec, res in zip(queries, specs, fetch_urls_parallel(specs, config, logger=logger)):
             if res.ok:
-                products.extend(parse_azure_catalog(res.text, source_url=url))
+                products.extend(parse_azure_catalog(res.text, source_url=spec["url"]))
             else:
                 errors.append(f"Azure({query}): {res.error}")
-                if res.status_code in (401, 403) or (res.error and "ConnectionError" in res.error):
-                    break
 
         # Fallback to local data/azure_catalog.csv when site is client-rendered and yields 0 static products
         if not products:

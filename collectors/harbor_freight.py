@@ -15,7 +15,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-from collectors.common import fetch_with_retry, load_fixture_file, strip_html
+from collectors.common import fetch_urls_parallel, fetch_with_retry, load_fixture_file, strip_html
 from db import DealsDB, utc_now_iso
 
 logger = logging.getLogger("gulf_coast_deals.collectors.harbor_freight")
@@ -233,35 +233,45 @@ def collect_harbor_freight(
     errors: List[str] = []
     coupons: List[HFCoupon] = []
 
-    # 1. go.harborfreight.com
+    # Fetch go.harborfreight.com and hfqpdb.com in parallel when live
     go_fixture = load_fixture_file(fixtures_dir, "hf_go_coupons.html")
+    qpdb_fixture = load_fixture_file(fixtures_dir, "hf_hfqpdb.html")
     if go_fixture is not None:
         coupons.extend(parse_go_harborfreight_html(go_fixture))
-    else:
-        for key in ("official_coupons", "official_home"):
-            u = urls.get(key)
-            if not u:
-                continue
-            res = fetch_with_retry(u, config, logger=logger)
-            if res.ok:
-                parsed = parse_go_harborfreight_html(res.text, source_url=u)
-                coupons.extend(parsed)
-                if parsed:
-                    break
-            else:
-                errors.append(f"HF({key}): {res.error}")
-
-    # 2. hfqpdb.com
-    qpdb_fixture = load_fixture_file(fixtures_dir, "hf_hfqpdb.html")
     if qpdb_fixture is not None:
         coupons.extend(parse_hfqpdb_html(qpdb_fixture))
-    elif urls.get("hfqpdb"):
-        u = urls["hfqpdb"]
-        res = fetch_with_retry(u, config, logger=logger)
-        if res.ok:
-            coupons.extend(parse_hfqpdb_html(res.text, source_url=u))
-        else:
-            errors.append(f"HF(hfqpdb): {res.error}")
+
+    if go_fixture is None or qpdb_fixture is None:
+        live_targets: List[tuple[str, str]] = []
+        if go_fixture is None:
+            if urls.get("official_coupons"):
+                live_targets.append(("official_coupons", urls["official_coupons"]))
+            elif urls.get("official_home"):
+                live_targets.append(("official_home", urls["official_home"]))
+        if qpdb_fixture is None and urls.get("hfqpdb"):
+            live_targets.append(("hfqpdb", urls["hfqpdb"]))
+
+        if live_targets:
+            specs = [{"url": u} for _, u in live_targets]
+            go_found = False
+            for (key, u), res in zip(live_targets, fetch_urls_parallel(specs, config, logger=logger)):
+                if res.ok:
+                    if key == "hfqpdb":
+                        coupons.extend(parse_hfqpdb_html(res.text, source_url=u))
+                    else:
+                        parsed = parse_go_harborfreight_html(res.text, source_url=u)
+                        coupons.extend(parsed)
+                        if parsed:
+                            go_found = True
+                else:
+                    errors.append(f"HF({key}): {res.error}")
+            # Fallback to official_home if official_coupons yielded 0 items
+            if go_fixture is None and not go_found and urls.get("official_home") and urls.get("official_coupons"):
+                res_home = fetch_with_retry(urls["official_home"], config, logger=logger)
+                if res_home.ok:
+                    coupons.extend(parse_go_harborfreight_html(res_home.text, source_url=urls["official_home"]))
+                else:
+                    errors.append(f"HF(official_home): {res_home.error}")
 
     saved = 0
     flagged = 0

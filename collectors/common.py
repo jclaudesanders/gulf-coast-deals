@@ -5,14 +5,108 @@ from __future__ import annotations
 import html
 import logging
 import re
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Dict, Optional
+from typing import Any, Dict, List, Optional, Sequence
+from urllib.parse import urlparse
 
 import requests
 
 from db import PROJECT_ROOT
+
+_DOMAIN_LOCKS_GUARD = threading.Lock()
+_DOMAIN_LOCKS: Dict[str, threading.Lock] = {}
+_DOMAIN_LAST_HIT: Dict[str, float] = {}
+
+
+def _throttle_domain(url: str, min_interval: float) -> None:
+    """Enforce a polite per-domain minimum delay across concurrent worker threads."""
+    if min_interval <= 0:
+        return
+    host = (urlparse(url).netloc or "").lower()
+    if not host:
+        return
+    with _DOMAIN_LOCKS_GUARD:
+        lock = _DOMAIN_LOCKS.get(host)
+        if lock is None:
+            lock = threading.Lock()
+            _DOMAIN_LOCKS[host] = lock
+    with lock:
+        now = time.monotonic()
+        last = _DOMAIN_LAST_HIT.get(host, 0.0)
+        wait = min_interval - (now - last)
+        if wait > 0:
+            time.sleep(wait)
+        _DOMAIN_LAST_HIT[host] = time.monotonic()
+
+
+def fetch_urls_parallel(
+    specs: Sequence[Dict[str, Any]],
+    config: Dict[str, Any],
+    *,
+    max_workers: Optional[int] = None,
+    per_domain_delay: Optional[float] = None,
+    logger: Optional[logging.Logger] = None,
+) -> List[FetchResult]:
+    """Fetch multiple URLs concurrently using ThreadPoolExecutor with polite per-domain throttling.
+
+    Each spec dict supports: {"url": str, "params": dict|None, "headers": dict|None}.
+    Returns FetchResult list aligned 1:1 with `specs`.
+    """
+    if not specs:
+        return []
+    http_cfg = config.get("http", {})
+    workers = int(max_workers or http_cfg.get("max_workers", 5))
+    workers = max(1, min(workers, 6, len(specs)))
+    delay = (
+        float(per_domain_delay)
+        if per_domain_delay is not None
+        else float(http_cfg.get("per_domain_delay_seconds", 0.25))
+    )
+
+    if workers == 1 or len(specs) == 1:
+        out: List[FetchResult] = []
+        for spec in specs:
+            url = str(spec["url"])
+            _throttle_domain(url, delay)
+            out.append(
+                fetch_with_retry(
+                    url,
+                    config,
+                    params=spec.get("params"),
+                    headers=spec.get("headers"),
+                    logger=logger,
+                )
+            )
+        return out
+
+    results: List[Optional[FetchResult]] = [None] * len(specs)
+
+    def _worker(idx: int, spec: Dict[str, Any]) -> tuple[int, FetchResult]:
+        url = str(spec["url"])
+        _throttle_domain(url, delay)
+        res = fetch_with_retry(
+            url,
+            config,
+            params=spec.get("params"),
+            headers=spec.get("headers"),
+            logger=logger,
+        )
+        return idx, res
+
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        futures = [pool.submit(_worker, i, s) for i, s in enumerate(specs)]
+        for fut in as_completed(futures):
+            idx, res = fut.result()
+            results[idx] = res
+
+    return [
+        r if r is not None else FetchResult(ok=False, url=str(specs[i]["url"]), error="worker failed")
+        for i, r in enumerate(results)
+    ]
 
 
 @dataclass

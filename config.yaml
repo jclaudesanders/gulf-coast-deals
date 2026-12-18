@@ -47,6 +47,8 @@ http:
   timeout_seconds: 12
   max_retries: 3
   backoff_base_seconds: 1.5
+  max_workers: 5
+  per_domain_delay_seconds: 0.25
   user_agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 
 stores:
@@ -194,8 +196,11 @@ collectors:
     enabled: true
     home_zip: "39560"
     zip_code: "39560"
+    py_gasbuddy_zips: ["39560", "39503"]
+    py_gasbuddy_limit: 15
+    max_price_age_days: 3
     poll_zips: ["39560", "39503", "39540", "39520", "39564"]
-    fuel_types: ["regular", "diesel"]
+    fuel_types: ["regular", "midgrade", "premium", "diesel"]
     station_rewards:
       - match: "Murphy USA"
         cents_off_per_gal: 0.10

@@ -33,10 +33,10 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 from urllib.parse import urljoin
 
-from collectors.common import fetch_with_retry, load_fixture_file, strip_html
+from collectors.common import fetch_urls_parallel, fetch_with_retry, load_fixture_file, strip_html
 from db import DealsDB, PROJECT_ROOT, utc_now_iso
 from importer import detect_brand, match_existing_staple
-from units import calculate_unit_price, parse_pack_size
+from units import calculate_unit_price, parse_flyer_price_expression, parse_pack_size
 
 logger = logging.getLogger("gulf_coast_deals.collectors.flyers")
 
@@ -240,38 +240,40 @@ def dedupe_regional_flyers(items: List[FlyerItem]) -> List[FlyerItem]:
     return list(merged.values())
 
 
-def _parse_flipp_price(entry: Dict[str, Any]) -> Tuple[Optional[float], Optional[str]]:
-    """Extract numeric price and pack/unit hint from Flipp item JSON."""
+def _parse_flipp_price(entry: Dict[str, Any]) -> Tuple[Optional[float], Optional[str], Optional[str]]:
+    """Extract effective unit price, pack/unit hint, and promo note from Flipp item JSON."""
     raw_val = entry.get("current_price")
     if raw_val is None or str(raw_val).strip() == "":
         raw_val = entry.get("price")
-    if raw_val is None or str(raw_val).strip() == "":
-        return None, None
 
-    cleaned = re.sub(r"[^0-9.]", "", str(raw_val))
-    if not cleaned:
-        return None, None
-    try:
-        price = float(cleaned)
-    except ValueError:
-        return None, None
-    if price <= 0:
-        return None, None
+    base_price: Optional[float] = None
+    if raw_val is not None and str(raw_val).strip() != "":
+        cleaned = re.sub(r"[^0-9.]", "", str(raw_val))
+        if cleaned:
+            try:
+                val = float(cleaned)
+                if val > 0:
+                    base_price = val
+            except ValueError:
+                base_price = None
 
-    # Handle multi-buy pre_price_text like "2/" or "2 for" -> compute single-unit price
     pre = str(entry.get("pre_price_text") or "").strip()
-    m_multi = re.match(r"^(\d+)\s*(?:/|for)\b", pre, re.IGNORECASE)
-    if m_multi:
-        qty = int(m_multi.group(1))
-        if qty >= 2:
-            price = price / qty
-
     post = str(entry.get("post_price_text") or entry.get("pack_size") or "").strip()
-    if post.lower() in ("lb", "/lb", "per lb", "lb."):
-        post = "1 lb"
-    elif post.lower() in ("oz", "/oz", "per oz"):
-        post = "1 oz"
-    return round(price, 2), (post or None)
+    sale_story = str(entry.get("sale_story") or entry.get("price_text") or "").strip()
+    desc_text = " ".join(
+        str(entry.get(k) or "").strip()
+        for k in ("price_text", "name", "item_name", "description")
+        if entry.get(k)
+    )
+
+    eff_price, size_hint, promo_note = parse_flyer_price_expression(
+        desc_text,
+        base_price=base_price,
+        pre_price_text=pre,
+        post_price_text=post,
+        sale_story=sale_story,
+    )
+    return eff_price, size_hint, promo_note
 
 
 def parse_flipp_response(
@@ -301,7 +303,7 @@ def parse_flipp_response(
         if not name:
             continue
 
-        price, size_hint = _parse_flipp_price(entry)
+        price, size_hint, promo_note = _parse_flipp_price(entry)
         if price is None:
             continue
 
@@ -326,6 +328,10 @@ def parse_flipp_response(
         valid_to = str(entry.get("valid_to") or entry.get("expires_at") or "")[:10] or None
         url = str(entry.get("url") or entry.get("clipping_image_url") or flyer_url)
         desc = str(entry.get("description") or "")
+        if promo_note and promo_note.lower() not in desc.lower():
+            desc = f"{promo_note} · {desc}".strip(" ·")
+        if promo_note and "bogo" in promo_note.lower() and disc_pct is None:
+            disc_pct = 25.0 if "25%" in promo_note else 50.0
         item_zip = str(entry.get("zip") or entry.get("postal_code") or default_zip).strip()
 
         is_front_page = bool(
@@ -517,64 +523,196 @@ def find_weekly_ad_image_urls(html_text: str, base_url: str) -> List[str]:
     return selected
 
 
+DEFAULT_OCR_CACHE_JSON = PROJECT_ROOT / "data" / "ocr_cache.json"
+
+
+def load_ocr_cache(
+    cache_json_path: Optional[Path] = None,
+    *,
+    max_age_days: int = 45,
+) -> Dict[str, Dict[str, str]]:
+    """Load cached OCR results from data/ocr_cache.json, pruning entries older than max_age_days."""
+    target = cache_json_path or DEFAULT_OCR_CACHE_JSON
+    if not target.exists():
+        return {}
+    try:
+        raw = json.loads(target.read_text(encoding="utf-8"))
+        if not isinstance(raw, dict):
+            return {}
+    except (OSError, ValueError):
+        return {}
+    cutoff = (datetime.now(timezone.utc) - timedelta(days=max_age_days)).isoformat()
+    cleaned: Dict[str, Dict[str, str]] = {}
+    for k, v in raw.items():
+        if isinstance(k, str) and isinstance(v, dict) and v.get("text"):
+            ts = str(v.get("cached_at") or "")
+            if not ts or ts >= cutoff:
+                cleaned[k] = {
+                    "text": str(v["text"]),
+                    "method": str(v.get("method") or "ocr"),
+                    "cached_at": ts or utc_now_iso(),
+                }
+    return cleaned
+
+
+def save_ocr_cache(
+    cache: Dict[str, Dict[str, str]],
+    cache_json_path: Optional[Path] = None,
+    *,
+    max_age_days: int = 45,
+) -> None:
+    target = cache_json_path or DEFAULT_OCR_CACHE_JSON
+    cutoff = (datetime.now(timezone.utc) - timedelta(days=max_age_days)).isoformat()
+    pruned = {
+        k: v
+        for k, v in cache.items()
+        if isinstance(v, dict) and v.get("text") and str(v.get("cached_at") or cutoff) >= cutoff
+    }
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(json.dumps(pruned, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+
+def run_tesseract_ocr(
+    file_bytes: bytes,
+    *,
+    ext: str = ".pdf",
+    max_pages: int = 4,
+) -> Tuple[str, str]:
+    """Linux/cross-platform OCR fallback using tesseract-ocr (+ pdftoppm for PDFs)."""
+    if not file_bytes:
+        return "", "empty_input"
+    if not shutil.which("tesseract"):
+        return "", "tesseract_unavailable"
+
+    suffix = (ext if ext.startswith(".") else f".{ext}").lower()
+    try:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp_path = Path(tmpdir)
+            in_file = tmp_path / f"ad{suffix}"
+            in_file.write_bytes(file_bytes)
+
+            image_paths: List[Path] = []
+            if suffix == ".pdf":
+                if not shutil.which("pdftoppm"):
+                    return "", "pdftoppm_unavailable"
+                prefix = tmp_path / "page"
+                proc_pdf = subprocess.run(
+                    ["pdftoppm", "-png", "-r", "200", "-f", "1", "-l", str(max_pages), str(in_file), str(prefix)],
+                    capture_output=True,
+                    timeout=45,
+                    check=False,
+                )
+                if proc_pdf.returncode != 0:
+                    logger.warning("pdftoppm exited with code %d", proc_pdf.returncode)
+                    return "", "pdftoppm_error"
+                image_paths = sorted(tmp_path.glob("page-*.png"))
+            else:
+                image_paths = [in_file]
+
+            if not image_paths:
+                return "", "tesseract_no_pages"
+
+            page_texts: List[str] = []
+            for img_path in image_paths[:max_pages]:
+                proc_ocr = subprocess.run(
+                    ["tesseract", str(img_path), "stdout", "--psm", "6"],
+                    capture_output=True,
+                    timeout=30,
+                    check=False,
+                )
+                if proc_ocr.returncode == 0:
+                    txt = proc_ocr.stdout.decode("utf-8", errors="replace").strip()
+                    if txt:
+                        page_texts.append(txt)
+
+            joined = "\n".join(page_texts).strip()
+            if len(re.findall(r"[A-Za-z]{2,}", joined)) >= 5:
+                return joined, "tesseract_ocr"
+    except (OSError, subprocess.SubprocessError) as exc:
+        logger.warning("Tesseract OCR failed gracefully: %s", exc)
+    return "", "tesseract_empty"
+
+
 def run_macos_vision_ocr(
     file_bytes: bytes,
     *,
     ext: str = ".pdf",
     cache_dir: Optional[Path] = None,
+    cache_json_path: Optional[Path] = None,
     max_pages: int = 4,
 ) -> Tuple[str, str]:
-    """Run macOS Vision OCR via compiled Swift helper, cached by SHA-256 hash.
+    """Run local OCR (macOS Vision on Darwin, Tesseract fallback on Linux), cached by SHA-256 hash.
 
     Returns (extracted_text, method) where method is 'vision_ocr_cache',
-    'vision_ocr', or 'vision_unavailable'.
+    'vision_ocr', 'tesseract_ocr', or an unavailability marker.
     """
     if not file_bytes:
         return "", "empty_input"
 
+    digest = hashlib.sha256(file_bytes).hexdigest()[:24]
+
+    # 1. Check unified data/ocr_cache.json
+    json_cache = load_ocr_cache(cache_json_path)
+    if digest in json_cache and json_cache[digest].get("text"):
+        return json_cache[digest]["text"], "vision_ocr_cache"
+
+    # 2. Check legacy per-file cache_dir/<digest>.txt (preserves backwards compatibility)
     cdir = cache_dir or (PROJECT_ROOT / "data" / "ocr_cache")
     cdir.mkdir(parents=True, exist_ok=True)
-    digest = hashlib.sha256(file_bytes).hexdigest()[:24]
     cache_file = cdir / f"{digest}.txt"
     if cache_file.exists():
         cached = cache_file.read_text(encoding="utf-8", errors="replace").strip()
         if cached:
+            json_cache[digest] = {"text": cached, "method": "vision_ocr_cache", "cached_at": utc_now_iso()}
+            save_ocr_cache(json_cache, cache_json_path)
             return cached, "vision_ocr_cache"
 
-    if sys.platform != "darwin":
-        return "", "vision_unavailable"
+    # 3. Prefer macOS Vision OCR on macOS
+    if sys.platform == "darwin":
+        bin_path = PROJECT_ROOT / "tools" / "vision_ocr"
+        swift_src = PROJECT_ROOT / "tools" / "vision_ocr.swift"
+        cmd_prefix: Optional[List[str]] = None
+        if bin_path.exists():
+            cmd_prefix = [str(bin_path)]
+        elif swift_src.exists() and shutil.which("swift"):
+            cmd_prefix = ["swift", str(swift_src)]
+        if cmd_prefix:
+            suffix = ext if ext.startswith(".") else f".{ext}"
+            try:
+                with tempfile.NamedTemporaryFile(suffix=suffix, delete=True) as tf:
+                    tf.write(file_bytes)
+                    tf.flush()
+                    proc = subprocess.run(
+                        [*cmd_prefix, tf.name, str(max_pages)],
+                        capture_output=True,
+                        timeout=45,
+                        check=False,
+                    )
+                    if proc.returncode == 0:
+                        text = proc.stdout.decode("utf-8", errors="replace").strip()
+                        if len(re.findall(r"[A-Za-z]{2,}", text)) >= 5:
+                            cache_file.write_text(text, encoding="utf-8")
+                            json_cache[digest] = {
+                                "text": text,
+                                "method": "vision_ocr",
+                                "cached_at": utc_now_iso(),
+                            }
+                            save_ocr_cache(json_cache, cache_json_path)
+                            return text, "vision_ocr"
+                    else:
+                        logger.warning("Vision OCR exited with code %d", proc.returncode)
+            except (OSError, subprocess.SubprocessError) as exc:
+                logger.warning("Vision OCR failed gracefully: %s", exc)
 
-    bin_path = PROJECT_ROOT / "tools" / "vision_ocr"
-    swift_src = PROJECT_ROOT / "tools" / "vision_ocr.swift"
-    cmd_prefix: Optional[List[str]] = None
-    if bin_path.exists():
-        cmd_prefix = [str(bin_path)]
-    elif swift_src.exists() and shutil.which("swift"):
-        cmd_prefix = ["swift", str(swift_src)]
-    if not cmd_prefix:
-        return "", "vision_unavailable"
+    # 4. Cross-platform / Linux fallback: Tesseract OCR (+ pdftoppm for PDFs)
+    tess_text, tess_method = run_tesseract_ocr(file_bytes, ext=ext, max_pages=max_pages)
+    if tess_text:
+        cache_file.write_text(tess_text, encoding="utf-8")
+        json_cache[digest] = {"text": tess_text, "method": tess_method, "cached_at": utc_now_iso()}
+        save_ocr_cache(json_cache, cache_json_path)
+        return tess_text, tess_method
 
-    suffix = ext if ext.startswith(".") else f".{ext}"
-    try:
-        with tempfile.NamedTemporaryFile(suffix=suffix, delete=True) as tf:
-            tf.write(file_bytes)
-            tf.flush()
-            proc = subprocess.run(
-                [*cmd_prefix, tf.name, str(max_pages)],
-                capture_output=True,
-                timeout=45,
-                check=False,
-            )
-            if proc.returncode != 0:
-                logger.warning("Vision OCR exited with code %d", proc.returncode)
-                return "", "vision_error"
-            text = proc.stdout.decode("utf-8", errors="replace").strip()
-            if len(re.findall(r"[A-Za-z]{2,}", text)) >= 5:
-                cache_file.write_text(text, encoding="utf-8")
-                return text, "vision_ocr"
-    except (OSError, subprocess.SubprocessError) as exc:
-        logger.warning("Vision OCR failed gracefully: %s", exc)
-    return "", "vision_empty"
+    return "", ("vision_unavailable" if sys.platform != "darwin" else "vision_empty")
 
 
 def extract_pdf_text(
@@ -1016,16 +1154,15 @@ def collect_flyers(
     if fixture_text is not None:
         raw_items.extend(parse_flipp_response(fixture_text, default_zip=home_zip))
     else:
-        # Step 1: Discover active Flipp flyers across representative Gulf Coast ZIPs
+        # Step 1: Discover active Flipp flyers across representative Gulf Coast ZIPs in parallel
         all_flyer_metas: List[Dict[str, Any]] = []
         hard_blocked = False
-        for z in rep_zips:
-            res = fetch_with_retry(
-                flipp_flyers_url,
-                config,
-                params={"locale": "en-us", "postal_code": z},
-                logger=logger,
-            )
+        zip_specs = [
+            {"url": flipp_flyers_url, "params": {"locale": "en-us", "postal_code": z}}
+            for z in rep_zips
+        ]
+        zip_results = fetch_urls_parallel(zip_specs, config, logger=logger)
+        for z, res in zip(rep_zips, zip_results):
             if res.ok:
                 try:
                     flist = res.text and json.loads(res.text).get("flyers", []) or []
@@ -1038,17 +1175,19 @@ def collect_flyers(
                 errors.append(f"Flipp flyers({z}): {res.error}")
                 if res.status_code in (401, 403) or (res.error and "ConnectionError" in res.error):
                     hard_blocked = True
-                    break
 
-        # Step 2: Deduplicate regional flyers by flyer_id BEFORE fetching items
+        # Step 2: Deduplicate regional flyers by flyer_id BEFORE fetching items in parallel
         primary_flyers = select_primary_flyers_by_store(all_flyer_metas, allowed_stores=allowed_stores)
-        for fm in primary_flyers:
+        item_specs = [
+            {"url": flipp_items_tpl.format(flyer_id=fm["id"]), "params": {"locale": "en-us"}}
+            for fm in primary_flyers
+        ]
+        item_results = fetch_urls_parallel(item_specs, config, logger=logger)
+        for fm, res_it in zip(primary_flyers, item_results):
             fid = fm["id"]
             store = fm["_store"]
             f_zips = fm.get("_zips", [home_zip])
-            item_url = flipp_items_tpl.format(flyer_id=fid)
             web_flyer_url = f"https://flipp.com/flyer/{fid}"
-            res_it = fetch_with_retry(item_url, config, params={"locale": "en-us"}, logger=logger)
             if res_it.ok:
                 parsed = parse_flipp_response(
                     res_it.text,
@@ -1216,9 +1355,16 @@ def collect_flyers(
                 if item.is_loss_leader:
                     loss_leaders += 1
 
-            # Non-grocery circulars, [TODAY ONLY], and Neco's/Froogle's/Save A Lot meat/pantry loss-leaders go to deals_found
+            # Non-grocery circulars, [TODAY ONLY], and grocery loss-leaders / per-lb specials go to deals_found
             is_indie_ll = item.store in ("Neco's Family Market", "Froogle's", "Save A Lot") and item.is_loss_leader
-            if not is_grocery or item.is_today_only or is_indie_ll:
+            is_grocery_highlight = is_grocery and (
+                item.is_loss_leader
+                or item.is_front_page
+                or norm_unit == "lb"
+                or "bogo" in item.description.lower()
+                or " for $" in item.description.lower()
+            )
+            if not is_grocery or item.is_today_only or is_indie_ll or is_grocery_highlight:
                 disc_pct = item.discount_pct
                 if disc_pct is None and item.regular_price and item.regular_price > item.price:
                     disc_pct = round(((item.regular_price - item.price) / item.regular_price) * 100.0, 1)
@@ -1230,6 +1376,10 @@ def collect_flyers(
                     tags.append("front-page")
                 if item.is_loss_leader:
                     tags.append("loss-leader")
+                if norm_unit == "lb":
+                    tags.append("per-lb")
+                if "bogo" in item.description.lower():
+                    tags.append("bogo")
                 if is_auto:
                     tags.append("auto")
                 if disc_pct and disc_pct >= 25.0:
@@ -1257,8 +1407,8 @@ def collect_flyers(
                     price=item.price,
                     regular_price=item.regular_price,
                     discount_pct=disc_pct,
-                    unit_price=unit_price if (is_auto or is_indie_ll) else None,
-                    unit=norm_unit if (is_auto or is_indie_ll) else None,
+                    unit_price=unit_price if (is_grocery or is_auto or is_indie_ll) else None,
+                    unit=norm_unit if (is_grocery or is_auto or is_indie_ll) else None,
                     expires_at=item.valid_to,
                     is_big_deal=is_big,
                     is_watchlist=is_auto or item.is_today_only or is_indie_ll,

@@ -20,6 +20,7 @@ Commands:
   publish       Publish public index.html to GitHub Pages repo docs/index.html (commit & push if changed)
   check-alerts  Poll fast feeds and push brand-new high-signal deals via ntfy.sh (tracks alerted_at)
   ntfy-summary  Push concise daily summary report via ntfy.sh with GitHub Pages Click link
+  health-check  Alert via ntfy.sh if total extracted deals or flyers dropped to 0
   notify-test   Send a test ping via both osascript iMessage and ntfy.sh
   test          Run unit test suite
 EOF
@@ -56,6 +57,9 @@ case "$CMD" in
     ;;
   ntfy-summary)
     exec "$PYTHON_BIN" "$SCRIPT_DIR/pipeline.py" ntfy-summary "$@"
+    ;;
+  health-check)
+    exec "$PYTHON_BIN" "$SCRIPT_DIR/pipeline.py" health-check "$@"
     ;;
   notify-test)
     exec "$PYTHON_BIN" "$SCRIPT_DIR/pipeline.py" notify-test "$@"

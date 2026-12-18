@@ -87,6 +87,8 @@ def publish_to_github_pages(
     docs_dir = repo_dir / "docs"
     docs_dir.mkdir(parents=True, exist_ok=True)
     dest_html = docs_dir / "index.html"
+    dest_manifest = docs_dir / "manifest.json"
+    src_manifest = src_html.parent / "manifest.json"
     nojekyll = docs_dir / ".nojekyll"
 
     try:
@@ -95,6 +97,13 @@ def publish_to_github_pages(
         content_changed = old_bytes != new_bytes
         if content_changed:
             shutil.copyfile(src_html, dest_html)
+
+        if src_manifest.exists():
+            new_m = src_manifest.read_bytes()
+            old_m = dest_manifest.read_bytes() if dest_manifest.exists() else None
+            if old_m != new_m:
+                shutil.copyfile(src_manifest, dest_manifest)
+                content_changed = True
 
         created_nojekyll = False
         if not nojekyll.exists():
@@ -131,6 +140,8 @@ def publish_to_github_pages(
             }
 
         add_targets = ["docs/index.html"]
+        if dest_manifest.exists():
+            add_targets.append("docs/manifest.json")
         if nojekyll.exists():
             add_targets.append("docs/.nojekyll")
         add_res = _run_git(["add", *add_targets], cwd=repo_dir, timeout=10)

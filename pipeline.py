@@ -9,6 +9,13 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+from atl_cache import (
+    DEFAULT_ATL_CACHE_PATH,
+    apply_atl_and_drop_badges,
+    load_atl_cache,
+    restore_missing_sections_from_cache,
+    update_atl_cache_from_db,
+)
 from collectors.azure import collect_azure_prices, get_azure_drop_fee_pct
 from collectors.common import setup_logging
 from collectors.coupons import collect_coupons
@@ -24,8 +31,10 @@ from notifier import (
     check_and_push_ntfy_alerts,
     dispatch_alerts,
     resolve_github_pages_url,
+    resolve_ntfy_url,
     send_daily_imessage_summary,
     send_daily_ntfy_summary,
+    send_ntfy_push,
     send_test_notifications,
 )
 from publisher import publish_to_github_pages
@@ -53,6 +62,7 @@ def run_pipeline(
     publish_pages: bool = False,
     send_imessage_summary: bool = False,
     force_imessage: bool = False,
+    atl_cache_path: Optional[Path] = None,
 ) -> Dict[str, Any]:
     logger = setup_logging(config)
     target_db = resolve_db_path(config, db_path=db_path)
@@ -62,6 +72,14 @@ def run_pipeline(
         if only_collectors
         else list(COLLECTOR_REGISTRY.keys())
     )
+    retention_cfg = config.get("retention", {})
+    max_age_days = int(retention_cfg.get("deals_max_age_days", 45))
+    cache_path = atl_cache_path or DEFAULT_ATL_CACHE_PATH
+    prior_atl_cache = (
+        {}
+        if (fixtures_dir is not None and atl_cache_path is None)
+        else load_atl_cache(cache_path, max_age_days=max_age_days)
+    )
 
     with DealsDB(target_db) as db:
         db.seed_from_config(config)
@@ -70,7 +88,10 @@ def run_pipeline(
         for name in selected:
             fn = COLLECTOR_REGISTRY[name]
             try:
-                res = fn(db, config, fixtures_dir=fixtures_dir)
+                if name == "gas":
+                    res = fn(db, config, fixtures_dir=fixtures_dir, atl_cache=prior_atl_cache)
+                else:
+                    res = fn(db, config, fixtures_dir=fixtures_dir)
                 collector_results.append(res)
             except Exception as exc:  # pragma: no cover - defensive isolation
                 logger.exception("Collector %s raised unexpected error: %s", name, exc)
@@ -78,12 +99,22 @@ def run_pipeline(
                     {"collector": name, "status": "error", "saved": 0, "errors": [str(exc)]}
                 )
 
+        fallback_stats = {"gas_restored": 0, "deals_restored": 0, "flyers_restored": 0}
+        if fixtures_dir is None or atl_cache_path is not None:
+            if not only_collectors:
+                fallback_stats = restore_missing_sections_from_cache(db, prior_atl_cache)
+
         match_stats = run_matcher(db, config)
-        retention_cfg = config.get("retention", {})
+        atl_badge_stats = apply_atl_and_drop_badges(db, prior_atl_cache)
         prune_stats = db.prune_stale_records(
-            deals_max_age_days=int(retention_cfg.get("deals_max_age_days", 45)),
+            deals_max_age_days=max_age_days,
             tracking_start_date=str(retention_cfg.get("tracking_start_date") or ""),
         )
+        atl_updated = 0
+        if fixtures_dir is None or atl_cache_path is not None:
+            _, atl_updated = update_atl_cache_from_db(
+                db, prior_atl_cache, path=cache_path, max_age_days=max_age_days
+            )
         alert_stats = dispatch_alerts(db, config, emit_console=emit_console_alerts)
 
         html_stats: Optional[Dict[str, Any]] = None
@@ -106,11 +137,81 @@ def run_pipeline(
     return {
         "collectors": collector_results,
         "matcher": match_stats,
+        "atl_cache": {**atl_badge_stats, **fallback_stats, "updated": atl_updated},
         "prune": prune_stats,
         "alerts": alert_stats,
         "html": html_stats,
         "publish": publish_stats,
         "imessage": imessage_stats,
+    }
+
+
+def run_health_check(
+    db: DealsDB,
+    config: Dict[str, Any],
+    *,
+    notify: bool = True,
+) -> Dict[str, Any]:
+    """Check if total extracted deals or flyers dropped to 0 and push an ntfy alert."""
+    deals_cnt = int(
+        db.conn.execute(
+            "SELECT COUNT(*) FROM deals_found WHERE tags_json NOT LIKE '%suppressed-fake-discount%'"
+        ).fetchone()[0]
+    )
+    flyers_cnt = int(
+        db.conn.execute(
+            """
+            SELECT COUNT(*) FROM (
+                SELECT id FROM price_history WHERE source = 'flyer'
+                UNION ALL
+                SELECT id FROM deals_found WHERE source = 'flyer'
+            )
+            """
+        ).fetchone()[0]
+    )
+    gas_cnt = int(
+        db.conn.execute("SELECT COUNT(*) FROM price_history WHERE source = 'gas'").fetchone()[0]
+    )
+
+    problems: List[str] = []
+    if deals_cnt == 0:
+        problems.append("total extracted deals dropped to 0")
+    if flyers_cnt == 0:
+        problems.append("total extracted flyers dropped to 0")
+
+    healthy = not problems
+    alert_sent = False
+    alert_info = ""
+
+    if not healthy and notify:
+        ntfy_url = resolve_ntfy_url(config)
+        if ntfy_url:
+            pages_url = resolve_github_pages_url(config)
+            msg = (
+                f"Gulf Coast Deals daily health check detected empty extraction:\n"
+                f"- Issues: {'; '.join(problems)}\n"
+                f"- Counts: deals={deals_cnt}, flyers={flyers_cnt}, gas={gas_cnt}\n"
+                f"Check GitHub Actions logs for collector/endpoint changes."
+            )
+            alert_sent, alert_info = send_ntfy_push(
+                "Gulf Coast Deals Health Alert (0 deals/flyers)",
+                msg,
+                ntfy_url,
+                click_url=pages_url,
+                priority="high",
+                tags="warning,rotating_light",
+            )
+        else:
+            alert_info = "NTFY_TOPIC not set"
+
+    return {
+        "healthy": healthy,
+        "deals": deals_cnt,
+        "flyers": flyers_cnt,
+        "gas": gas_cnt,
+        "problems": problems,
+        "alert_sent": alert_sent,
+        "alert_info": alert_info,
     }
 
 
@@ -553,6 +654,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     p_chk.add_argument("--out", type=str, default=None, help="Output path for public HTML (e.g. docs/index.html)")
 
     sub.add_parser("ntfy-summary", help="Push concise daily summary report via ntfy.sh with GitHub Pages Click link")
+    sub.add_parser("health-check", help="Alert via ntfy.sh if total extracted deals or flyers dropped to 0")
     sub.add_parser("notify-test", help="Send a test ping via both osascript iMessage and ntfy.sh")
 
     args = parser.parse_args(argv)
@@ -696,6 +798,16 @@ def main(argv: Optional[List[str]] = None) -> int:
             return 0
         print(f"  [ntfy-summary] ok={res['ok']} info={res['info']} click={res.get('click_url')}")
         return 0 if res["ok"] else 1
+
+    if args.command == "health-check":
+        with DealsDB(db_path) as db:
+            res = run_health_check(db, config, notify=True)
+        status = "ok" if res["healthy"] else "ALERT"
+        print(
+            f"  [health-check] status={status} deals={res['deals']} flyers={res['flyers']} "
+            f"gas={res['gas']} alert_sent={res['alert_sent']}"
+        )
+        return 0
 
     if args.command == "notify-test":
         res = send_test_notifications(config)

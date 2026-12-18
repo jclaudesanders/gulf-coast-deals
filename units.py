@@ -388,3 +388,104 @@ def calculate_unit_price(
 
     unit_price = effective_total / converted_qty
     return round(unit_price, 4), norm_unit, round(effective_total, 2)
+
+
+# Multi-buy ("2/$5", "3 for $10.00"), BOGO, and per-lb/oz flyer price expressions
+_MULTI_BUY_RE = re.compile(
+    r"(?<!\w)(\d{1,2})\s*(?:/|for)\s*\$?\s*(\d+(?:\.\d{1,2})?)(?!\d)",
+    re.IGNORECASE,
+)
+_PRE_MULTI_RE = re.compile(r"^(\d{1,2})\s*(?:/|for)\b", re.IGNORECASE)
+_BOGO_FREE_RE = re.compile(
+    r"\b(?:bogo(?:\s+free)?|b1g1(?:\s+free)?|buy\s*(?:1|one)\s*,?\s*get\s*(?:1|one)\s*free)\b",
+    re.IGNORECASE,
+)
+_BOGO_HALF_RE = re.compile(
+    r"\b(?:buy\s*(?:1|one)\s*,?\s*get\s*(?:1|one)\s*(?:50%|half)\s*off|bogo\s*50%\s*off)\b",
+    re.IGNORECASE,
+)
+_PER_UNIT_PRICE_RE = re.compile(
+    r"\$(\d+(?:\.\d{2})?)\s*(?:/|per\s+)?(lbs?\.?|pounds?|oz\.?|ea\.?|each)\b",
+    re.IGNORECASE,
+)
+_BARE_DOLLAR_RE = re.compile(r"\$(\d+(?:\.\d{2})?)")
+
+
+def parse_flyer_price_expression(
+    text: str,
+    *,
+    base_price: Optional[float] = None,
+    pre_price_text: str = "",
+    post_price_text: str = "",
+    sale_story: str = "",
+) -> Tuple[Optional[float], Optional[str], Optional[str]]:
+    """Normalize multi-buy (2/$5, 3 for $10), BOGO (50% effective), and $X.XX/lb flyer strings.
+
+    Returns (effective_unit_price, pack_size_hint, promo_note).
+    """
+    combined = " ".join(
+        p.strip() for p in (pre_price_text, text, post_price_text, sale_story) if p and str(p).strip()
+    )
+
+    # Normalize explicit post_price_text unit hint (e.g. "/lb", "lb.", "per lb")
+    post_clean = (post_price_text or "").strip().lower().lstrip("/").rstrip(".")
+    size_hint: Optional[str] = None
+    if post_clean in ("lb", "lbs", "pound", "pounds", "per lb", "per pound"):
+        size_hint = "1 lb"
+    elif post_clean in ("oz", "ounce", "ounces", "per oz"):
+        size_hint = "1 oz"
+    elif post_clean in ("ea", "each", "per ea"):
+        size_hint = "1 ea"
+    elif post_price_text and post_price_text.strip():
+        size_hint = post_price_text.strip()
+
+    promo_note: Optional[str] = None
+    price: Optional[float] = round(float(base_price), 4) if (base_price is not None and base_price > 0) else None
+
+    # 1. Split multi-buy fields from Flipp (pre_price_text="2/" or "3 for", base_price=5.00)
+    m_pre = _PRE_MULTI_RE.match((pre_price_text or "").strip())
+    if m_pre and price is not None:
+        qty = int(m_pre.group(1))
+        if qty >= 2:
+            total = price
+            price = round(total / qty, 2)
+            promo_note = f"{qty} for ${total:g} (${price:.2f} ea)"
+
+    # 2. Inline multi-buy text ("2/$5", "3 for $10") when base_price wasn't already split
+    if promo_note is None:
+        m_multi = _MULTI_BUY_RE.search(combined)
+        if m_multi:
+            qty = int(m_multi.group(1))
+            total = float(m_multi.group(2))
+            if qty >= 2 and total > 0:
+                price = round(total / qty, 2)
+                promo_note = f"{qty} for ${total:g} (${price:.2f} ea)"
+
+    # 3. Inline "$X.XX/lb" or "$X.XX per lb"
+    m_per = _PER_UNIT_PRICE_RE.search(combined)
+    if m_per:
+        per_p = float(m_per.group(1))
+        u_tok = canonicalize_unit(m_per.group(2).rstrip("."))
+        if price is None and per_p > 0:
+            price = round(per_p, 2)
+        if size_hint is None and u_tok in ("lb", "oz", "ea"):
+            size_hint = f"1 {u_tok}"
+
+    # 4. Fallback plain "$X.XX" in combined text if numeric field was blank/noisy
+    if price is None:
+        m_bare = _BARE_DOLLAR_RE.search(combined)
+        if m_bare:
+            val = float(m_bare.group(1))
+            if val > 0:
+                price = round(val, 2)
+
+    # 5. BOGO adjustments (Buy 1 Get 1 50% Off = 0.75x; BOGO / Buy 1 Get 1 Free = 0.50x)
+    if price is not None and price > 0:
+        if _BOGO_HALF_RE.search(combined):
+            price = round(price * 0.75, 2)
+            promo_note = "BOGO 50% off (25% eff)"
+        elif _BOGO_FREE_RE.search(combined):
+            price = round(price * 0.5, 2)
+            promo_note = "BOGO Free (50% eff)"
+
+    return (round(price, 2) if price is not None and price > 0 else None), size_hint, promo_note

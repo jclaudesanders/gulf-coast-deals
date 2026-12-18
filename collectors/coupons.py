@@ -17,7 +17,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-from collectors.common import fetch_with_retry, load_fixture_file, strip_html
+from collectors.common import fetch_urls_parallel, fetch_with_retry, load_fixture_file, strip_html
 from collectors.rss_deals import detect_allowed_store, is_excluded_store, parse_rss_xml
 from db import DealsDB, utc_now_iso
 
@@ -401,14 +401,13 @@ def collect_coupons(
             )
         )
     else:
-        for feed in feeds:
-            url = feed.get("url")
+        valid_feeds = [f for f in feeds if f.get("url")]
+        specs = [{"url": f["url"]} for f in valid_feeds]
+        for feed, res in zip(valid_feeds, fetch_urls_parallel(specs, config, logger=logger)):
+            url = feed["url"]
             name = feed.get("name", url)
             ftype = str(feed.get("type", "rss")).lower()
             store_hint = feed.get("store_hint")
-            if not url:
-                continue
-            res = fetch_with_retry(url, config, logger=logger)
             if not res.ok:
                 errors.append(f"Coupons({name}): {res.error}")
                 continue

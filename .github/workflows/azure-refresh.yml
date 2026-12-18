@@ -1,0 +1,53 @@
+name: Weekly Azure Standard Price Refresh
+
+on:
+  schedule:
+    # Weekly every Sunday at 6:30 AM CST (12:30 UTC)
+    - cron: '30 12 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gulf-coast-deals-state
+  cancel-in-progress: false
+
+jobs:
+  azure-refresh:
+    runs-on: ubuntu-latest
+    env:
+      TZ: America/Chicago
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install Playwright and Chromium
+        run: |
+          pip install playwright
+          playwright install --with-deps chromium
+
+      - name: Refresh watched Azure Standard catalog prices
+        run: python3 tools/refresh_azure_catalog.py --csv data/azure_catalog.csv
+
+      - name: Commit and push updated data/azure_catalog.csv if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/azure_catalog.csv
+          if git diff --cached --quiet; then
+            echo "No Azure Standard catalog price changes to commit."
+            exit 0
+          fi
+          git commit -m "Weekly Azure Standard catalog price refresh"
+          git pull --rebase origin main || true
+          git push origin main

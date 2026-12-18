@@ -1,8 +1,9 @@
-"""Self-contained, mobile-friendly HTML dashboard generator for Gulf Coast Deals.
+"""Self-contained, mobile-friendly PWA HTML dashboard generator for Gulf Coast Deals.
 
 Writes inline CSS + minimal vanilla JS (zero external dependencies) to:
   1. ~/Library/Mobile Documents/com~apple~CloudDocs/GulfCoastDeals/index.html
   2. ~/gulf_coast_deals/data/index.html (local fallback copy)
+  3. manifest.json alongside public index.html for iOS/Android Add to Home Screen
 """
 
 from __future__ import annotations
@@ -35,6 +36,56 @@ _FLIPP_API_FLYER_RE = re.compile(
 )
 _HTTP_URL_RE = re.compile(r"https?://[^\s\"'<>\\]+", re.IGNORECASE)
 
+_MEAT_RE = re.compile(
+    r"\b(?:beef|ground beef|steak|ribeye|sirloin|roast|chuck roast|pork|pork chop|boston butt|"
+    r"ribs|bacon|sausage|ham|chicken|breast|thigh|drumstick|wing|rotisserie|turkey|shrimp|catfish|salmon|fish|meat)\b",
+    re.IGNORECASE,
+)
+_TOOLS_RE = re.compile(
+    r"\b(?:tool|drill|driver|wrench|socket|ratchet|floor jack|jack stand|saw|grinder|compressor|"
+    r"toolbox|multimeter|impact|battery kit|dewalt|milwaukee|makita|craftsman|bauer|hercules|icon|daytona|quinn|pittsburgh)\b",
+    re.IGNORECASE,
+)
+_AUTO_RE = re.compile(
+    r"\b(?:motor oil|synthetic oil|5w-30|0w-20|5w-20|10w-30|oil filter|coolant|antifreeze|wiper|car battery|agm battery|"
+    r"mobil 1|pennzoil|valvoline|brake pad|spark plug|auto-rebate-stack)\b",
+    re.IGNORECASE,
+)
+
+# Clean inline SVG icon for PWA manifest & Apple touch icon
+_PWA_SVG_ICON = (
+    "data:image/svg+xml,"
+    "%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20512%20512%27%3E"
+    "%3Crect%20width%3D%27512%27%20height%3D%27512%27%20rx%3D%27112%27%20fill%3D%27%230f172a%27%2F%3E"
+    "%3Ccircle%20cx%3D%27256%27%20cy%3D%27256%27%20r%3D%27172%27%20fill%3D%27%2338bdf8%27%20opacity%3D%270.18%27%2F%3E"
+    "%3Ctext%20x%3D%27256%27%20y%3D%27316%27%20font-family%3D%27system-ui%2Csans-serif%27%20font-size%3D%27210%27"
+    "%20font-weight%3D%27800%27%20fill%3D%27%2338bdf8%27%20text-anchor%3D%27middle%27%3EGC%3C%2Ftext%3E"
+    "%3C%2Fsvg%3E"
+)
+
+
+def build_pwa_manifest() -> Dict[str, Any]:
+    """Return a clean Web App Manifest dict for GitHub Pages PWA installation."""
+    return {
+        "name": "Gulf Coast Deals",
+        "short_name": "Gulf Coast Deals",
+        "description": "MS Gulf Coast local grocery flyers, net gas prices, coupons, and clearance alerts.",
+        "start_url": "./index.html",
+        "scope": "./",
+        "display": "standalone",
+        "background_color": "#0f172a",
+        "theme_color": "#0f172a",
+        "orientation": "portrait-primary",
+        "icons": [
+            {
+                "src": _PWA_SVG_ICON,
+                "sizes": "192x192 512x512",
+                "type": "image/svg+xml",
+                "purpose": "any maskable",
+            }
+        ],
+    }
+
 
 def is_expired_url(raw_url: Any) -> bool:
     """Return True if a URL path clearly points to an expired promo (e.g. /expired/)."""
@@ -62,8 +113,7 @@ def sanitize_url(raw_url: Any) -> str:
     if not text:
         return ""
 
-    # Unwrap JSON-encoded dict/list/string if stored accidentally
-    if text[0] in ('{', '[', '"'):
+    if text[0] in ("{", "[", '"'):
         try:
             decoded = json.loads(text)
             if isinstance(decoded, dict):
@@ -75,10 +125,8 @@ def sanitize_url(raw_url: Any) -> str:
         except ValueError:
             pass
 
-    # Unescape JSON-escaped forward slashes (https:\/\/...)
     text = text.replace(r"\/", "/").strip().strip('"').strip("'")
 
-    # Extract embedded http(s) URL if wrapped in extra characters
     if not text.lower().startswith(("http://", "https://")):
         m_http = _HTTP_URL_RE.search(text)
         if not m_http:
@@ -88,7 +136,6 @@ def sanitize_url(raw_url: Any) -> str:
     if is_expired_url(text):
         return ""
 
-    # Rewrite raw Flipp JSON API endpoint into https://flipp.com/flyer/<id>
     m_flipp = _FLIPP_API_FLYER_RE.match(text)
     if m_flipp:
         return f"https://flipp.com/flyer/{m_flipp.group(1)}"
@@ -98,7 +145,6 @@ def sanitize_url(raw_url: Any) -> str:
         return ""
     if not parsed.netloc or "." not in parsed.netloc or any(ch.isspace() for ch in text):
         return ""
-    # Block raw backend JSON API endpoints without a known human web rewrite
     if parsed.netloc.lower() == "backflipp.wishabi.com":
         return ""
     return text
@@ -108,6 +154,51 @@ def _esc(val: Any) -> str:
     return html.escape(str(val or ""), quote=True)
 
 
+def classify_deal_quick_categories(
+    store: str,
+    category: str,
+    title: str,
+    tags: List[str],
+) -> List[str]:
+    """Return quick-filter category slugs (meat, penny, tools, auto, today) for a deal."""
+    cats: List[str] = []
+    tags_low = {str(t).lower() for t in tags}
+    combined = f"{store} {category} {title} {' '.join(tags)}"
+
+    if _MEAT_RE.search(combined):
+        cats.append("meat")
+    if (
+        any(
+            t in tags_low
+            for t in (
+                "hd-penny-out(.01)",
+                "hd-final-markdown(.03)",
+                "hd-final-markdown(.04)",
+                "hd-mid-clearance(.06)",
+                "penny",
+                "high-signal-clearance",
+            )
+        )
+        or re.search(r"\bpenny\b|\.\s*0[1346]\b", combined, re.IGNORECASE)
+    ):
+        cats.append("penny")
+    if (
+        store in ("Harbor Freight", "Ace Hardware")
+        or category.lower() == "tools"
+        or _TOOLS_RE.search(combined)
+    ):
+        cats.append("tools")
+    if (
+        category.lower() == "auto"
+        or store in ("AutoZone", "O'Reilly Auto Parts", "Advance Auto Parts")
+        or _AUTO_RE.search(combined)
+    ):
+        cats.append("auto")
+    if "today-only" in tags_low or "[today only]" in title.lower():
+        cats.append("today")
+    return cats
+
+
 def render_dashboard_html(
     db: DealsDB,
     config: Dict[str, Any],
@@ -115,7 +206,7 @@ def render_dashboard_html(
     *,
     public: bool = False,
 ) -> str:
-    """Render a self-contained mobile HTML dashboard from deals.db.
+    """Render a self-contained mobile PWA HTML dashboard from deals.db.
 
     When `public=True`, omits personal receipt history, purchase counts, and
     the Staple Baselines section so it is safe to publish on GitHub Pages.
@@ -128,7 +219,7 @@ def render_dashboard_html(
     win = db.get_tracking_window_info(config)
     generated_at = datetime.now().astimezone().strftime("%b %d, %Y %I:%M %p %Z")
 
-    # 1. Gas (Net)
+    # 1. Gas (Net) — Regular, Midgrade, Premium, Diesel
     gas_rows = db.conn.execute(
         """
         SELECT store, brand, raw_price, unit_price, metadata_json
@@ -147,10 +238,14 @@ def render_dashboard_html(
                 "store": str(r["store"]),
                 "net": float(r["unit_price"]),
                 "pump": float(meta.get("pump_price", r["raw_price"])),
+                "cash": float(meta["cash_price"]) if meta.get("cash_price") else None,
+                "credit": float(meta["credit_price"]) if meta.get("credit_price") else None,
+                "address": str(meta.get("address") or ""),
                 "avg": float(meta.get("area_avg") or 0.0),
                 "city": str(meta.get("city") or ""),
                 "zip": str(meta.get("zip") or home_zip),
                 "note": str(meta.get("reward_note") or ""),
+                "last_updated": str(meta.get("last_updated") or "")[:16],
             }
 
     # 2. Azure vs. Local
@@ -185,7 +280,7 @@ def render_dashboard_html(
         """
         SELECT id, source, store, category, title, price, regular_price,
                discount_pct, unit_price, unit, coupon_code, expires_at,
-               is_itc, is_big_deal, is_watchlist, score, tags_json, url, found_at
+               is_itc, is_big_deal, is_watchlist, score, tags_json, url, found_at, raw_json
         FROM deals_found
         WHERE tags_json NOT LIKE '%suppressed-fake-discount%'
         ORDER BY COALESCE(discount_pct, 0) DESC, score DESC, found_at DESC
@@ -219,14 +314,30 @@ def render_dashboard_html(
         store_counts[st] = store_counts.get(st, 0) + 1
     top_stores = [st for st, _ in sorted(store_counts.items(), key=lambda kv: (-kv[1], kv[0]))]
 
-    # Build HTML fragments
+    # Build Gas cards (Regular, Midgrade, Premium, Diesel)
     gas_cards_html: List[str] = []
-    for ft in ("regular", "diesel"):
+    for ft in ("regular", "midgrade", "premium", "diesel"):
         g = best_gas.get(ft)
         if not g:
             continue
-        loc_s = f"{g['city']} {g['zip']}".strip()
-        sub_parts = [p for p in (loc_s, f"Pump ${g['pump']:.2f}" if g["pump"] > g["net"] else "", g["note"], f"Avg ${g['avg']:.2f}" if g["avg"] else "") if p]
+        loc_s = ", ".join(p for p in (g["address"], f"{g['city']} {g['zip']}".strip()) if p)
+        pay_parts: List[str] = []
+        if g["cash"] is not None:
+            pay_parts.append(f"Cash ${g['cash']:.2f}")
+        if g["credit"] is not None and g["credit"] != g["cash"]:
+            pay_parts.append(f"Credit ${g['credit']:.2f}")
+        sub_parts = [
+            p
+            for p in (
+                loc_s,
+                " / ".join(pay_parts),
+                f"Pump ${g['pump']:.2f}" if g["pump"] > g["net"] else "",
+                g["note"],
+                f"Avg ${g['avg']:.2f}" if g["avg"] else "",
+                f"Upd {g['last_updated'].replace('T', ' ')}" if g["last_updated"] else "",
+            )
+            if p
+        ]
         gas_cards_html.append(
             f'<div class="gas-card">'
             f'<div class="gas-label">{_esc(g["fuel"])}</div>'
@@ -238,6 +349,7 @@ def render_dashboard_html(
     if not gas_cards_html:
         gas_cards_html.append('<div class="empty">No gas quotes recorded yet.</div>')
 
+    # Build Azure cards
     azure_items_html: List[str] = []
     for r in azure_rows:
         u = str(r["unit"])
@@ -246,7 +358,8 @@ def render_dashboard_html(
         badge_cls = "badge-win" if is_az else "badge-local"
         sign = "-" if spct >= 0 else "+"
         azure_items_html.append(
-            f'<div class="card filterable" data-store="Azure Standard" data-text="{_esc((r["canonical_name"] + " " + r["compare_item"] + " " + r["local_store"]).lower())}">'
+            f'<div class="card filterable" data-store="Azure Standard" data-cats="" '
+            f'data-text="{_esc((r["canonical_name"] + " " + r["compare_item"] + " " + r["local_store"]).lower())}">'
             f'<div class="row-top"><span class="item-title">{_esc(r["canonical_name"].title())}</span>'
             f'<span class="badge {badge_cls}">{sign}{abs(spct):.0f}% → {_esc("AZURE" if is_az else r["local_store"].upper())}</span></div>'
             f'<div class="muted">{_esc(r["compare_item"])} · Eff ${float(r["compare_effective_price"]):.2f}</div>'
@@ -256,14 +369,17 @@ def render_dashboard_html(
     if not azure_items_html:
         azure_items_html.append('<div class="empty">Import receipts and run pipeline to compare Azure (+8.5% fee) vs. local baselines.</div>')
 
+    # Build Coupon cards
     coupon_items_html: List[str] = []
     for r in coupon_rows:
         store = str(r["store"])
         code = str(r["code"])
         min_s = f" · Min ${float(r['min_spend']):.0f}" if r["min_spend"] else ""
         exp_s = f" · Exp {r['expires_at']}" if r["expires_at"] else ""
+        coupon_cats = classify_deal_quick_categories(store, "coupon", str(r["discount_summary"]), [])
         coupon_items_html.append(
-            f'<div class="card filterable" data-store="{_esc(store)}" data-text="{_esc((store + " " + code + " " + str(r["discount_summary"])).lower())}">'
+            f'<div class="card filterable" data-store="{_esc(store)}" data-cats="{_esc(",".join(coupon_cats))}" '
+            f'data-text="{_esc((store + " " + code + " " + str(r["discount_summary"])).lower())}">'
             f'<div class="row-top"><span class="store-pill">{_esc(store)}</span>'
             f'<button type="button" class="copy-btn" data-code="{_esc(code)}" onclick="copyCode(this)">{_esc(code)} ⧉</button></div>'
             f'<div class="item-title">{_esc(r["discount_summary"])}</div>'
@@ -273,32 +389,66 @@ def render_dashboard_html(
     if not coupon_items_html:
         coupon_items_html.append('<div class="empty">No active coupons right now.</div>')
 
+    # Build Deal cards
     deal_items_html: List[str] = []
     for r in deal_rows:
         store = str(r["store"])
         title = str(r["title"])
+        category = str(r["category"] or "")
         price = float(r["price"]) if r["price"] is not None else -1.0
         disc = float(r["discount_pct"]) if r["discount_pct"] is not None else 0.0
         score = int(r["score"] or 0)
+        unit_price = float(r["unit_price"]) if r["unit_price"] is not None else None
+        unit_name = str(r["unit"] or "").strip()
         tags = json.loads(r["tags_json"] or "[]")
         clean_url = sanitize_url(r["url"])
+        quick_cats = classify_deal_quick_categories(store, category, title, tags)
+
         price_disp = f"${price:.2f}" if price >= 0 else "Promo"
-        reg_disp = f'<span class="strike">${float(r["regular_price"]):.2f}</span>' if r["regular_price"] and price >= 0 and float(r["regular_price"]) > price else ""
-        disc_badge = f'<span class="badge badge-hot">-{disc:.0f}%</span>' if disc >= 50 else (f'<span class="badge badge-disc">-{disc:.0f}%</span>' if disc > 0 else "")
-        tag_pills = "".join(f'<span class="tag">{_esc(t)}</span>' for t in tags[:4])
+        unit_disp = (
+            f' <span class="unit-pill">${unit_price:.2f}/{_esc(unit_name)}</span>'
+            if (unit_price is not None and unit_name)
+            else ""
+        )
+        reg_disp = (
+            f'<span class="strike">${float(r["regular_price"]):.2f}</span>'
+            if r["regular_price"] and price >= 0 and float(r["regular_price"]) > price
+            else ""
+        )
+        disc_badge = (
+            f'<span class="badge badge-hot">-{disc:.0f}%</span>'
+            if disc >= 50
+            else (f'<span class="badge badge-disc">-{disc:.0f}%</span>' if disc > 0 else "")
+        )
+        drop_tags = [str(t) for t in tags if str(t).startswith("Dropped $")]
+        drop_badge = (
+            f'<span class="badge badge-drop">↓ {_esc(drop_tags[0])}</span>'
+            if drop_tags
+            else ""
+        )
+        display_tags = [t for t in tags if not str(t).startswith("Dropped $")][:4]
+        tag_pills = "".join(f'<span class="tag">{_esc(t)}</span>' for t in display_tags)
         link_html = (
             f'<a class="deal-link" href="{html.escape(clean_url, quote=True)}" target="_blank" rel="noopener noreferrer">{_esc(title)}</a>'
             if clean_url
             else _esc(title)
         )
-        code_btn = f'<button type="button" class="copy-btn sm" data-code="{_esc(r["coupon_code"])}" onclick="copyCode(this)">{_esc(r["coupon_code"])} ⧉</button>' if r["coupon_code"] else ""
+        code_btn = (
+            f'<button type="button" class="copy-btn sm" data-code="{_esc(r["coupon_code"])}" onclick="copyCode(this)">{_esc(r["coupon_code"])} ⧉</button>'
+            if r["coupon_code"]
+            else ""
+        )
+        per_lb_sort = unit_price if (unit_price is not None and unit_name == "lb") else 999999.0
         deal_items_html.append(
             f'<div class="card deal-card filterable" data-store="{_esc(store)}" '
-            f'data-disc="{disc:.2f}" data-price="{price if price >= 0 else 999999:.2f}" data-score="{score}" '
-            f'data-text="{_esc((store + " " + title + " " + " ".join(tags) + " " + str(r["category"])).lower())}">'
-            f'<div class="row-top"><span class="store-pill">{_esc(store)}</span><div>{disc_badge} {code_btn}</div></div>'
+            f'data-cats="{_esc(",".join(quick_cats))}" '
+            f'data-disc="{disc:.2f}" data-price="{price if price >= 0 else 999999:.2f}" '
+            f'data-perlb="{per_lb_sort:.4f}" data-score="{score}" '
+            f'data-text="{_esc((store + " " + title + " " + " ".join(tags) + " " + category).lower())}">'
+            f'<div class="row-top"><span class="store-pill">{_esc(store)}</span>'
+            f'<div class="badge-row">{drop_badge} {disc_badge} {code_btn}</div></div>'
             f'<div class="item-title">{link_html}</div>'
-            f'<div class="price-line"><strong>{price_disp}</strong> {reg_disp}</div>'
+            f'<div class="price-line"><strong>{price_disp}</strong>{unit_disp} {reg_disp}</div>'
             f'<div class="tags">{tag_pills}</div>'
             f'</div>'
         )
@@ -309,7 +459,7 @@ def render_dashboard_html(
     for r in staple_rows:
         u = str(r["unit"])
         staple_rows_html.append(
-            f'<tr class="filterable" data-store="ALL" data-text="{_esc((str(r["canonical_name"]) + " " + str(r["category"])).lower())}">'
+            f'<tr class="filterable" data-store="ALL" data-cats="" data-text="{_esc((str(r["canonical_name"]) + " " + str(r["category"])).lower())}">'
             f'<td>{_esc(str(r["canonical_name"]).title())}</td>'
             f'<td class="num">${float(r["baseline_unit_price"]):.2f}/{_esc(u)}</td>'
             f'<td class="num">{int(r["purchase_count"])}</td>'
@@ -355,6 +505,13 @@ def render_dashboard_html(
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Gulf Coast Deals">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="{_PWA_SVG_ICON}">
+<link rel="apple-touch-icon" href="{_PWA_SVG_ICON}">
 <title>Gulf Coast Deals</title>
 <style>
   :root {{
@@ -374,7 +531,7 @@ def render_dashboard_html(
     margin: 0; padding: 12px 12px 64px; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
     background: var(--bg); color: var(--text); line-height: 1.4; max-width: 820px; margin-inline: auto;
   }}
-  header {{ margin-bottom: 12px; }}
+  header {{ margin-bottom: 10px; }}
   h1 {{ margin: 0 0 4px; font-size: 1.35rem; letter-spacing: -0.02em; }}
   .sub {{ font-size: 0.82rem; color: var(--muted); }}
   .controls {{
@@ -382,20 +539,36 @@ def render_dashboard_html(
     padding: 8px 0 10px; border-bottom: 1px solid var(--border); margin-bottom: 12px;
   }}
   .search-row {{ display: flex; gap: 8px; margin-bottom: 8px; }}
-  #searchInput {{
-    flex: 1; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
-    background: var(--card); color: var(--text); font-size: 1rem;
+  #searchInput, #watchInput {{
+    flex: 1; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text); font-size: 0.95rem;
   }}
-  .sort-btn {{
+  .sort-btn, .watch-btn {{
     padding: 0 12px; border-radius: 10px; border: 1px solid var(--border);
-    background: var(--card); color: var(--accent); font-weight: 600; font-size: 0.85rem; white-space: nowrap; cursor: pointer;
+    background: var(--card); color: var(--accent); font-weight: 600; font-size: 0.82rem; white-space: nowrap; cursor: pointer;
   }}
-  .chips {{ display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }}
+  .watch-btn.active {{ background: var(--warn); color: #0f172a; border-color: var(--warn); }}
+  .watchlist-bar {{
+    background: var(--card-alt); border: 1px solid var(--border); border-radius: 10px;
+    padding: 8px 10px; margin-bottom: 8px;
+  }}
+  .watch-row {{ display: flex; gap: 6px; align-items: center; }}
+  .watch-chips {{ display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }}
+  .watch-chip {{
+    display: inline-flex; align-items: center; gap: 5px; font-size: 0.76rem; font-weight: 600;
+    background: rgba(234, 179, 8, 0.16); color: var(--warn); border: 1px solid var(--warn);
+    border-radius: 999px; padding: 2px 9px;
+  }}
+  .watch-chip button {{
+    border: none; background: transparent; color: inherit; font-weight: 700; cursor: pointer; padding: 0; font-size: 0.85rem;
+  }}
+  .chips {{ display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; margin-bottom: 4px; }}
   .chip {{
     border: 1px solid var(--border); background: var(--chip); color: var(--text);
     padding: 6px 11px; border-radius: 999px; font-size: 0.8rem; white-space: nowrap; cursor: pointer;
   }}
   .chip.active {{ background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }}
+  .chip.cat-active {{ background: var(--hot); color: #fff; border-color: var(--hot); font-weight: 600; }}
   details {{
     background: var(--card-alt); border: 1px solid var(--border); border-radius: 12px;
     margin-bottom: 12px; overflow: hidden;
@@ -408,20 +581,26 @@ def render_dashboard_html(
   summary::after {{ content: "▾"; color: var(--muted); font-size: 0.9rem; }}
   details:not([open]) summary::after {{ content: "▸"; }}
   .sec-body {{ padding: 0 10px 10px; }}
-  .gas-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 8px; }}
+  .gas-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 8px; }}
   .gas-card, .card {{
     background: var(--card); border: 1px solid var(--border); border-radius: 10px;
     padding: 10px 12px; margin-bottom: 8px;
   }}
+  .card.watch-hit {{ border-color: var(--warn); box-shadow: 0 0 0 1px rgba(234, 179, 8, 0.35); }}
   .gas-card {{ margin-bottom: 0; }}
   .gas-label {{ font-size: 0.78rem; text-transform: uppercase; color: var(--muted); font-weight: 700; }}
   .gas-price {{ font-size: 1.45rem; font-weight: 800; color: var(--win); }}
   .gas-price .unit {{ font-size: 0.8rem; color: var(--muted); font-weight: 500; }}
   .gas-store {{ font-weight: 600; font-size: 0.9rem; }}
   .row-top {{ display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; flex-wrap: wrap; }}
+  .badge-row {{ display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }}
   .store-pill {{
     font-size: 0.75rem; font-weight: 700; background: var(--card-alt); border: 1px solid var(--border);
     padding: 2px 8px; border-radius: 6px;
+  }}
+  .unit-pill {{
+    font-size: 0.76rem; font-weight: 700; color: var(--accent); background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.35); padding: 1px 6px; border-radius: 6px; margin-left: 5px;
   }}
   .item-title {{ font-weight: 600; font-size: 0.94rem; margin-bottom: 4px; }}
   .deal-link {{ color: var(--text); text-decoration: none; }}
@@ -431,6 +610,7 @@ def render_dashboard_html(
   .muted {{ color: var(--muted); font-size: 0.8rem; }}
   .badge {{ font-size: 0.74rem; font-weight: 700; padding: 2px 7px; border-radius: 6px; color: #fff; }}
   .badge-win {{ background: var(--win); }}
+  .badge-drop {{ background: #15803d; }}
   .badge-local {{ background: #64748b; }}
   .badge-hot {{ background: var(--hot); }}
   .badge-disc {{ background: var(--accent); }}
@@ -468,6 +648,25 @@ def render_dashboard_html(
       <input id="searchInput" type="search" placeholder="{search_placeholder}" oninput="applyFilters()">
       <button id="sortBtn" type="button" class="sort-btn" onclick="toggleSort()">Sort: % Off ↓</button>
     </div>
+
+    <div class="watchlist-bar">
+      <div class="watch-row">
+        <input id="watchInput" type="text" placeholder="My Watchlist (device-only, e.g. ground beef, shrimp, 5w-30)..." onkeydown="if(event.key==='Enter'){{event.preventDefault();addWatchTerm();}}">
+        <button type="button" class="watch-btn" onclick="addWatchTerm()">+ Add</button>
+        <button id="watchOnlyBtn" type="button" class="watch-btn" onclick="toggleWatchOnly()">★ Watchlist (<span id="watchHitCount">0</span>)</button>
+      </div>
+      <div class="watch-chips" id="watchChips"></div>
+    </div>
+
+    <div class="chips" id="catChips">
+      <button type="button" class="chip cat-active" data-cat="ALL" onclick="selectCategory(this)">All Categories</button>
+      <button type="button" class="chip" data-cat="meat" onclick="selectCategory(this)">🥩 Meat</button>
+      <button type="button" class="chip" data-cat="penny" onclick="selectCategory(this)">🏷️ Penny/.03</button>
+      <button type="button" class="chip" data-cat="tools" onclick="selectCategory(this)">🔧 Tools</button>
+      <button type="button" class="chip" data-cat="auto" onclick="selectCategory(this)">🚗 Auto</button>
+      <button type="button" class="chip" data-cat="today" onclick="selectCategory(this)">🔥 Today Only</button>
+    </div>
+
     <div class="chips" id="storeChips">{"".join(chips_html)}</div>
   </div>
 
@@ -496,8 +695,77 @@ def render_dashboard_html(
   <div id="toast">Copied!</div>
 
 <script>
+  const WATCH_KEY = "gcd_private_watchlist_v1";
   let activeStore = "ALL";
-  let sortMode = "disc"; // "disc" (% off desc) or "price" (price asc)
+  let activeCat = "ALL";
+  let watchOnly = false;
+  let sortMode = "disc"; // "disc" (% off desc) | "price" (price asc) | "perlb" ($/lb asc)
+  let watchTerms = loadWatchTerms();
+
+  function loadWatchTerms() {{
+    try {{
+      const raw = window.localStorage.getItem(WATCH_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed.filter(x => typeof x === "string" && x.trim()) : [];
+    }} catch (e) {{
+      return [];
+    }}
+  }}
+
+  function saveWatchTerms() {{
+    try {{
+      window.localStorage.setItem(WATCH_KEY, JSON.stringify(watchTerms));
+    }} catch (e) {{}}
+  }}
+
+  function renderWatchChips() {{
+    const wrap = document.getElementById("watchChips");
+    if (!wrap) return;
+    wrap.innerHTML = "";
+    watchTerms.forEach((term, idx) => {{
+      const span = document.createElement("span");
+      span.className = "watch-chip";
+      span.textContent = "★ " + term + " ";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = "×";
+      btn.setAttribute("aria-label", "Remove " + term);
+      btn.onclick = () => {{
+        watchTerms.splice(idx, 1);
+        saveWatchTerms();
+        renderWatchChips();
+        applyFilters();
+      }};
+      span.appendChild(btn);
+      wrap.appendChild(span);
+    }});
+  }}
+
+  function addWatchTerm() {{
+    const inp = document.getElementById("watchInput");
+    const raw = (inp.value || "").trim();
+    if (!raw) return;
+    raw.split(",").map(s => s.trim().toLowerCase()).filter(Boolean).forEach(term => {{
+      if (!watchTerms.includes(term)) watchTerms.push(term);
+    }});
+    inp.value = "";
+    saveWatchTerms();
+    renderWatchChips();
+    applyFilters();
+  }}
+
+  function toggleWatchOnly() {{
+    watchOnly = !watchOnly;
+    const btn = document.getElementById("watchOnlyBtn");
+    if (btn) btn.classList.toggle("active", watchOnly);
+    applyFilters();
+  }}
+
+  function selectCategory(btn) {{
+    activeCat = btn.getAttribute("data-cat") || "ALL";
+    document.querySelectorAll("#catChips .chip").forEach(c => c.classList.toggle("cat-active", c === btn));
+    applyFilters();
+  }}
 
   function selectStore(btn) {{
     activeStore = btn.getAttribute("data-chip") || "ALL";
@@ -508,27 +776,42 @@ def render_dashboard_html(
   function applyFilters() {{
     const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
     let visibleDeals = 0;
+    let watchHits = 0;
     document.querySelectorAll(".filterable").forEach(el => {{
       const st = el.getAttribute("data-store") || "ALL";
+      const cats = (el.getAttribute("data-cats") || "").split(",").filter(Boolean);
       const txt = el.getAttribute("data-text") || "";
+      const isWatchHit = watchTerms.length > 0 && watchTerms.some(t => txt.includes(t));
+      el.classList.toggle("watch-hit", isWatchHit);
+      if (isWatchHit && el.classList.contains("deal-card")) watchHits++;
+
       const storeOk = (activeStore === "ALL") || (st === "ALL") || (st === activeStore);
+      const catOk = (activeCat === "ALL") || cats.includes(activeCat);
       const qOk = !q || txt.includes(q);
-      const show = storeOk && qOk;
+      const watchOk = !watchOnly || isWatchHit;
+      const show = storeOk && catOk && qOk && watchOk;
       el.classList.toggle("hidden", !show);
       if (show && el.classList.contains("deal-card")) visibleDeals++;
     }});
     const cntEl = document.getElementById("dealCount");
     if (cntEl) cntEl.textContent = String(visibleDeals);
+    const wEl = document.getElementById("watchHitCount");
+    if (wEl) wEl.textContent = String(watchHits);
   }}
 
   function toggleSort() {{
-    sortMode = (sortMode === "disc") ? "price" : "disc";
-    document.getElementById("sortBtn").textContent = (sortMode === "disc") ? "Sort: % Off ↓" : "Sort: Price ↑";
+    sortMode = (sortMode === "disc") ? "price" : ((sortMode === "price") ? "perlb" : "disc");
+    const labels = {{ disc: "Sort: % Off ↓", price: "Sort: Price ↑", perlb: "Sort: $/lb ↑" }};
+    document.getElementById("sortBtn").textContent = labels[sortMode];
     const container = document.getElementById("dealsContainer");
     const cards = Array.from(container.querySelectorAll(".deal-card"));
     cards.sort((a, b) => {{
       if (sortMode === "price") {{
         return parseFloat(a.dataset.price) - parseFloat(b.dataset.price);
+      }}
+      if (sortMode === "perlb") {{
+        const diff = parseFloat(a.dataset.perlb) - parseFloat(b.dataset.perlb);
+        return diff !== 0 ? diff : (parseFloat(a.dataset.price) - parseFloat(b.dataset.price));
       }}
       const dDiff = parseFloat(b.dataset.disc) - parseFloat(a.dataset.disc);
       return dDiff !== 0 ? dDiff : (parseFloat(b.dataset.score) - parseFloat(a.dataset.score));
@@ -563,6 +846,9 @@ def render_dashboard_html(
     try {{ document.execCommand("copy"); showToast("Copied: " + code); }} catch (e) {{ showToast(code); }}
     document.body.removeChild(ta);
   }}
+
+  renderWatchChips();
+  applyFilters();
 </script>
 </body>
 </html>
@@ -581,26 +867,30 @@ def write_dashboard_files(
     public_only: bool = False,
     public_out_path: Optional[Path] = None,
 ) -> Dict[str, Any]:
-    """Generate public index.html and (unless public_only=True) personal private.html copies."""
+    """Generate public index.html + manifest.json and (unless public_only=True) personal private.html copies."""
     public_html = render_dashboard_html(db, config, flyers_footer=flyers_footer, public=True)
+    manifest_json = json.dumps(build_pwa_manifest(), indent=2) + "\n"
     written: List[str] = []
     errors: List[str] = []
 
     if public_only:
         target = public_out_path or local_path or DEFAULT_LOCAL_DASHBOARD
-        try:
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(public_html, encoding="utf-8")
-            written.append(str(target))
-        except OSError as exc:
-            logger.warning("Could not write public dashboard to %s: %s", target, exc)
-            errors.append(f"{target}: {exc}")
+        manifest_target = target.parent / "manifest.json"
+        for path, content in ((target, public_html), (manifest_target, manifest_json)):
+            try:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(content, encoding="utf-8")
+                written.append(str(path))
+            except OSError as exc:
+                logger.warning("Could not write public dashboard asset to %s: %s", path, exc)
+                errors.append(f"{path}: {exc}")
         return {
             "written": written,
             "errors": errors,
             "bytes": len(public_html.encode("utf-8")),
             "private_bytes": 0,
             "public_path": str(target),
+            "manifest_path": str(manifest_target),
         }
 
     private_html = render_dashboard_html(db, config, flyers_footer=flyers_footer, public=False)
@@ -612,10 +902,12 @@ def write_dashboard_files(
     target_icloud_priv = icloud_private_path or (
         icloud_path.parent / "private.html" if icloud_path is not None else DEFAULT_ICLOUD_PRIVATE
     )
+    target_local_manifest = target_local_pub.parent / "manifest.json"
 
     for path, content in (
         (target_icloud_pub, public_html),
         (target_local_pub, public_html),
+        (target_local_manifest, manifest_json),
         (target_icloud_priv, private_html),
         (target_local_priv, private_html),
     ):
@@ -633,4 +925,5 @@ def write_dashboard_files(
         "bytes": len(public_html.encode("utf-8")),
         "private_bytes": len(private_html.encode("utf-8")),
         "public_path": str(target_local_pub),
+        "manifest_path": str(target_local_manifest),
     }
