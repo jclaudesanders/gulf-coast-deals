@@ -333,6 +333,35 @@ async def _fetch_py_gasbuddy_async(
     return prices_resp, station_dir
 
 
+def _format_py_gasbuddy_error(zip_code: str, exc: Exception) -> str:
+    """Return a clean one-line diagnostic without dumping raw Cloudflare HTML pages."""
+    raw = str(exc).strip() or repr(exc)
+    low = raw.lower()
+    exc_name = type(exc).__name__
+    is_cf_block = (
+        "just a moment" in low
+        or "cloudflare" in low
+        or "cf-mitigated" in low
+        or "enable javascript and cookies" in low
+        or "<!doctype html" in low
+        or "<html" in low
+        or ("403" in low and ("forbidden" in low or "challenge" in low or exc_name in ("APIError", "LibraryError")))
+        or exc_name == "CSRFTokenMissing"
+    )
+    if is_cf_block:
+        code = "403" if "403" in low or "just a moment" in low or "<!doctype html" in low or "<html" in low else exc_name
+        return (
+            f"py-gasbuddy({zip_code}) {code} Cloudflare block on runner IP "
+            "(using AAA metro average fallback)"
+        )
+    # Strip any accidental HTML tags / multiline whitespace and cap length
+    cleaned = re.sub(r"<[^>]+>", " ", raw)
+    cleaned = re.sub(r"\s+", " ", cleaned).strip()
+    if len(cleaned) > 140:
+        cleaned = cleaned[:137] + "..."
+    return f"py-gasbuddy({zip_code}) failed [{exc_name}]: {cleaned}"
+
+
 def fetch_py_gasbuddy_quotes(
     zip_codes: List[str],
     *,
@@ -341,10 +370,13 @@ def fetch_py_gasbuddy_quotes(
     max_age_days: int = 3,
     timeout_seconds: int = 12,
 ) -> Tuple[List[GasStationQuote], Optional[float], List[str]]:
-    """Fetch live station quotes using py-gasbuddy, logging exact failure diagnostics cleanly."""
+    """Fetch live station quotes using py-gasbuddy, logging clean one-line diagnostics."""
     errors: List[str] = []
     quotes: List[GasStationQuote] = []
     trend_avg: Optional[float] = None
+
+    # Suppress verbose HTML/challenge logging from py_gasbuddy internals
+    logging.getLogger("py_gasbuddy").setLevel(logging.CRITICAL)
 
     try:
         from py_gasbuddy.exceptions import APIError, CSRFTokenMissing, LibraryError, MissingSearchData  # type: ignore
@@ -381,21 +413,19 @@ def fetch_py_gasbuddy_quotes(
                 print(f"  [gas:py-gasbuddy] {msg}")
                 errors.append(msg)
         except (CSRFTokenMissing, APIError, LibraryError, MissingSearchData) as exc:
-            detail = str(exc).strip() or repr(exc)
-            hint = " (likely Cloudflare/WAF block or CSRF token challenge on runner IP)" if isinstance(exc, (CSRFTokenMissing, LibraryError)) else ""
-            msg = f"py-gasbuddy({z}) failed [{type(exc).__name__}]: {detail}{hint}"
+            msg = _format_py_gasbuddy_error(z, exc)
             logger.warning(msg)
             print(f"  [gas:py-gasbuddy] {msg}")
             errors.append(msg)
             break
         except (asyncio.TimeoutError, TimeoutError) as exc:
-            msg = f"py-gasbuddy({z}) timeout after {timeout_seconds}s: {exc!r}"
+            msg = f"py-gasbuddy({z}) timeout after {timeout_seconds}s"
             logger.warning(msg)
             print(f"  [gas:py-gasbuddy] {msg}")
             errors.append(msg)
             break
         except Exception as exc:
-            msg = f"py-gasbuddy({z}) unexpected error [{type(exc).__name__}]: {exc!r}"
+            msg = _format_py_gasbuddy_error(z, exc)
             logger.warning(msg)
             print(f"  [gas:py-gasbuddy] {msg}")
             errors.append(msg)

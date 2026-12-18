@@ -713,7 +713,7 @@ def extract_structured_ocr_items_with_gemini(
     cache_json_path: Optional[Path] = None,
     timeout_seconds: int = 30,
 ) -> Tuple[List[FlyerItem], str]:
-    """Use Gemini 2.5 Flash once per PDF SHA-256 to clean raw OCR text into structured FlyerItems.
+    """Use Gemini Flash once per PDF SHA-256 to clean raw OCR text into structured FlyerItems.
 
     Caches `structured_items` inside data/ocr_cache.json so subsequent runs cost zero tokens.
     Returns ([], 'fallback_regex') if GEMINI_API_KEY is absent or the API errors.
@@ -734,15 +734,13 @@ def extract_structured_ocr_items_with_gemini(
             "gemini_ocr_cache",
         )
 
-    from classifier import DEFAULT_GEMINI_MODEL, GEMINI_ENDPOINT_TEMPLATE, resolve_gemini_api_key
-    import requests as _requests
+    from classifier import post_gemini_generate_content, resolve_gemini_api_key, resolve_gemini_model
 
     api_key = resolve_gemini_api_key(config)
     if not api_key:
         return [], "fallback_regex"
 
-    model = str((config or {}).get("classifier", {}).get("model") or DEFAULT_GEMINI_MODEL)
-    url = GEMINI_ENDPOINT_TEMPLATE.format(model=model)
+    model = resolve_gemini_model(config)
     prompt = (
         f"You are extracting clean grocery specials from raw OCR text of a scanned {store} weekly ad.\n"
         "Fix OCR spacing/superscript prices (e.g., '$519' -> 5.19, '2/$5' -> 2.50 per ea), ignore store hours, "
@@ -754,19 +752,18 @@ def extract_structured_ocr_items_with_gemini(
     )
 
     try:
-        resp = _requests.post(
-            url,
-            headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
-            json={
+        payload, err, _used_model = post_gemini_generate_content(
+            api_key,
+            {
                 "contents": [{"parts": [{"text": prompt}]}],
                 "generationConfig": {"responseMimeType": "application/json", "temperature": 0.0},
             },
-            timeout=timeout_seconds,
+            model=model,
+            timeout_seconds=timeout_seconds,
         )
-        if not (200 <= resp.status_code < 300):
-            logger.warning("Gemini OCR cleanup HTTP %d for %s; falling back to regex", resp.status_code, store)
+        if err or not isinstance(payload, dict):
+            logger.warning("Gemini OCR cleanup failed for %s (%s); falling back to regex", store, err)
             return [], "fallback_regex"
-        payload = resp.json()
         parts = (payload.get("candidates", [{}])[0].get("content") or {}).get("parts") or []
         raw_json = "".join(str(p.get("text") or "") for p in parts if isinstance(p, dict)).strip()
         fence_m = re.search(r"```(?:json)?\s*(\[.*\])\s*```", raw_json, flags=re.DOTALL | re.IGNORECASE)
@@ -890,7 +887,7 @@ def render_ad_to_inline_parts(
                             ]
             except (OSError, subprocess.SubprocessError) as exc:
                 logger.warning("pdftoppm render failed; falling back to inline PDF: %s", exc)
-        # Gemini 2.5 Flash natively supports inline application/pdf when pdftoppm is absent
+        # Gemini Flash natively supports inline application/pdf when pdftoppm is absent
         return [
             {
                 "inline_data": {
@@ -924,7 +921,7 @@ def extract_structured_ad_with_gemini_multimodal(
     max_pages: int = 4,
     timeout_seconds: int = 45,
 ) -> Tuple[List[FlyerItem], str]:
-    """Send multi-column weekly ad page image(s) directly to Gemini 2.5 Flash multimodal.
+    """Send multi-column weekly ad page image(s) directly to Gemini Flash multimodal.
 
     Reads each product box spatially so adjacent columns never merge, caches
     the structured JSON list by SHA-256 in data/ocr_cache.json (zero repeat calls),
@@ -947,8 +944,7 @@ def extract_structured_ad_with_gemini_multimodal(
             "gemini_vision_cache",
         )
 
-    from classifier import DEFAULT_GEMINI_MODEL, GEMINI_ENDPOINT_TEMPLATE, resolve_gemini_api_key
-    import requests as _requests
+    from classifier import post_gemini_generate_content, resolve_gemini_api_key, resolve_gemini_model
 
     api_key = resolve_gemini_api_key(config)
     if not api_key:
@@ -958,8 +954,7 @@ def extract_structured_ad_with_gemini_multimodal(
     if not inline_parts:
         return [], "fallback_ocr"
 
-    model = str((config or {}).get("classifier", {}).get("model") or DEFAULT_GEMINI_MODEL)
-    url = GEMINI_ENDPOINT_TEMPLATE.format(model=model)
+    model = resolve_gemini_model(config)
     prompt = (
         f"You are reading a multi-column scanned {store} weekly grocery ad.\n"
         "Inspect each individual product box SPATIALLY so items from separate columns or adjacent boxes "
@@ -972,19 +967,18 @@ def extract_structured_ad_with_gemini_multimodal(
     )
 
     try:
-        resp = _requests.post(
-            url,
-            headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
-            json={
+        payload, err, _used_model = post_gemini_generate_content(
+            api_key,
+            {
                 "contents": [{"parts": [{"text": prompt}, *inline_parts]}],
                 "generationConfig": {"responseMimeType": "application/json", "temperature": 0.0},
             },
-            timeout=timeout_seconds,
+            model=model,
+            timeout_seconds=timeout_seconds,
         )
-        if not (200 <= resp.status_code < 300):
-            logger.warning("Gemini multimodal ad OCR HTTP %d for %s; falling back to local OCR", resp.status_code, store)
+        if err or not isinstance(payload, dict):
+            logger.warning("Gemini multimodal ad OCR failed for %s (%s); falling back to local OCR", store, err)
             return [], "fallback_ocr"
-        payload = resp.json()
         parts = (payload.get("candidates", [{}])[0].get("content") or {}).get("parts") or []
         raw_json = "".join(str(p.get("text") or "") for p in parts if isinstance(p, dict)).strip()
         fence_m = re.search(r"```(?:json)?\s*(\[.*\])\s*```", raw_json, flags=re.DOTALL | re.IGNORECASE)

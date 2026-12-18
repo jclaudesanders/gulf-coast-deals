@@ -1,12 +1,13 @@
-"""Dynamic, cached LLM product classifier using Gemini 2.5 Flash with heuristic fallback.
+"""Dynamic, cached LLM product classifier using Gemini Flash with heuristic fallback.
 
 Caches public classifications in data/category_cache.json keyed by
 `store|clean_description` (auto-pruned at 60 days, zero personal data) so each
 unique product is classified once.
 
 On each run, collects only uncached items and sends them in a single batched
-JSON call to Gemini (`gemini-2.5-flash` via GEMINI_API_KEY env var / GitHub
-Secret), returning a strict JSON map of `id -> category` from:
+JSON call to Gemini (`gemini-flash-latest` with automatic fallback/model
+discovery on HTTP 404 via GEMINI_API_KEY env var / GitHub Secret), returning
+a strict JSON map of `id -> category` from:
   meat, pantry, dairy_produce, household, tools, auto, grill_outdoor, gas, other
 
 If GEMINI_API_KEY is unset or the API fails, degrades cleanly to the existing
@@ -31,8 +32,17 @@ from db import DealsDB, PROJECT_ROOT, utc_now_iso
 logger = logging.getLogger("gulf_coast_deals.classifier")
 
 DEFAULT_CATEGORY_CACHE_PATH = PROJECT_ROOT / "data" / "category_cache.json"
-DEFAULT_GEMINI_MODEL = "gemini-2.5-flash"
+DEFAULT_GEMINI_MODEL = "gemini-flash-latest"
+GEMINI_FALLBACK_MODELS: Tuple[str, ...] = (
+    "gemini-flash-latest",
+    "gemini-3-flash-preview",
+    "gemini-2.5-flash-lite",
+    "gemini-2.0-flash",
+)
 GEMINI_ENDPOINT_TEMPLATE = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+GEMINI_MODELS_URL = "https://generativelanguage.googleapis.com/v1beta/models"
+
+_RESOLVED_GEMINI_MODEL: Optional[str] = None
 
 ALLOWED_CATEGORIES = (
     "meat",
@@ -274,6 +284,127 @@ def _extract_json_object(raw_text: str) -> Dict[str, Any]:
     return {}
 
 
+def resolve_gemini_model(config: Optional[Dict[str, Any]] = None) -> str:
+    """Resolve preferred Gemini Flash model (env override -> config -> DEFAULT_GEMINI_MODEL)."""
+    env_model = os.environ.get("GEMINI_MODEL", "").strip()
+    if env_model:
+        return env_model
+    cfg_model = str((config or {}).get("classifier", {}).get("model") or "").strip()
+    if cfg_model and cfg_model != "gemini-2.5-flash":
+        return cfg_model
+    return DEFAULT_GEMINI_MODEL
+
+
+def discover_active_flash_models(api_key: str, *, timeout_seconds: int = 10) -> List[str]:
+    """Query Gemini v1beta/models to find active generateContent Flash models for this API key."""
+    if not api_key:
+        return []
+    try:
+        resp = requests.get(
+            GEMINI_MODELS_URL,
+            headers={"x-goog-api-key": api_key},
+            timeout=timeout_seconds,
+        )
+        if not (200 <= resp.status_code < 300):
+            return []
+        payload = resp.json()
+    except (requests.RequestException, ValueError):
+        return []
+
+    excluded = ("tts", "audio", "image", "live", "robotics", "embedding", "customtools", "thinking", "exp")
+    candidates: List[str] = []
+    for m in payload.get("models") or []:
+        if not isinstance(m, dict):
+            continue
+        methods = m.get("supportedGenerationMethods") or []
+        if "generateContent" not in methods:
+            continue
+        short = str(m.get("name") or "").strip()
+        if short.startswith("models/"):
+            short = short[len("models/"):]
+        low = short.lower()
+        if "flash" not in low or any(bad in low for bad in excluded):
+            continue
+        candidates.append(short)
+
+    def _rank(name: str) -> Tuple[int, int, str]:
+        low = name.lower()
+        if low == "gemini-flash-latest":
+            return (0, 0, low)
+        ver_m = re.search(r"gemini-(\d+(?:\.\d+)?)", low)
+        ver_num = int(float(ver_m.group(1)) * 10) if ver_m else 0
+        is_lite = 1 if "lite" in low else 0
+        is_preview = 1 if "preview" in low else 0
+        # Prefer higher version, non-lite, non-preview
+        return (1, -(ver_num * 10 - is_lite * 2 - is_preview), low)
+
+    return sorted(set(candidates), key=_rank)
+
+
+def post_gemini_generate_content(
+    api_key: str,
+    body: Dict[str, Any],
+    *,
+    model: Optional[str] = None,
+    timeout_seconds: int = 30,
+) -> Tuple[Optional[Dict[str, Any]], Optional[str], str]:
+    """POST to Gemini generateContent with automatic HTTP 404 model fallback & discovery."""
+    global _RESOLVED_GEMINI_MODEL
+    requested = (model or DEFAULT_GEMINI_MODEL).strip()
+    if requested == "gemini-2.5-flash":
+        requested = DEFAULT_GEMINI_MODEL
+
+    queue: List[str] = []
+    if _RESOLVED_GEMINI_MODEL and (model is None or requested == DEFAULT_GEMINI_MODEL):
+        queue.append(_RESOLVED_GEMINI_MODEL)
+    for cand in (requested, *GEMINI_FALLBACK_MODELS):
+        if cand and cand not in queue:
+            queue.append(cand)
+
+    tried: set[str] = set()
+    discovered = False
+    last_err: Optional[str] = None
+    last_model = requested
+
+    idx = 0
+    while idx < len(queue):
+        cand_model = queue[idx]
+        idx += 1
+        if cand_model in tried:
+            continue
+        tried.add(cand_model)
+        last_model = cand_model
+        url = GEMINI_ENDPOINT_TEMPLATE.format(model=cand_model)
+        try:
+            resp = requests.post(
+                url,
+                headers={
+                    "Content-Type": "application/json",
+                    "x-goog-api-key": api_key,
+                },
+                json=body,
+                timeout=timeout_seconds,
+            )
+            if 200 <= resp.status_code < 300:
+                _RESOLVED_GEMINI_MODEL = cand_model
+                return resp.json(), None, cand_model
+            err_snippet = re.sub(r"\s+", " ", (resp.text or "")).strip()[:160]
+            last_err = f"Gemini HTTP {resp.status_code} ({cand_model}): {err_snippet}"
+            if resp.status_code == 404:
+                logger.warning("Gemini model %s unavailable (HTTP 404); trying next Flash model", cand_model)
+                if not discovered:
+                    discovered = True
+                    for live_m in discover_active_flash_models(api_key):
+                        if live_m not in tried and live_m not in queue:
+                            queue.append(live_m)
+                continue
+            return None, last_err, cand_model
+        except (requests.RequestException, ValueError) as exc:
+            return None, f"Gemini request error ({cand_model}): {exc}", cand_model
+
+    return None, last_err or "Gemini failed on all candidate Flash models", last_model
+
+
 def call_gemini_batch_classifier(
     items: List[Dict[str, Any]],
     api_key: str,
@@ -285,7 +416,6 @@ def call_gemini_batch_classifier(
     if not items:
         return {}, None
 
-    url = GEMINI_ENDPOINT_TEMPLATE.format(model=model)
     prompt = _build_gemini_prompt(items)
     body = {
         "contents": [{"parts": [{"text": prompt}]}],
@@ -294,32 +424,25 @@ def call_gemini_batch_classifier(
             "temperature": 0.0,
         },
     }
-    try:
-        resp = requests.post(
-            url,
-            headers={
-                "Content-Type": "application/json",
-                "x-goog-api-key": api_key,
-            },
-            json=body,
-            timeout=timeout_seconds,
-        )
-        if not (200 <= resp.status_code < 300):
-            return {}, f"Gemini HTTP {resp.status_code}: {resp.text[:160]}"
-        payload = resp.json()
-    except (requests.RequestException, ValueError) as exc:
-        return {}, f"Gemini request error: {exc}"
+    payload, err, used_model = post_gemini_generate_content(
+        api_key,
+        body,
+        model=model,
+        timeout_seconds=timeout_seconds,
+    )
+    if err or not isinstance(payload, dict):
+        return {}, err or "Gemini returned empty payload"
 
     try:
         candidates = payload.get("candidates") or []
         parts = (candidates[0].get("content") or {}).get("parts") or []
         raw_text = "".join(str(p.get("text") or "") for p in parts if isinstance(p, dict))
     except (IndexError, AttributeError, TypeError) as exc:
-        return {}, f"Gemini malformed response: {exc}"
+        return {}, f"Gemini malformed response ({used_model}): {exc}"
 
     raw_map = _extract_json_object(raw_text)
     if not raw_map:
-        return {}, "Gemini returned empty or non-JSON classification map"
+        return {}, f"Gemini returned empty or non-JSON classification map ({used_model})"
 
     validated: Dict[str, str] = {}
     for k, v in raw_map.items():
@@ -347,7 +470,7 @@ def classify_items_batch(
     now_iso = ref.isoformat()
     cache = load_category_cache(cache_path, max_age_days=max_age_days, as_of=ref)
     api_key = resolve_gemini_api_key(config)
-    model = str((config or {}).get("classifier", {}).get("model") or DEFAULT_GEMINI_MODEL)
+    model = resolve_gemini_model(config)
 
     results: Dict[str, str] = {}
     uncached_by_key: Dict[str, Dict[str, Any]] = {}
