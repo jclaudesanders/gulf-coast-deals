@@ -20,6 +20,7 @@ from urllib.parse import urlparse
 from classifier import ALLOWED_CATEGORY_SET, load_category_cache, make_category_key
 from collectors.azure import get_azure_drop_fee_pct
 from collectors.common import (
+    CST_TZ,
     build_store_search_url,
     clean_description,
     is_date_expired_cst,
@@ -73,6 +74,91 @@ _PWA_SVG_ICON = (
     "%20font-weight%3D%27800%27%20fill%3D%27%2338bdf8%27%20text-anchor%3D%27middle%27%3EGC%3C%2Ftext%3E"
     "%3C%2Fsvg%3E"
 )
+
+
+def build_public_summary_json(
+    db: DealsDB,
+    config: Dict[str, Any],
+) -> Dict[str, Any]:
+    """Build a compact (~2 KB) public summary JSON for Siri Shortcuts & iOS widgets.
+
+    Strictly public data only: net regular/diesel gas, top 3 deals with clean
+    titles & direct retailer URLs, Azure drop cutoff, and total deal count.
+    """
+    loc = config.get("location", {})
+    home_zip = str(loc.get("home_zip") or "39560")
+    cutoff_date = str(config.get("stores", {}).get("azure_drop_cutoff_date") or "")
+    updated_cst = datetime.now(CST_TZ).strftime("%Y-%m-%d %I:%M %p %Z")
+
+    # Best net regular & diesel gas
+    gas_rows = db.conn.execute(
+        """
+        SELECT store, brand, raw_price, unit_price, metadata_json
+        FROM price_history
+        WHERE source = 'gas'
+        ORDER BY observed_at DESC, unit_price ASC
+        """
+    ).fetchall()
+    gas_summary: Dict[str, Dict[str, Any]] = {}
+    for r in gas_rows:
+        ft = str(r["brand"] or "regular").lower()
+        if ft not in ("regular", "diesel"):
+            continue
+        if ft not in gas_summary or float(r["unit_price"]) < gas_summary[ft]["net_price"]:
+            meta = json.loads(r["metadata_json"] or "{}")
+            gas_summary[ft] = {
+                "net_price": round(float(r["unit_price"]), 3),
+                "pump_price": round(float(meta.get("pump_price", r["raw_price"])), 3),
+                "station": str(r["store"]),
+                "city": str(meta.get("city") or ""),
+                "zip": str(meta.get("zip") or home_zip),
+                "reward_note": str(meta.get("reward_note") or ""),
+            }
+
+    # Active non-expired public deals
+    raw_deals = db.conn.execute(
+        """
+        SELECT store, title, price, discount_pct, expires_at, url
+        FROM deals_found
+        WHERE tags_json NOT LIKE '%suppressed-fake-discount%'
+        ORDER BY COALESCE(discount_pct, 0) DESC, score DESC, found_at DESC
+        LIMIT 400
+        """
+    ).fetchall()
+    valid_deals: List[Dict[str, Any]] = []
+    seen_keys = set()
+    for r in raw_deals:
+        if is_expired_url(r["url"]) or is_date_expired_cst(r["expires_at"]) or is_expired_text_or_url(r["title"], r["url"]):
+            continue
+        store = str(r["store"] or "")
+        clean_t = clean_description(str(r["title"] or ""), store=store, max_len=95)
+        clean_t = re.sub(
+            r"\s+\$\d+(?:\.\d{2})?/[a-z_]+\s+vs\s+\$\d+(?:\.\d{2})?/[a-z_]+\s+.*baseline\s*$",
+            "",
+            clean_t,
+            flags=re.IGNORECASE,
+        ).strip() or clean_t
+        dkey = (store.lower(), " ".join(clean_t.lower().split()))
+        if dkey in seen_keys:
+            continue
+        seen_keys.add(dkey)
+        valid_deals.append(
+            {
+                "title": clean_t,
+                "store": store,
+                "price": round(float(r["price"]), 2) if r["price"] is not None else None,
+                "discount_pct": round(float(r["discount_pct"]), 1) if r["discount_pct"] is not None else None,
+                "url": resolve_deal_url(store, clean_t, r["url"]),
+            }
+        )
+
+    return {
+        "updated_at_cst": updated_cst,
+        "gas": gas_summary,
+        "top_deals": valid_deals[:3],
+        "azure_cutoff": cutoff_date,
+        "total_deals": len(valid_deals),
+    }
 
 
 def build_pwa_manifest() -> Dict[str, Any]:
@@ -394,7 +480,9 @@ def render_dashboard_html(
             else _esc(r["compare_item"])
         )
         azure_items_html.append(
-            f'<div class="card filterable" data-store="Azure Standard" data-cats="" '
+            f'<div class="card azure-card filterable" data-store="Azure Standard" data-cats="" '
+            f'data-title="{_esc(r["compare_item"])}" data-unit-price="{float(r["compare_unit_price"]):.4f}" '
+            f'data-unit="{_esc(u)}" data-url="{html.escape(az_url, quote=True)}" '
             f'data-text="{_esc((r["canonical_name"] + " " + r["compare_item"] + " " + r["local_store"]).lower())}">'
             f'<div class="row-top"><span class="item-title">{_esc(r["canonical_name"].title())}</span>'
             f'<span class="badge {badge_cls}">{sign}{abs(spct):.0f}% → {_esc("AZURE" if is_az else r["local_store"].upper())}</span></div>'
@@ -510,17 +598,25 @@ def render_dashboard_html(
             else ""
         )
         per_lb_sort = unit_price if (unit_price is not None and unit_name == "lb") else 999999.0
+        card_id = f"{store.lower()}|{display_title.lower()[:80]}"
+        up_attr = f"{unit_price:.4f}" if unit_price is not None else ""
         deal_items_html.append(
-            f'<div class="card deal-card filterable" data-store="{_esc(store)}" '
+            f'<div class="card deal-card filterable" data-id="{_esc(card_id)}" data-store="{_esc(store)}" '
+            f'data-title="{_esc(display_title)}" data-url="{html.escape(clean_url, quote=True)}" '
             f'data-cats="{_esc(",".join(quick_cats))}" '
             f'data-disc="{disc:.2f}" data-price="{price if price >= 0 else 999999:.2f}" '
+            f'data-unit-price="{up_attr}" data-unit="{_esc(unit_name)}" '
             f'data-perlb="{per_lb_sort:.4f}" data-score="{score}" '
             f'data-text="{_esc((store + " " + display_title + " " + " ".join(tags) + " " + category).lower())}">'
             f'<div class="row-top"><span class="store-pill">{_esc(store)}</span>'
             f'<div class="badge-row">{today_badge} {atl_badge} {drop_badge} {disc_badge} {code_btn}</div></div>'
             f'<div class="item-title">{link_html}</div>'
             f'<div class="price-line"><strong>{price_disp}</strong>{unit_disp} {reg_disp}</div>'
-            f'<div class="tags">{tag_pills}</div>'
+            f'<div class="card-foot"><div class="tags">{tag_pills}</div>'
+            f'<div class="card-actions">'
+            f'<button type="button" class="act-btn trip-toggle" onclick="toggleTripItem(this)">+ List</button>'
+            f'<button type="button" class="act-btn" onclick="shareDeal(this)">Share ↗</button>'
+            f'</div></div>'
             f'</div>'
         )
     if not deal_items_html:
@@ -530,7 +626,10 @@ def render_dashboard_html(
     for r in staple_rows:
         u = str(r["unit"])
         staple_rows_html.append(
-            f'<tr class="filterable" data-store="ALL" data-cats="" data-text="{_esc((str(r["canonical_name"]) + " " + str(r["category"])).lower())}">'
+            f'<tr class="filterable staple-row" data-store="ALL" data-cats="" '
+            f'data-staple="{_esc(str(r["canonical_name"]).lower())}" '
+            f'data-unit-price="{float(r["baseline_unit_price"]):.4f}" data-unit="{_esc(u)}" '
+            f'data-text="{_esc((str(r["canonical_name"]) + " " + str(r["category"])).lower())}">'
             f'<td>{_esc(str(r["canonical_name"]).title())}</td>'
             f'<td class="num">${float(r["baseline_unit_price"]):.2f}/{_esc(u)}</td>'
             f'<td class="num">{int(r["purchase_count"])}</td>'
@@ -562,7 +661,7 @@ def render_dashboard_html(
             f'  <details>\n'
             f'    <summary>📊 Staple Baselines ({len(staple_rows)})</summary>\n'
             f'    <div class="sec-body">\n'
-            f'      <table>\n'
+            f'      <table id="staplesTable">\n'
             f'        <thead><tr><th>Staple</th><th class="num">Baseline</th><th class="num">Buys</th><th>Last</th></tr></thead>\n'
             f'        <tbody>{"".join(staple_rows_html)}</tbody>\n'
             f'      </table>\n'
@@ -602,17 +701,88 @@ def render_dashboard_html(
     margin: 0; padding: 12px 12px 64px; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
     background: var(--bg); color: var(--text); line-height: 1.4; max-width: 820px; margin-inline: auto;
   }}
-  header {{ margin-bottom: 10px; }}
+  header {{ margin-bottom: 10px; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }}
   h1 {{ margin: 0 0 4px; font-size: 1.35rem; letter-spacing: -0.02em; }}
   .sub {{ font-size: 0.82rem; color: var(--muted); }}
+  .trip-open-btn {{
+    padding: 7px 11px; border-radius: 10px; border: 1px solid var(--accent);
+    background: var(--card); color: var(--accent); font-weight: 700; font-size: 0.82rem;
+    white-space: nowrap; cursor: pointer; flex-shrink: 0;
+  }}
   .controls {{
     position: sticky; top: 0; z-index: 20; background: var(--bg);
     padding: 8px 0 10px; border-bottom: 1px solid var(--border); margin-bottom: 12px;
   }}
-  .search-row {{ display: flex; gap: 8px; margin-bottom: 8px; width: 100%; }}
+  .search-row {{ display: flex; gap: 6px; margin-bottom: 8px; width: 100%; }}
   #searchInput {{
-    flex: 1; min-width: 0; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border);
-    background: var(--card); color: var(--text); font-size: 0.95rem; box-sizing: border-box;
+    flex: 1; min-width: 0; padding: 9px 10px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text); font-size: 0.94rem; box-sizing: border-box;
+  }}
+  .scan-btn {{
+    padding: 0 10px; border-radius: 10px; border: 1px solid var(--accent);
+    background: rgba(56, 189, 248, 0.14); color: var(--accent); font-weight: 700;
+    font-size: 0.82rem; white-space: nowrap; cursor: pointer; flex-shrink: 0;
+  }}
+  .instore-box {{
+    margin-bottom: 8px; background: var(--card-alt); border: 1px solid var(--border); border-radius: 10px;
+  }}
+  .instore-box summary {{ padding: 8px 11px; font-size: 0.86rem; font-weight: 700; }}
+  .calc-grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 0 10px 8px; }}
+  .calc-grid input {{
+    width: 100%; min-width: 0; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text); font-size: 0.9rem; box-sizing: border-box;
+  }}
+  .calc-full {{ grid-column: 1 / -1; }}
+  .calc-out {{ padding: 0 10px 10px; font-size: 0.82rem; }}
+  .calc-metric {{ font-size: 1rem; font-weight: 800; color: var(--win); margin-bottom: 4px; }}
+  .upc-links {{ display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }}
+  .upc-link {{
+    display: inline-block; padding: 4px 8px; border-radius: 7px; font-size: 0.76rem; font-weight: 600;
+    background: var(--card); border: 1px solid var(--border); color: var(--accent); text-decoration: none;
+  }}
+  .card-foot {{ display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; margin-top: 6px; flex-wrap: wrap; }}
+  .card-actions {{ display: flex; gap: 6px; margin-left: auto; }}
+  .act-btn {{
+    padding: 4px 9px; border-radius: 7px; border: 1px solid var(--border); background: var(--card-alt);
+    color: var(--text); font-size: 0.75rem; font-weight: 600; cursor: pointer; white-space: nowrap;
+  }}
+  .act-btn.in-trip {{ background: var(--win); color: #fff; border-color: var(--win); }}
+  .modal-backdrop {{
+    position: fixed; inset: 0; background: rgba(2, 6, 23, 0.78); z-index: 90;
+    display: flex; align-items: flex-end; justify-content: center; padding: 12px;
+  }}
+  .modal-sheet {{
+    width: 100%; max-width: 540px; max-height: 85vh; overflow-y: auto;
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px;
+  }}
+  .modal-head {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }}
+  .modal-head h2 {{ margin: 0; font-size: 1.05rem; }}
+  .modal-close {{
+    border: 1px solid var(--border); background: var(--card-alt); color: var(--text);
+    border-radius: 8px; padding: 4px 10px; font-size: 0.9rem; font-weight: 700; cursor: pointer;
+  }}
+  .scan-viewport {{
+    position: relative; width: 100%; aspect-ratio: 4 / 3; background: #000;
+    border-radius: 12px; overflow: hidden; margin-bottom: 8px;
+  }}
+  #scanVideo {{ width: 100%; height: 100%; object-fit: cover; display: block; }}
+  .scan-reticle {{
+    position: absolute; inset: 22% 14%; border: 2px solid var(--accent); border-radius: 10px;
+    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.38); pointer-events: none;
+  }}
+  .trip-store-hdr {{
+    font-size: 0.8rem; font-weight: 800; text-transform: uppercase; color: var(--accent);
+    margin: 10px 0 5px; border-bottom: 1px solid var(--border); padding-bottom: 3px;
+  }}
+  .trip-item {{
+    display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 0.88rem;
+  }}
+  .trip-item.done .trip-name {{ text-decoration: line-through; color: var(--muted); }}
+  .trip-name {{ flex: 1; min-width: 0; }}
+  .trip-price {{ font-weight: 700; white-space: nowrap; }}
+  .trip-foot {{
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); flex-wrap: wrap;
   }}
   #watchInput {{
     display: block; width: 100%; max-width: 100%; min-width: 0; padding: 9px 12px;
@@ -723,15 +893,29 @@ def render_dashboard_html(
 </head>
 <body>
   <header>
-    <h1>Gulf Coast Deals</h1>
-    <div class="sub">{header_sub}</div>
+    <div>
+      <h1>Gulf Coast Deals</h1>
+      <div class="sub">{header_sub}</div>
+    </div>
+    <button type="button" class="trip-open-btn" onclick="openTripModal()">🛒 Trip (<span id="tripCount">0</span>)</button>
   </header>
 
   <div class="controls">
     <div class="search-row">
       <input id="searchInput" type="search" placeholder="{search_placeholder}" oninput="applyFilters()">
+      <button id="scanBtn" type="button" class="scan-btn" onclick="openScanner()">📷 Scan</button>
       <button id="sortBtn" type="button" class="sort-btn" onclick="toggleSort()">Sort: % Off ↓</button>
     </div>
+
+    <details id="inStoreCheck" class="instore-box">
+      <summary>🧮 In-Store Check (Unit Price &amp; UPC Compare)</summary>
+      <div class="calc-grid">
+        <input id="calcItem" class="calc-full" type="text" placeholder="Item name or scanned UPC (e.g. Bread Flour)" oninput="runUnitPriceCheck()">
+        <input id="calcPrice" type="number" step="0.01" min="0" inputmode="decimal" placeholder="Shelf price ($)" oninput="runUnitPriceCheck()">
+        <input id="calcSize" type="text" placeholder="Pack size (e.g. 25 lb, 16 oz, 5 qt)" oninput="runUnitPriceCheck()">
+      </div>
+      <div id="calcResult" class="calc-out muted">Scan a barcode or enter shelf price + pack size to compare $/lb, $/oz, or $/qt against loaded deals.</div>
+    </details>
 
     <div class="watchlist-bar">
       <div class="watch-stack">
@@ -780,13 +964,56 @@ def render_dashboard_html(
   <div class="flyers-bar">{_esc(flyers_footer)}</div>
   <div id="toast">Copied!</div>
 
+  <!-- Barcode Scanner Modal -->
+  <div id="scannerModal" class="modal-backdrop hidden" onclick="if(event.target===this)closeScanner()">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2>📷 Scan Product Barcode</h2>
+        <button type="button" class="modal-close" onclick="closeScanner()">× Close</button>
+      </div>
+      <div class="scan-viewport">
+        <video id="scanVideo" playsinline autoplay muted></video>
+        <div class="scan-reticle"></div>
+      </div>
+      <div id="scanStatus" class="muted" style="margin-bottom:8px;">Point rear camera at a UPC barcode...</div>
+      <div class="watch-row" style="display:flex;gap:6px;">
+        <input id="manualUpcInput" type="text" inputmode="numeric" placeholder="Or type/paste UPC manually..." style="flex:1;min-width:0;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--card-alt);color:var(--text);">
+        <button type="button" class="sort-btn" style="padding:8px 12px;" onclick="handleDecodedUpc(document.getElementById('manualUpcInput').value)">Lookup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Private Shopping Trip List Modal -->
+  <div id="tripModal" class="modal-backdrop hidden" onclick="if(event.target===this)closeTripModal()">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2>🛒 My Shopping Trip</h2>
+        <button type="button" class="modal-close" onclick="closeTripModal()">× Close</button>
+      </div>
+      <div id="tripListBody"></div>
+      <div class="trip-foot">
+        <div id="tripSubtotal" style="font-weight:700;font-size:0.92rem;">Est. Subtotal: $0.00</div>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="act-btn" onclick="clearCheckedTripItems()">Clear Checked</button>
+          <button type="button" class="act-btn" onclick="clearAllTripItems()">Clear All</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
 <script>
   const WATCH_KEY = "gcd_private_watchlist_v1";
+  const TRIP_KEY = "gcd_trip_list_v1";
   let activeStore = "ALL";
   let activeCat = "ALL";
   let watchOnly = false;
   let sortMode = "disc"; // "disc" (% off desc) | "price" (price asc) | "perlb" ($/lb asc)
   let watchTerms = loadWatchTerms();
+  let tripItems = loadTripItems();
+  let scanStream = null;
+  let scanRafId = null;
+  let zxingControls = null;
+  let lastScannedUpc = "";
 
   function loadWatchTerms() {{
     try {{
@@ -933,7 +1160,411 @@ def render_dashboard_html(
     document.body.removeChild(ta);
   }}
 
+  // ---------------- Private Shopping Trip List (localStorage) ----------------
+  function loadTripItems() {{
+    try {{
+      const raw = window.localStorage.getItem(TRIP_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    }} catch (e) {{
+      return [];
+    }}
+  }}
+
+  function saveTripItems() {{
+    try {{
+      window.localStorage.setItem(TRIP_KEY, JSON.stringify(tripItems));
+    }} catch (e) {{}}
+    syncTripButtons();
+  }}
+
+  function syncTripButtons() {{
+    const ids = new Set(tripItems.map(x => x.id));
+    document.querySelectorAll(".deal-card").forEach(card => {{
+      const btn = card.querySelector(".trip-toggle");
+      if (!btn) return;
+      const inList = ids.has(card.dataset.id);
+      btn.classList.toggle("in-trip", inList);
+      btn.textContent = inList ? "✓ In List" : "+ List";
+    }});
+    const cntEl = document.getElementById("tripCount");
+    if (cntEl) cntEl.textContent = String(tripItems.filter(x => !x.checked).length);
+  }}
+
+  function toggleTripItem(btn) {{
+    const card = btn.closest(".deal-card");
+    if (!card) return;
+    const id = card.dataset.id || "";
+    const idx = tripItems.findIndex(x => x.id === id);
+    if (idx >= 0) {{
+      tripItems.splice(idx, 1);
+      showToast("Removed from Trip List");
+    }} else {{
+      const rawP = parseFloat(card.dataset.price);
+      tripItems.push({{
+        id: id,
+        store: card.dataset.store || "Store",
+        title: card.dataset.title || "Item",
+        price: (isFinite(rawP) && rawP < 99999) ? rawP : 0,
+        url: card.dataset.url || "",
+        checked: false
+      }});
+      showToast("Added to Trip List");
+    }}
+    saveTripItems();
+  }}
+
+  function openTripModal() {{
+    renderTripModal();
+    document.getElementById("tripModal").classList.remove("hidden");
+  }}
+
+  function closeTripModal() {{
+    document.getElementById("tripModal").classList.add("hidden");
+  }}
+
+  function renderTripModal() {{
+    const body = document.getElementById("tripListBody");
+    const subEl = document.getElementById("tripSubtotal");
+    if (!body) return;
+    if (!tripItems.length) {{
+      body.innerHTML = '<div class="empty">Your Trip List is empty. Tap <strong>+ List</strong> on any deal card to add items (saved privately on this device).</div>';
+      if (subEl) subEl.textContent = "Est. Subtotal: $0.00";
+      return;
+    }}
+    const grouped = {{}};
+    tripItems.forEach((it, idx) => {{
+      const st = it.store || "Other";
+      if (!grouped[st]) grouped[st] = [];
+      grouped[st].push({{ item: it, idx: idx }});
+    }});
+    body.innerHTML = "";
+    let totalAll = 0;
+    let totalRem = 0;
+    Object.keys(grouped).sort().forEach(store => {{
+      const hdr = document.createElement("div");
+      hdr.className = "trip-store-hdr";
+      hdr.textContent = store + " (" + grouped[store].length + ")";
+      body.appendChild(hdr);
+      grouped[store].forEach(entry => {{
+        const it = entry.item;
+        const p = Number(it.price) || 0;
+        totalAll += p;
+        if (!it.checked) totalRem += p;
+        const row = document.createElement("div");
+        row.className = "trip-item" + (it.checked ? " done" : "");
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = !!it.checked;
+        cb.onchange = () => {{
+          tripItems[entry.idx].checked = cb.checked;
+          saveTripItems();
+          renderTripModal();
+        }};
+        const nm = document.createElement("div");
+        nm.className = "trip-name";
+        nm.textContent = it.title;
+        const pr = document.createElement("div");
+        pr.className = "trip-price";
+        pr.textContent = p > 0 ? ("$" + p.toFixed(2)) : "Promo";
+        const rm = document.createElement("button");
+        rm.type = "button";
+        rm.className = "act-btn";
+        rm.textContent = "×";
+        rm.onclick = () => {{
+          tripItems.splice(entry.idx, 1);
+          saveTripItems();
+          renderTripModal();
+        }};
+        row.appendChild(cb);
+        row.appendChild(nm);
+        row.appendChild(pr);
+        row.appendChild(rm);
+        body.appendChild(row);
+      }});
+    }});
+    if (subEl) {{
+      subEl.textContent = "Remaining: $" + totalRem.toFixed(2) + " (Total: $" + totalAll.toFixed(2) + ")";
+    }}
+  }}
+
+  function clearCheckedTripItems() {{
+    tripItems = tripItems.filter(x => !x.checked);
+    saveTripItems();
+    renderTripModal();
+  }}
+
+  function clearAllTripItems() {{
+    tripItems = [];
+    saveTripItems();
+    renderTripModal();
+  }}
+
+  // ---------------- Native iOS / Web Share Button ----------------
+  function shareDeal(btn) {{
+    const card = btn.closest(".deal-card");
+    if (!card) return;
+    const store = card.dataset.store || "";
+    const title = card.dataset.title || "Gulf Coast Deal";
+    const rawP = parseFloat(card.dataset.price);
+    const pStr = (isFinite(rawP) && rawP < 99999) ? (" — $" + rawP.toFixed(2)) : "";
+    const url = card.dataset.url || window.location.href;
+    const shareText = "[" + store + "] " + title + pStr;
+    if (navigator.share) {{
+      navigator.share({{ title: shareText, text: shareText, url: url }}).catch(() => {{}});
+    }} else {{
+      const full = shareText + " " + url;
+      if (navigator.clipboard && navigator.clipboard.writeText) {{
+        navigator.clipboard.writeText(full).then(() => showToast("Deal copied to share!")).catch(() => fallbackCopy(full));
+      }} else {{
+        fallbackCopy(full);
+      }}
+    }}
+  }}
+
+  // ---------------- In-Store Unit-Price Calculator + Live Comparison ----------------
+  function parseSizeSpecJs(raw) {{
+    const s = (raw || "").trim().toLowerCase();
+    const m = s.match(/(\d+(?:\.\d+)?)\s*(fl\.?\s*oz|lbs?|pounds?|oz|ounces?|kg|g|grams?|gal|gallons?|qts?|quarts?|pts?|pints?|ml|l|liters?|ea|each|ct|pk|pack)?/);
+    if (!m) return null;
+    const qty = parseFloat(m[1]);
+    if (!isFinite(qty) || qty <= 0) return null;
+    const u = (m[2] || "ea").replace(/\./g, "").replace(/\s+/g, " ").trim();
+    if (["lb", "lbs", "pound", "pounds"].includes(u)) return {{ dim: "mass", lb: qty, oz: qty * 16 }};
+    if (["oz", "ounce", "ounces"].includes(u)) return {{ dim: "mass", lb: qty / 16, oz: qty }};
+    if (["kg"].includes(u)) return {{ dim: "mass", lb: qty * 2.20462, oz: qty * 35.274 }};
+    if (["g", "gram", "grams"].includes(u)) return {{ dim: "mass", lb: qty / 453.592, oz: qty / 28.3495 }};
+    if (["qt", "qts", "quart", "quarts"].includes(u)) return {{ dim: "vol", qt: qty, fl_oz: qty * 32 }};
+    if (["gal", "gallon", "gallons"].includes(u)) return {{ dim: "vol", qt: qty * 4, fl_oz: qty * 128 }};
+    if (["pt", "pts", "pint", "pints"].includes(u)) return {{ dim: "vol", qt: qty * 0.5, fl_oz: qty * 16 }};
+    if (["fl oz"].includes(u)) return {{ dim: "vol", qt: qty / 32, fl_oz: qty }};
+    if (["l", "liter", "liters"].includes(u)) return {{ dim: "vol", qt: qty * 1.05669, fl_oz: qty * 33.814 }};
+    if (["ml"].includes(u)) return {{ dim: "vol", qt: qty / 946.353, fl_oz: qty / 29.5735 }};
+    return {{ dim: "ea", ea: qty }};
+  }}
+
+  function buildUpcLookupLinks(query) {{
+    const q = (query || "").trim();
+    if (!q) return "";
+    const enc = encodeURIComponent(q);
+    const encPlus = enc.replace(/%20/g, "+");
+    const stores = [
+      ["Walmart", "https://www.walmart.com/search?q=" + encPlus],
+      ["Home Depot", "https://www.homedepot.com/s/" + enc],
+      ["Lowe's", "https://www.lowes.com/search?searchTerm=" + encPlus],
+      ["Ace Hardware", "https://www.acehardware.com/search?query=" + encPlus],
+      ["Target", "https://www.target.com/s?searchTerm=" + encPlus]
+    ];
+    return '<div class="upc-links">' + stores.map(s =>
+      '<a class="upc-link" href="' + s[1] + '" target="_blank" rel="noopener noreferrer">Check ' + s[0] + ' ↗</a>'
+    ).join("") + '</div>';
+  }}
+
+  function runUnitPriceCheck() {{
+    const out = document.getElementById("calcResult");
+    if (!out) return;
+    const item = (document.getElementById("calcItem").value || "").trim();
+    const price = parseFloat(document.getElementById("calcPrice").value);
+    const sizeStr = (document.getElementById("calcSize").value || "").trim();
+    const lookupQ = lastScannedUpc || item;
+    const linksHtml = buildUpcLookupLinks(lookupQ);
+
+    if (!isFinite(price) || price <= 0) {{
+      out.innerHTML = (item ? ('<div class="muted">Enter shelf price for <strong>' + item.replace(/</g, "&lt;") + '</strong> to compare unit price.</div>') : '<div class="muted">Scan a barcode or enter shelf price + pack size to compare.</div>') + linksHtml;
+      return;
+    }}
+    const spec = parseSizeSpecJs(sizeStr || item);
+    let metric = "";
+    let normUnit = "ea";
+    let normVal = price;
+    if (spec && spec.dim === "mass") {{
+      const perLb = price / spec.lb;
+      const perOz = price / spec.oz;
+      normUnit = spec.oz >= 16 ? "lb" : "oz";
+      normVal = normUnit === "lb" ? perLb : perOz;
+      metric = "$" + perLb.toFixed(2) + "/lb ($" + perOz.toFixed(3) + "/oz)";
+    }} else if (spec && spec.dim === "vol") {{
+      const perQt = price / spec.qt;
+      normUnit = "qt";
+      normVal = perQt;
+      metric = "$" + perQt.toFixed(2) + "/qt ($" + (price / spec.fl_oz).toFixed(3) + "/fl oz)";
+    }} else {{
+      const cnt = spec ? spec.ea : 1;
+      normVal = price / cnt;
+      metric = "$" + normVal.toFixed(2) + "/ea";
+    }}
+
+    // Compare against matching loaded deals & Azure cards (+ local baselines on private.html)
+    const tokens = item.toLowerCase().split(/\s+/).filter(w => w.length >= 3);
+    const comps = [];
+    if (tokens.length) {{
+      document.querySelectorAll(".deal-card, .azure-card").forEach(el => {{
+        const txt = (el.dataset.text || "").toLowerCase();
+        if (!tokens.some(t => txt.includes(t))) return;
+        const up = parseFloat(el.dataset.unitPrice);
+        const u = (el.dataset.unit || "").toLowerCase();
+        if (isFinite(up) && up > 0 && u === normUnit) {{
+          comps.push({{ label: (el.dataset.store || "") + ": " + (el.dataset.title || ""), val: up, u: u }});
+        }}
+      }});
+      document.querySelectorAll("#staplesTable tr.staple-row").forEach(tr => {{
+        const stName = (tr.dataset.staple || "").toLowerCase();
+        if (!tokens.some(t => stName.includes(t))) return;
+        const up = parseFloat(tr.dataset.unitPrice);
+        const u = (tr.dataset.unit || "").toLowerCase();
+        if (isFinite(up) && up > 0 && u === normUnit) {{
+          comps.push({{ label: "My Baseline (" + stName + ")", val: up, u: u }});
+        }}
+      }});
+    }}
+    comps.sort((a, b) => a.val - b.val);
+    let compHtml = "";
+    if (comps.length) {{
+      const best = comps[0];
+      const verdict = normVal < best.val
+        ? ('<span style="color:var(--win);font-weight:700;">BUY HERE — beats ' + best.label.replace(/</g, "&lt;") + ' ($' + best.val.toFixed(2) + '/' + best.u + ')</span>')
+        : ('<span style="color:var(--hot);font-weight:700;">CHEAPER AVAILABLE — ' + best.label.replace(/</g, "&lt;") + ' is $' + best.val.toFixed(2) + '/' + best.u + '</span>');
+      compHtml = '<div style="margin-bottom:4px;">' + verdict + '</div>';
+    }}
+    out.innerHTML = '<div class="calc-metric">' + metric + '</div>' + compHtml + linksHtml;
+  }}
+
+  // ---------------- In-Page Camera Barcode Scanner (Lazy @zxing/browser fallback) ----------------
+  function stopCameraTracks() {{
+    if (scanRafId) {{ cancelAnimationFrame(scanRafId); scanRafId = null; }}
+    if (zxingControls && typeof zxingControls.stop === "function") {{
+      try {{ zxingControls.stop(); }} catch (e) {{}}
+      zxingControls = null;
+    }}
+    if (scanStream) {{
+      scanStream.getTracks().forEach(t => {{ try {{ t.stop(); }} catch (e) {{}} }});
+      scanStream = null;
+    }}
+    const vid = document.getElementById("scanVideo");
+    if (vid) vid.srcObject = null;
+  }}
+
+  function closeScanner() {{
+    stopCameraTracks();
+    const modal = document.getElementById("scannerModal");
+    if (modal) modal.classList.add("hidden");
+  }}
+
+  function loadZxingScript() {{
+    return new Promise((resolve, reject) => {{
+      if (window.ZXingBrowser) return resolve(window.ZXingBrowser);
+      const s = document.createElement("script");
+      s.src = "https://cdn.jsdelivr.net/npm/@zxing/browser@0.1.5/umd/zxing-browser.min.js";
+      s.async = true;
+      s.onload = () => window.ZXingBrowser ? resolve(window.ZXingBrowser) : reject(new Error("ZXing unavailable"));
+      s.onerror = () => reject(new Error("Failed to load barcode decoder"));
+      document.head.appendChild(s);
+    }});
+  }}
+
+  async function openScanner() {{
+    const modal = document.getElementById("scannerModal");
+    const status = document.getElementById("scanStatus");
+    const vid = document.getElementById("scanVideo");
+    modal.classList.remove("hidden");
+    status.textContent = "Starting rear camera...";
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {{
+      status.textContent = "Camera API unavailable in this browser. Type a UPC below.";
+      return;
+    }}
+
+    try {{
+      scanStream = await navigator.mediaDevices.getUserMedia({{
+        video: {{ facingMode: {{ ideal: "environment" }} }},
+        audio: false
+      }});
+      vid.srcObject = scanStream;
+      await vid.play();
+    }} catch (err) {{
+      status.textContent = "Camera permission denied or unavailable (" + err.message + "). Enter UPC below.";
+      return;
+    }}
+
+    if ("BarcodeDetector" in window) {{
+      try {{
+        const detector = new window.BarcodeDetector({{ formats: ["upc_a", "upc_e", "ean_13", "ean_8", "code_128"] }});
+        status.textContent = "Scanning with native camera detector...";
+        const tick = async () => {{
+          if (!scanStream) return;
+          try {{
+            const codes = await detector.detect(vid);
+            if (codes && codes.length && codes[0].rawValue) {{
+              handleDecodedUpc(codes[0].rawValue);
+              return;
+            }}
+          }} catch (e) {{}}
+          scanRafId = requestAnimationFrame(tick);
+        }};
+        scanRafId = requestAnimationFrame(tick);
+        return;
+      }} catch (e) {{}}
+    }}
+
+    // iOS Safari fallback: lazy-load @zxing/browser on tap
+    status.textContent = "Loading iOS barcode decoder...";
+    try {{
+      const ZX = await loadZxingScript();
+      const reader = new ZX.BrowserMultiFormatReader();
+      status.textContent = "Point camera steadily at barcode...";
+      zxingControls = await reader.decodeFromStream(scanStream, vid, (result) => {{
+        if (result && result.getText) {{
+          handleDecodedUpc(result.getText());
+        }}
+      }});
+    }} catch (err) {{
+      status.textContent = "Barcode decoder offline (" + err.message + "). Enter UPC manually below.";
+    }}
+  }}
+
+  async function handleDecodedUpc(rawCode) {{
+    const upc = String(rawCode || "").replace(/\D/g, "");
+    if (upc.length < 6) {{
+      showToast("Enter a valid UPC barcode");
+      return;
+    }}
+    lastScannedUpc = upc;
+    closeScanner();
+    showToast("Scanned UPC: " + upc);
+
+    let productName = upc;
+    let packSize = "";
+    try {{
+      const resp = await fetch("https://world.openfoodfacts.org/api/v2/product/" + encodeURIComponent(upc) + ".json");
+      if (resp.ok) {{
+        const data = await resp.json();
+        if (data && data.status === 1 && data.product) {{
+          const p = data.product;
+          const parts = [p.brands ? String(p.brands).split(",")[0].trim() : "", p.product_name || ""].filter(Boolean);
+          if (parts.length) productName = parts.join(" ");
+          if (p.quantity) packSize = String(p.quantity).trim();
+        }}
+      }}
+    }} catch (e) {{}}
+
+    const searchEl = document.getElementById("searchInput");
+    if (searchEl) {{
+      searchEl.value = productName;
+      applyFilters();
+    }}
+    const calcBox = document.getElementById("inStoreCheck");
+    if (calcBox) calcBox.open = true;
+    const itemEl = document.getElementById("calcItem");
+    const sizeEl = document.getElementById("calcSize");
+    const priceEl = document.getElementById("calcPrice");
+    if (itemEl) itemEl.value = productName;
+    if (sizeEl && packSize) sizeEl.value = packSize;
+    runUnitPriceCheck();
+    if (priceEl) priceEl.focus();
+  }}
+
   renderWatchChips();
+  syncTripButtons();
   applyFilters();
 </script>
 </body>
@@ -953,16 +1584,22 @@ def write_dashboard_files(
     public_only: bool = False,
     public_out_path: Optional[Path] = None,
 ) -> Dict[str, Any]:
-    """Generate public index.html + manifest.json and (unless public_only=True) personal private.html copies."""
+    """Generate public index.html + manifest.json + summary.json and (unless public_only=True) personal private.html."""
     public_html = render_dashboard_html(db, config, flyers_footer=flyers_footer, public=True)
     manifest_json = json.dumps(build_pwa_manifest(), indent=2) + "\n"
+    summary_json = json.dumps(build_public_summary_json(db, config), indent=2) + "\n"
     written: List[str] = []
     errors: List[str] = []
 
     if public_only:
         target = public_out_path or local_path or DEFAULT_LOCAL_DASHBOARD
         manifest_target = target.parent / "manifest.json"
-        for path, content in ((target, public_html), (manifest_target, manifest_json)):
+        summary_target = target.parent / "summary.json"
+        for path, content in (
+            (target, public_html),
+            (manifest_target, manifest_json),
+            (summary_target, summary_json),
+        ):
             try:
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text(content, encoding="utf-8")
@@ -977,6 +1614,7 @@ def write_dashboard_files(
             "private_bytes": 0,
             "public_path": str(target),
             "manifest_path": str(manifest_target),
+            "summary_path": str(summary_target),
         }
 
     private_html = render_dashboard_html(db, config, flyers_footer=flyers_footer, public=False)
@@ -989,11 +1627,13 @@ def write_dashboard_files(
         icloud_path.parent / "private.html" if icloud_path is not None else DEFAULT_ICLOUD_PRIVATE
     )
     target_local_manifest = target_local_pub.parent / "manifest.json"
+    target_local_summary = target_local_pub.parent / "summary.json"
 
     for path, content in (
         (target_icloud_pub, public_html),
         (target_local_pub, public_html),
         (target_local_manifest, manifest_json),
+        (target_local_summary, summary_json),
         (target_icloud_priv, private_html),
         (target_local_priv, private_html),
     ):
@@ -1012,4 +1652,5 @@ def write_dashboard_files(
         "private_bytes": len(private_html.encode("utf-8")),
         "public_path": str(target_local_pub),
         "manifest_path": str(target_local_manifest),
+        "summary_path": str(target_local_summary),
     }

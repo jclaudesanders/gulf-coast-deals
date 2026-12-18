@@ -236,6 +236,7 @@ def dedupe_regional_flyers(items: List[FlyerItem]) -> List[FlyerItem]:
                 zips=sorted(set(it.zips or [it.zip_code])),
                 description=it.description,
                 discount_pct=it.discount_pct,
+                department=it.department,
             )
         else:
             existing = merged[key]
@@ -609,8 +610,8 @@ def load_ocr_cache(
     cache_json_path: Optional[Path] = None,
     *,
     max_age_days: int = 45,
-) -> Dict[str, Dict[str, str]]:
-    """Load cached OCR results from data/ocr_cache.json, pruning entries older than max_age_days."""
+) -> Dict[str, Dict[str, Any]]:
+    """Load cached OCR results (including optional Gemini structured_items) from data/ocr_cache.json."""
     target = cache_json_path or DEFAULT_OCR_CACHE_JSON
     if not target.exists():
         return {}
@@ -621,21 +622,24 @@ def load_ocr_cache(
     except (OSError, ValueError):
         return {}
     cutoff = (datetime.now(timezone.utc) - timedelta(days=max_age_days)).isoformat()
-    cleaned: Dict[str, Dict[str, str]] = {}
+    cleaned: Dict[str, Dict[str, Any]] = {}
     for k, v in raw.items():
-        if isinstance(k, str) and isinstance(v, dict) and v.get("text"):
+        if isinstance(k, str) and isinstance(v, dict) and (v.get("text") or v.get("structured_items")):
             ts = str(v.get("cached_at") or "")
             if not ts or ts >= cutoff:
-                cleaned[k] = {
-                    "text": str(v["text"]),
+                entry: Dict[str, Any] = {
+                    "text": str(v.get("text") or ""),
                     "method": str(v.get("method") or "ocr"),
                     "cached_at": ts or utc_now_iso(),
                 }
+                if isinstance(v.get("structured_items"), list):
+                    entry["structured_items"] = v["structured_items"]
+                cleaned[k] = entry
     return cleaned
 
 
 def save_ocr_cache(
-    cache: Dict[str, Dict[str, str]],
+    cache: Dict[str, Dict[str, Any]],
     cache_json_path: Optional[Path] = None,
     *,
     max_age_days: int = 45,
@@ -645,10 +649,174 @@ def save_ocr_cache(
     pruned = {
         k: v
         for k, v in cache.items()
-        if isinstance(v, dict) and v.get("text") and str(v.get("cached_at") or cutoff) >= cutoff
+        if isinstance(v, dict)
+        and (v.get("text") or v.get("structured_items"))
+        and str(v.get("cached_at") or cutoff) >= cutoff
     }
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(pruned, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+
+def _structured_dicts_to_flyer_items(
+    records: List[Dict[str, Any]],
+    *,
+    store: str,
+    source_url: str,
+    loss_leader_keywords: Optional[List[str]] = None,
+) -> List[FlyerItem]:
+    ll_kws = [k.lower() for k in (loss_leader_keywords or DEFAULT_LOSS_LEADER_KEYWORDS)]
+    out: List[FlyerItem] = []
+    for rec in records:
+        if not isinstance(rec, dict):
+            continue
+        raw_name = str(rec.get("item") or rec.get("name") or "").strip()
+        name = clean_description(raw_name, store=store, max_len=90)
+        if len(name) < 3:
+            continue
+        try:
+            price = round(float(str(rec.get("price") or "").replace("$", "").strip()), 2)
+        except ValueError:
+            continue
+        if not (0.25 <= price <= 150.0):
+            continue
+        unit_tok = str(rec.get("unit") or "").strip().lower().lstrip("/").rstrip(".")
+        pack_hint = f"1 {unit_tok}" if unit_tok in ("lb", "oz", "ea") else None
+        dept = str(rec.get("department") or "").strip().lower()
+        is_ll = dept == "meat" or any(kw in name.lower() for kw in ll_kws)
+        out.append(
+            FlyerItem(
+                store=store,
+                item_name=name,
+                price=price,
+                pack_size=pack_hint,
+                url=resolve_deal_url(store, name, source_url),
+                is_front_page=is_ll,
+                is_loss_leader=is_ll,
+                zip_code="39560",
+                zips=["39560", "39503"],
+                description=f"{store} weekly ad (Gemini OCR)",
+                department=dept,
+            )
+        )
+    return dedupe_regional_flyers(out)
+
+
+def extract_structured_ocr_items_with_gemini(
+    raw_ocr_text: str,
+    *,
+    file_hash: str,
+    store: str,
+    source_url: str,
+    config: Optional[Dict[str, Any]] = None,
+    loss_leader_keywords: Optional[List[str]] = None,
+    cache_json_path: Optional[Path] = None,
+    timeout_seconds: int = 30,
+) -> Tuple[List[FlyerItem], str]:
+    """Use Gemini 2.5 Flash once per PDF SHA-256 to clean raw OCR text into structured FlyerItems.
+
+    Caches `structured_items` inside data/ocr_cache.json so subsequent runs cost zero tokens.
+    Returns ([], 'fallback_regex') if GEMINI_API_KEY is absent or the API errors.
+    """
+    if not raw_ocr_text or not raw_ocr_text.strip():
+        return [], "empty_ocr"
+
+    cache = load_ocr_cache(cache_json_path)
+    existing = cache.get(file_hash)
+    if existing and isinstance(existing.get("structured_items"), list) and existing["structured_items"]:
+        return (
+            _structured_dicts_to_flyer_items(
+                existing["structured_items"],
+                store=store,
+                source_url=source_url,
+                loss_leader_keywords=loss_leader_keywords,
+            ),
+            "gemini_ocr_cache",
+        )
+
+    from classifier import DEFAULT_GEMINI_MODEL, GEMINI_ENDPOINT_TEMPLATE, resolve_gemini_api_key
+    import requests as _requests
+
+    api_key = resolve_gemini_api_key(config)
+    if not api_key:
+        return [], "fallback_regex"
+
+    model = str((config or {}).get("classifier", {}).get("model") or DEFAULT_GEMINI_MODEL)
+    url = GEMINI_ENDPOINT_TEMPLATE.format(model=model)
+    prompt = (
+        f"You are extracting clean grocery specials from raw OCR text of a scanned {store} weekly ad.\n"
+        "Fix OCR spacing/superscript prices (e.g., '$519' -> 5.19, '2/$5' -> 2.50 per ea), ignore store hours, "
+        "addresses, disclaimers, and garbled fragments.\n"
+        'Return ONLY a JSON array of objects with exact keys: "item" (clean readable product name), '
+        '"price" (number), "unit" ("lb", "oz", "ea", or "pkg"), and "department" '
+        '("meat", "pantry", "dairy_produce", "household", or "other").\n\n'
+        f"Raw OCR text:\n{raw_ocr_text[:14000]}"
+    )
+
+    try:
+        resp = _requests.post(
+            url,
+            headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
+            json={
+                "contents": [{"parts": [{"text": prompt}]}],
+                "generationConfig": {"responseMimeType": "application/json", "temperature": 0.0},
+            },
+            timeout=timeout_seconds,
+        )
+        if not (200 <= resp.status_code < 300):
+            logger.warning("Gemini OCR cleanup HTTP %d for %s; falling back to regex", resp.status_code, store)
+            return [], "fallback_regex"
+        payload = resp.json()
+        parts = (payload.get("candidates", [{}])[0].get("content") or {}).get("parts") or []
+        raw_json = "".join(str(p.get("text") or "") for p in parts if isinstance(p, dict)).strip()
+        fence_m = re.search(r"```(?:json)?\s*(\[.*\])\s*```", raw_json, flags=re.DOTALL | re.IGNORECASE)
+        if fence_m:
+            raw_json = fence_m.group(1).strip()
+        parsed_list = json.loads(raw_json)
+        if isinstance(parsed_list, dict) and isinstance(parsed_list.get("items"), list):
+            parsed_list = parsed_list["items"]
+        if not isinstance(parsed_list, list):
+            return [], "fallback_regex"
+    except Exception as exc:
+        logger.warning("Gemini OCR cleanup failed for %s (%s); falling back to regex", store, exc)
+        return [], "fallback_regex"
+
+    # Normalize & validate before caching
+    valid_records: List[Dict[str, Any]] = []
+    for rec in parsed_list:
+        if not isinstance(rec, dict):
+            continue
+        name = clean_description(str(rec.get("item") or rec.get("name") or ""), store=store, max_len=90)
+        if len(name) < 3:
+            continue
+        try:
+            price = round(float(str(rec.get("price") or "").replace("$", "").strip()), 2)
+        except ValueError:
+            continue
+        if not (0.25 <= price <= 150.0):
+            continue
+        unit = str(rec.get("unit") or "ea").strip().lower().lstrip("/").rstrip(".")
+        if unit not in ("lb", "oz", "ea", "pkg"):
+            unit = "ea"
+        dept = str(rec.get("department") or "other").strip().lower()
+        if dept not in ("meat", "pantry", "dairy_produce", "household", "other"):
+            dept = "other"
+        valid_records.append({"item": name, "price": price, "unit": unit, "department": dept})
+
+    if not valid_records:
+        return [], "fallback_regex"
+
+    entry = dict(cache.get(file_hash) or {"text": raw_ocr_text, "method": "gemini_ocr", "cached_at": utc_now_iso()})
+    entry["structured_items"] = valid_records
+    entry["cached_at"] = utc_now_iso()
+    cache[file_hash] = entry
+    save_ocr_cache(cache, cache_json_path)
+
+    return (
+        _structured_dicts_to_flyer_items(
+            valid_records, store=store, source_url=source_url, loss_leader_keywords=loss_leader_keywords
+        ),
+        "gemini_ocr",
+    )
 
 
 def run_tesseract_ocr(
@@ -1087,8 +1255,15 @@ def collect_froogles_flyer(
             logger.warning(msg)
             errors.append(msg)
             continue
-        parsed = parse_froogles_ad_text(text, source_url=pdf_url, loss_leader_keywords=ll_kws)
-        logger.info("Extracted %d Froogle's items from %s via %s", len(parsed), pdf_url, method)
+        digest = hashlib.sha256(res_pdf.content).hexdigest()[:24]
+        parsed, gem_method = extract_structured_ocr_items_with_gemini(
+            text, file_hash=digest, store="Froogle's", source_url=pdf_url, config=config, loss_leader_keywords=ll_kws
+        )
+        if parsed:
+            logger.info("Extracted %d Froogle's items from %s via %s+%s", len(parsed), pdf_url, method, gem_method)
+        else:
+            parsed = parse_froogles_ad_text(text, source_url=pdf_url, loss_leader_keywords=ll_kws)
+            logger.info("Extracted %d Froogle's items from %s via %s", len(parsed), pdf_url, method)
         items.extend(parsed)
 
     for img_url in img_urls[:2]:
@@ -1099,8 +1274,13 @@ def collect_froogles_flyer(
         ext = Path(img_url.split("?")[0]).suffix or ".jpg"
         text, method = run_macos_vision_ocr(res_img.content, ext=ext, cache_dir=cache_dir)
         if text:
-            parsed = parse_froogles_ad_text(text, source_url=img_url, loss_leader_keywords=ll_kws)
-            logger.info("Extracted %d Froogle's items from image %s via %s", len(parsed), img_url, method)
+            digest = hashlib.sha256(res_img.content).hexdigest()[:24]
+            parsed, gem_method = extract_structured_ocr_items_with_gemini(
+                text, file_hash=digest, store="Froogle's", source_url=img_url, config=config, loss_leader_keywords=ll_kws
+            )
+            if not parsed:
+                parsed = parse_froogles_ad_text(text, source_url=img_url, loss_leader_keywords=ll_kws)
+            logger.info("Extracted %d Froogle's items from image %s via %s/%s", len(parsed), img_url, method, gem_method)
             items.extend(parsed)
 
     if not items and not pdf_urls and not img_urls and not errors:
@@ -1155,8 +1335,15 @@ def collect_necos_flyer(
             logger.warning(msg)
             errors.append(msg)
             continue
-        parsed = parse_necos_ad_text(text, source_url=pdf_url, loss_leader_keywords=ll_kws)
-        logger.info("Extracted %d Neco's items from %s via %s", len(parsed), pdf_url, method)
+        digest = hashlib.sha256(res_pdf.content).hexdigest()[:24]
+        parsed, gem_method = extract_structured_ocr_items_with_gemini(
+            text, file_hash=digest, store="Neco's Family Market", source_url=pdf_url, config=config, loss_leader_keywords=ll_kws
+        )
+        if parsed:
+            logger.info("Extracted %d Neco's items from %s via %s+%s", len(parsed), pdf_url, method, gem_method)
+        else:
+            parsed = parse_necos_ad_text(text, source_url=pdf_url, loss_leader_keywords=ll_kws)
+            logger.info("Extracted %d Neco's items from %s via %s", len(parsed), pdf_url, method)
         items.extend(parsed)
 
     return dedupe_regional_flyers(items), errors
