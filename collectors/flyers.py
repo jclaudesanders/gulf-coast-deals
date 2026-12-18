@@ -967,17 +967,18 @@ def extract_structured_ad_with_gemini_multimodal(
     )
 
     try:
-        payload, err, _used_model = post_gemini_generate_content(
+        payload, err, used_model = post_gemini_generate_content(
             api_key,
             {
                 "contents": [{"parts": [{"text": prompt}, *inline_parts]}],
-                "generationConfig": {"responseMimeType": "application/json", "temperature": 0.0},
+                "generationConfig": {"responseMimeType": "application/json", "temperature": 0.0, "maxOutputTokens": 8192},
             },
             model=model,
             timeout_seconds=timeout_seconds,
         )
         if err or not isinstance(payload, dict):
             logger.warning("Gemini multimodal ad OCR failed for %s (%s); falling back to local OCR", store, err)
+            print(f"  [flyers:gemini-vision] {store} failed ({err}); falling back to local OCR")
             return [], "fallback_ocr"
         parts = (payload.get("candidates", [{}])[0].get("content") or {}).get("parts") or []
         raw_json = "".join(str(p.get("text") or "") for p in parts if isinstance(p, dict)).strip()
@@ -985,8 +986,10 @@ def extract_structured_ad_with_gemini_multimodal(
         if fence_m:
             raw_json = fence_m.group(1).strip()
         parsed_list = json.loads(raw_json)
+        print(f"  [flyers:gemini-vision] {store} ok ({used_model}, pages={len(inline_parts)})")
     except Exception as exc:
         logger.warning("Gemini multimodal ad OCR failed for %s (%s); falling back to local OCR", store, exc)
+        print(f"  [flyers:gemini-vision] {store} parse error ({exc}); falling back to local OCR")
         return [], "fallback_ocr"
 
     valid_records = _validate_structured_ocr_records(parsed_list, store=store)

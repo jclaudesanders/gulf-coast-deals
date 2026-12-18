@@ -35,9 +35,9 @@ DEFAULT_CATEGORY_CACHE_PATH = PROJECT_ROOT / "data" / "category_cache.json"
 DEFAULT_GEMINI_MODEL = "gemini-flash-latest"
 GEMINI_FALLBACK_MODELS: Tuple[str, ...] = (
     "gemini-flash-latest",
-    "gemini-3-flash-preview",
-    "gemini-2.5-flash-lite",
     "gemini-2.0-flash",
+    "gemini-2.5-flash-lite",
+    "gemini-3-flash-preview",
 )
 GEMINI_ENDPOINT_TEMPLATE = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 GEMINI_MODELS_URL = "https://generativelanguage.googleapis.com/v1beta/models"
@@ -386,22 +386,33 @@ def post_gemini_generate_content(
                 timeout=timeout_seconds,
             )
             if 200 <= resp.status_code < 300:
+                if _RESOLVED_GEMINI_MODEL != cand_model:
+                    print(f"  [gemini] active model={cand_model} ok")
                 _RESOLVED_GEMINI_MODEL = cand_model
                 return resp.json(), None, cand_model
-            err_snippet = re.sub(r"\s+", " ", (resp.text or "")).strip()[:160]
+            err_snippet = re.sub(r"\s+", " ", (resp.text or "")).strip()[:180]
             last_err = f"Gemini HTTP {resp.status_code} ({cand_model}): {err_snippet}"
-            if resp.status_code == 404:
-                logger.warning("Gemini model %s unavailable (HTTP 404); trying next Flash model", cand_model)
+            if resp.status_code in (400, 404, 429, 503):
+                logger.warning("%s; trying next Flash model", last_err)
+                print(f"  [gemini] {last_err} -> trying fallback")
                 if not discovered:
                     discovered = True
-                    for live_m in discover_active_flash_models(api_key):
-                        if live_m not in tried and live_m not in queue:
-                            queue.append(live_m)
+                    live_models = discover_active_flash_models(api_key)
+                    if live_models:
+                        print(f"  [gemini] v1beta/models active Flash list: {', '.join(live_models[:8])}")
+                        # Insert newly discovered models immediately ahead of remaining hardcoded guesses
+                        insert_list = [m for m in live_models if m not in tried]
+                        remaining = [m for m in queue[idx:] if m not in insert_list]
+                        queue = queue[:idx] + insert_list + remaining
                 continue
+            print(f"  [gemini] {last_err}")
             return None, last_err, cand_model
         except (requests.RequestException, ValueError) as exc:
-            return None, f"Gemini request error ({cand_model}): {exc}", cand_model
+            last_err = f"Gemini request error ({cand_model}): {exc}"
+            print(f"  [gemini] {last_err}")
+            return None, last_err, cand_model
 
+    print(f"  [gemini] all candidate models failed; last error: {last_err}")
     return None, last_err or "Gemini failed on all candidate Flash models", last_model
 
 
@@ -410,45 +421,60 @@ def call_gemini_batch_classifier(
     api_key: str,
     *,
     model: str = DEFAULT_GEMINI_MODEL,
-    timeout_seconds: int = 30,
+    timeout_seconds: int = 60,
+    chunk_size: int = 80,
 ) -> Tuple[Dict[str, str], Optional[str]]:
-    """Send uncached items in ONE batched JSON request to Gemini and return {id: category}."""
+    """Send uncached items in batched JSON request(s) to Gemini and return {id: category}."""
     if not items:
         return {}, None
 
-    prompt = _build_gemini_prompt(items)
-    body = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {
-            "responseMimeType": "application/json",
-            "temperature": 0.0,
-        },
-    }
-    payload, err, used_model = post_gemini_generate_content(
-        api_key,
-        body,
-        model=model,
-        timeout_seconds=timeout_seconds,
-    )
-    if err or not isinstance(payload, dict):
-        return {}, err or "Gemini returned empty payload"
-
-    try:
-        candidates = payload.get("candidates") or []
-        parts = (candidates[0].get("content") or {}).get("parts") or []
-        raw_text = "".join(str(p.get("text") or "") for p in parts if isinstance(p, dict))
-    except (IndexError, AttributeError, TypeError) as exc:
-        return {}, f"Gemini malformed response ({used_model}): {exc}"
-
-    raw_map = _extract_json_object(raw_text)
-    if not raw_map:
-        return {}, f"Gemini returned empty or non-JSON classification map ({used_model})"
-
     validated: Dict[str, str] = {}
-    for k, v in raw_map.items():
-        cat = str(v or "").strip().lower()
-        if cat in ALLOWED_CATEGORY_SET:
-            validated[str(k)] = cat
+    last_err: Optional[str] = None
+    step = max(1, int(chunk_size))
+
+    for start in range(0, len(items), step):
+        chunk = items[start : start + step]
+        prompt = _build_gemini_prompt(chunk)
+        body = {
+            "contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {
+                "responseMimeType": "application/json",
+                "temperature": 0.0,
+                "maxOutputTokens": 8192,
+            },
+        }
+        payload, err, used_model = post_gemini_generate_content(
+            api_key,
+            body,
+            model=model,
+            timeout_seconds=timeout_seconds,
+        )
+        if err or not isinstance(payload, dict):
+            last_err = err or "Gemini returned empty payload"
+            if not validated:
+                return {}, last_err
+            continue
+
+        try:
+            candidates = payload.get("candidates") or []
+            parts = (candidates[0].get("content") or {}).get("parts") or []
+            raw_text = "".join(str(p.get("text") or "") for p in parts if isinstance(p, dict))
+        except (IndexError, AttributeError, TypeError) as exc:
+            last_err = f"Gemini malformed response ({used_model}): {exc}"
+            continue
+
+        raw_map = _extract_json_object(raw_text)
+        if not raw_map:
+            last_err = f"Gemini returned empty or non-JSON classification map ({used_model})"
+            continue
+
+        for k, v in raw_map.items():
+            cat = str(v or "").strip().lower()
+            if cat in ALLOWED_CATEGORY_SET:
+                validated[str(k)] = cat
+
+    if not validated and last_err:
+        return {}, last_err
     return validated, None
 
 
