@@ -17,6 +17,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 from urllib.parse import urlparse
 
+from classifier import ALLOWED_CATEGORY_SET, load_category_cache, make_category_key
 from collectors.azure import get_azure_drop_fee_pct
 from collectors.common import (
     build_store_search_url,
@@ -162,14 +163,42 @@ def classify_deal_quick_categories(
     category: str,
     title: str,
     tags: List[str],
+    *,
+    llm_category: Optional[str] = None,
 ) -> List[str]:
-    """Return quick-filter category slugs (meat, penny, tools, auto, today) for a deal."""
+    """Return quick-filter category slugs (meat, penny, tools, auto, today) for a deal.
+
+    Prefers the dynamic LLM/cached category (`llm_category`) when available,
+    falling back seamlessly to the local heuristic rules.
+    """
     cats: List[str] = []
     tags_low = {str(t).lower() for t in tags}
     combined = f"{store} {category} {title} {' '.join(tags)}"
 
-    if is_meat_deal(store, category, title, tags):
-        cats.append("meat")
+    resolved_llm = str(llm_category or "").strip().lower()
+    if resolved_llm in ALLOWED_CATEGORY_SET:
+        if resolved_llm == "meat":
+            cats.append("meat")
+        elif resolved_llm == "tools":
+            cats.append("tools")
+        elif resolved_llm == "auto":
+            cats.append("auto")
+    else:
+        if is_meat_deal(store, category, title, tags):
+            cats.append("meat")
+        if (
+            store == "Harbor Freight"
+            or category.lower() == "tools"
+            or _TOOLS_RE.search(combined)
+        ):
+            cats.append("tools")
+        if (
+            category.lower() == "auto"
+            or store in ("AutoZone", "O'Reilly Auto Parts", "Advance Auto Parts")
+            or _AUTO_RE.search(combined)
+        ):
+            cats.append("auto")
+
     if (
         any(
             t in tags_low
@@ -185,18 +214,6 @@ def classify_deal_quick_categories(
         or re.search(r"\bpenny\b|\.\s*0[1346]\b", combined, re.IGNORECASE)
     ):
         cats.append("penny")
-    if (
-        store == "Harbor Freight"
-        or category.lower() == "tools"
-        or _TOOLS_RE.search(combined)
-    ):
-        cats.append("tools")
-    if (
-        category.lower() == "auto"
-        or store in ("AutoZone", "O'Reilly Auto Parts", "Advance Auto Parts")
-        or _AUTO_RE.search(combined)
-    ):
-        cats.append("auto")
     if "today-only" in tags_low or "[today only]" in title.lower():
         cats.append("today")
     return cats
@@ -409,6 +426,7 @@ def render_dashboard_html(
         coupon_items_html.append('<div class="empty">No active coupons right now.</div>')
 
     # Build Deal cards
+    category_cache = load_category_cache()
     deal_items_html: List[str] = []
     for r in deal_rows:
         store = str(r["store"])
@@ -420,9 +438,13 @@ def render_dashboard_html(
         unit_price = float(r["unit_price"]) if r["unit_price"] is not None else None
         unit_name = str(r["unit"] or "").strip()
         tags = json.loads(r["tags_json"] or "[]")
+        raw_meta = json.loads(r["raw_json"] or "{}")
         raw_url_str = str(r["url"] or "").strip()
         clean_url = sanitize_url(raw_url_str)
-        quick_cats = classify_deal_quick_categories(store, category, raw_title, tags)
+
+        cached_cat_entry = category_cache.get(make_category_key(store, raw_title))
+        llm_cat = raw_meta.get("llm_category") or (cached_cat_entry["category"] if cached_cat_entry else None)
+        quick_cats = classify_deal_quick_categories(store, category, raw_title, tags, llm_category=llm_cat)
 
         display_title = clean_description(raw_title, store=store)
         if public:

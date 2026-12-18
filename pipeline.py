@@ -16,6 +16,7 @@ from atl_cache import (
     restore_missing_sections_from_cache,
     update_atl_cache_from_db,
 )
+from classifier import DEFAULT_CATEGORY_CACHE_PATH, classify_deals_in_db
 from collectors.ace_hardware import collect_ace_hardware
 from collectors.azure import collect_azure_prices, get_azure_drop_fee_pct
 from collectors.common import setup_logging
@@ -65,6 +66,7 @@ def run_pipeline(
     send_imessage_summary: bool = False,
     force_imessage: bool = False,
     atl_cache_path: Optional[Path] = None,
+    category_cache_path: Optional[Path] = None,
 ) -> Dict[str, Any]:
     logger = setup_logging(config)
     target_db = resolve_db_path(config, db_path=db_path)
@@ -108,6 +110,11 @@ def run_pipeline(
 
         match_stats = run_matcher(db, config)
         atl_badge_stats = apply_atl_and_drop_badges(db, prior_atl_cache)
+        cat_stats: Dict[str, Any] = {}
+        if fixtures_dir is None or category_cache_path is not None:
+            cat_stats = classify_deals_in_db(
+                db, config, cache_path=category_cache_path or DEFAULT_CATEGORY_CACHE_PATH
+            )
         prune_stats = db.prune_stale_records(
             deals_max_age_days=max_age_days,
             tracking_start_date=str(retention_cfg.get("tracking_start_date") or ""),
@@ -139,6 +146,7 @@ def run_pipeline(
     return {
         "collectors": collector_results,
         "matcher": match_stats,
+        "classifier": cat_stats,
         "atl_cache": {**atl_badge_stats, **fallback_stats, "updated": atl_updated},
         "prune": prune_stats,
         "alerts": alert_stats,
@@ -736,6 +744,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         out_path = Path(args.out) if args.out else None
         with DealsDB(db_path) as db:
             db.seed_from_config(config)
+            classify_deals_in_db(db, config)
             footer = format_flyers_status_footer(db, config)
             h = write_dashboard_files(
                 db,

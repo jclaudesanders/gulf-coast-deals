@@ -131,6 +131,7 @@ class FlyerItem:
     zips: List[str] = field(default_factory=list)
     description: str = ""
     discount_pct: Optional[float] = None
+    department: str = ""
 
     def __post_init__(self) -> None:
         if not self.zips and self.zip_code:
@@ -407,6 +408,12 @@ def parse_flipp_response(
         )
         today_only = bool(entry.get("today_only") or is_today_only_sale(store, name, desc))
 
+        raw_dept = entry.get("category_names") or entry.get("department") or entry.get("category") or ""
+        if isinstance(raw_dept, list):
+            dept_str = ", ".join(str(x).strip() for x in raw_dept if x)
+        else:
+            dept_str = str(raw_dept).strip()
+
         items.append(
             FlyerItem(
                 store=store,
@@ -423,6 +430,7 @@ def parse_flipp_response(
                 zips=[item_zip],
                 description=desc,
                 discount_pct=disc_pct,
+                department=dept_str,
             )
         )
     return items
@@ -1485,7 +1493,12 @@ def collect_flyers(
                     score=score,
                     tags=tags,
                     url=item.url,
-                    raw={"zips": item.zips, "description": item.description, "today_only": item.is_today_only},
+                    raw={
+                        "zips": item.zips,
+                        "description": item.description,
+                        "today_only": item.is_today_only,
+                        "department": item.department,
+                    },
                 )
                 non_grocery_deals += 1
                 if not is_grocery and not is_auto:
