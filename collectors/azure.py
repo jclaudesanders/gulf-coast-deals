@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 from urllib.parse import quote_plus
 
-from collectors.common import fetch_urls_parallel, fetch_with_retry, load_fixture_file, strip_html
+from collectors.common import fetch_urls_parallel, fetch_with_retry, load_fixture_file, resolve_deal_url, strip_html
 from db import DealsDB, PROJECT_ROOT, utc_now_iso
 from importer import match_existing_staple
 from units import calculate_unit_price, parse_pack_size
@@ -57,7 +57,7 @@ def parse_azure_catalog(raw_text: str, source_url: str = "") -> List[AzureProduc
                             base_price=round(price, 2),
                             pack_size=str(it.get("pack_size") or it.get("size") or "") or None,
                             sku=str(it.get("sku") or it.get("code") or "") or None,
-                            url=str(it.get("url") or source_url),
+                            url=resolve_deal_url("Azure Standard", title, it.get("url") or source_url),
                         )
                     )
             return products
@@ -101,7 +101,7 @@ def parse_azure_catalog(raw_text: str, source_url: str = "") -> List[AzureProduc
                     brand=brand,
                     base_price=round(price, 2),
                     sku=str(obj.get("sku") or "") or None,
-                    url=str(obj.get("url") or source_url),
+                    url=resolve_deal_url("Azure Standard", name, obj.get("url") or source_url),
                 )
             )
 
@@ -133,7 +133,7 @@ def parse_azure_catalog(raw_text: str, source_url: str = "") -> List[AzureProduc
                     title=title,
                     brand=brand,
                     base_price=round(price, 2),
-                    url=url,
+                    url=resolve_deal_url("Azure Standard", title, url),
                 )
             )
 
@@ -166,6 +166,8 @@ def load_local_azure_csv(csv_path: Path) -> List[AzureProduct]:
                 "Azure Market" if "azure market" in title.lower() else "Azure Standard"
             )
             sku_m = re.match(r"^([A-Z]{2}\d{3,4})\b", notes)
+            raw_url = str(row.get("url") or "").strip()
+            resolved_url = resolve_deal_url("Azure Standard", title, raw_url)
             products.append(
                 AzureProduct(
                     title=title,
@@ -173,7 +175,7 @@ def load_local_azure_csv(csv_path: Path) -> List[AzureProduct]:
                     base_price=round(price, 2),
                     pack_size=unit,
                     sku=sku_m.group(1) if sku_m else None,
-                    url="https://www.azurestandard.com/shop",
+                    url=resolved_url,
                 )
             )
     return products
@@ -206,7 +208,7 @@ def collect_azure_prices(
     fixture_text = load_fixture_file(fixtures_dir, "azure_catalog.json")
     used_csv_fallback = False
     if fixture_text is not None:
-        products.extend(parse_azure_catalog(fixture_text, source_url="https://www.azurestandard.com/shop"))
+        products.extend(parse_azure_catalog(fixture_text, source_url=""))
     else:
         # Query only Azure-relevant seeded/configured staples in parallel
         query_staples = [s for s in staples if s.get("azure_query") or s.get("is_seeded")][:15] or staples[:10]
@@ -264,7 +266,7 @@ def collect_azure_prices(
             observed_at=now,
             source="azure",
             staple_id=matched["id"] if matched else None,
-            url=prod.url,
+            url=resolve_deal_url("Azure Standard", prod.title, prod.url),
             metadata={
                 "sku": prod.sku,
                 "base_unit_price": base_unit_price,

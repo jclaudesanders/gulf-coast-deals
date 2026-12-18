@@ -24,6 +24,9 @@ from collectors.common import (
     is_date_expired_cst,
     is_expired_text_or_url,
     is_flipp_or_wishabi_url,
+    is_generic_azure_homepage,
+    is_meat_deal,
+    resolve_deal_url,
 )
 from db import DealsDB, PROJECT_ROOT
 
@@ -139,7 +142,7 @@ def sanitize_url(raw_url: Any) -> str:
             return ""
         text = m_http.group(0).rstrip(".,);]}")
 
-    if is_expired_url(text) or is_flipp_or_wishabi_url(text):
+    if is_expired_url(text) or is_flipp_or_wishabi_url(text) or is_generic_azure_homepage(text):
         return ""
 
     parsed = urlparse(text)
@@ -165,7 +168,7 @@ def classify_deal_quick_categories(
     tags_low = {str(t).lower() for t in tags}
     combined = f"{store} {category} {title} {' '.join(tags)}"
 
-    if _MEAT_RE.search(combined):
+    if is_meat_deal(store, category, title, tags):
         cats.append("meat")
     if (
         any(
@@ -367,12 +370,18 @@ def render_dashboard_html(
         is_az = r["winner"] == "Azure Standard"
         badge_cls = "badge-win" if is_az else "badge-local"
         sign = "-" if spct >= 0 else "+"
+        az_url = resolve_deal_url("Azure Standard", str(r["compare_item"]))
+        az_item_link = (
+            f'<a class="deal-link" href="{html.escape(az_url, quote=True)}" target="_blank" rel="noopener noreferrer">{_esc(r["compare_item"])}</a>'
+            if az_url
+            else _esc(r["compare_item"])
+        )
         azure_items_html.append(
             f'<div class="card filterable" data-store="Azure Standard" data-cats="" '
             f'data-text="{_esc((r["canonical_name"] + " " + r["compare_item"] + " " + r["local_store"]).lower())}">'
             f'<div class="row-top"><span class="item-title">{_esc(r["canonical_name"].title())}</span>'
             f'<span class="badge {badge_cls}">{sign}{abs(spct):.0f}% → {_esc("AZURE" if is_az else r["local_store"].upper())}</span></div>'
-            f'<div class="muted">{_esc(r["compare_item"])} · Eff ${float(r["compare_effective_price"]):.2f}</div>'
+            f'<div class="muted">{az_item_link} · Eff ${float(r["compare_effective_price"]):.2f}</div>'
             f'<div class="price-line"><strong>Azure ${float(r["compare_unit_price"]):.2f}/{_esc(u)}</strong> vs {_esc(r["local_store"])} ${float(r["local_unit_price"]):.2f}/{_esc(u)}</div>'
             f'</div>'
         )

@@ -141,8 +141,22 @@ def refresh_azure_csv(
                 new_price, stock_status = parse_azure_rendered_text(
                     body_text, expected_unit=unit, sku=sku
                 )
+                # Preserve exact product URL from rendered search results when available
+                product_href = ""
+                try:
+                    link_el = page.query_selector('a[href*="/shop/product/"]')
+                    if link_el:
+                        href = (link_el.get_attribute("href") or "").strip()
+                        if href.startswith("/"):
+                            product_href = f"https://www.azurestandard.com{href}"
+                        elif href.startswith(("http://", "https://")):
+                            product_href = href
+                except Exception:
+                    product_href = ""
+
                 old_price = str(row.get("price") or "").strip()
                 old_stock = str(row.get("in_stock") or "").strip()
+                old_url = str(row.get("url") or "").strip()
 
                 changed = False
                 if new_price is not None:
@@ -152,6 +166,12 @@ def refresh_azure_csv(
                         changed = True
                 if stock_status != "unknown" and stock_status != old_stock:
                     row["in_stock"] = stock_status
+                    changed = True
+                if product_href and product_href != old_url:
+                    row["url"] = product_href
+                    changed = True
+                elif not old_url:
+                    row["url"] = url
                     changed = True
 
                 if changed:
@@ -166,7 +186,7 @@ def refresh_azure_csv(
         browser.close()
 
     if updated > 0 and not dry_run:
-        fieldnames = ["item", "unit", "price", "notes", "in_stock", "last_checked"]
+        fieldnames = ["item", "unit", "price", "notes", "url", "in_stock", "last_checked"]
         with open(csv_path, "w", encoding="utf-8", newline="") as fh:
             writer = csv.DictWriter(fh, fieldnames=fieldnames, extrasaction="ignore")
             writer.writeheader()
@@ -177,6 +197,7 @@ def refresh_azure_csv(
                         "unit": row.get("unit", ""),
                         "price": row.get("price", ""),
                         "notes": row.get("notes", ""),
+                        "url": row.get("url", ""),
                         "in_stock": row.get("in_stock", "unknown"),
                         "last_checked": row.get("last_checked", ""),
                     }

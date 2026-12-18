@@ -465,6 +465,17 @@ def is_flipp_or_wishabi_url(url: Any) -> bool:
     return host.endswith("flipp.com") or host.endswith("wishabi.com")
 
 
+def is_generic_azure_homepage(url: Any) -> bool:
+    """Return True if a URL is the bare Azure Standard homepage or generic /shop landing page."""
+    if not url:
+        return False
+    parsed = urlparse(str(url).strip().lower())
+    if not parsed.netloc.endswith("azurestandard.com"):
+        return False
+    path = parsed.path.rstrip("/")
+    return path in ("", "/shop") and not parsed.query
+
+
 def is_expired_text_or_url(text: Any = "", url: Any = "") -> bool:
     """Return True if item text or URL indicates an expired/ended/unavailable offer."""
     combined = f"{text or ''} {url or ''}".strip()
@@ -536,7 +547,7 @@ def _extract_clean_http_url(raw: Any) -> str:
     text = str(raw).strip().replace(r"\/", "/").strip('"').strip("'")
     if not text.lower().startswith(("http://", "https://")):
         return ""
-    if is_expired_text_or_url(url=text) or is_flipp_or_wishabi_url(text):
+    if is_expired_text_or_url(url=text) or is_flipp_or_wishabi_url(text) or is_generic_azure_homepage(text):
         return ""
     parsed = urlparse(text)
     if parsed.scheme.lower() not in ("http", "https") or not parsed.netloc or "." not in parsed.netloc:
@@ -566,6 +577,104 @@ def resolve_deal_url(
         if clean:
             return clean
     return build_store_search_url(store, item_name)
+
+
+# ---------------- Strict Grocery / Meat Category Classification ----------------
+
+GROCERY_FOOD_STORES = {
+    "rouses markets",
+    "winn-dixie",
+    "aldi",
+    "neco's family market",
+    "froogle's",
+    "save a lot",
+    "greer's cashsaver",
+}
+
+NON_FOOD_STORES = {
+    "ace hardware",
+    "harbor freight",
+    "home depot",
+    "lowe's",
+    "autozone",
+    "o'reilly auto parts",
+    "advance auto parts",
+    "jcpenney",
+    "belk",
+    "academy sports",
+    "dick's sporting goods",
+    "best buy",
+    "office depot / officemax",
+    "michaels",
+    "tractor supply",
+    "ollie's bargain outlet",
+}
+
+_MEAT_CUT_RE = re.compile(
+    r"\b(?:ground\s+beef|beef|steak|steaks|ribeye|sirloin|brisket|chuck\s+roast|rump\s+roast|pot\s+roast|roast|"
+    r"pork\s+chops?|pork\s+loin|pork\s+shoulder|boston\s+butt|pork|baby\s+back\s+ribs|spare\s+ribs|ribs|"
+    r"bacon|sausage|smokies|ham|chicken\s+breasts?|chicken\s+thighs?|chicken\s+wings?|chicken\s+drumsticks?|"
+    r"rotisserie\s+chicken|whole\s+chicken|chicken|turkey|shrimp|catfish|salmon|tilapia|cod|crab|lobster|"
+    r"crawfish|fillet|filet|seafood|deli\s+meat|meatballs?|patties)\b",
+    re.IGNORECASE,
+)
+
+_NON_MEAT_EXCLUSION_RE = re.compile(
+    r"\b(?:shoe|shoes|slipper|slippers|boot|boots|clog|clogs|shirt|t-shirt|tee|hoodie|sweater|sweatshirt|"
+    r"sock|socks|hat|cap|pajama|pajamas|legging|leggings|pants|jeans|apron|tote|bag|toy|toys|plush|figurine|"
+    r"doll|dog|dogs|puppy|cat|cats|kitten|pet|pets|kibble|jerky\s+treat|dog\s+treat|cat\s+treat|chew|"
+    r"sign|mug|cup|tumbler|pillow|blanket|rug|towel|ornament|candle|scented|soap|lotion|balm|"
+    r"grill|griddle|smoker|pellet|rub|seasoning|spice|sauce|marinade|glaze|broth|bouillon|soup|"
+    r"coffee|espresso|k-cup|pods|tea|cocoa|chocolate|peanuts?|almonds?|cashews?|"
+    r"noodle|ramen|pasta|flavor|flavored|chips|crackers|gravy|feeder|coop|fencing|bird\s+food|wrap\s+pinwheel|pinwheel)\b",
+    re.IGNORECASE,
+)
+
+_MEAT_FOOD_SIGNAL_RE = re.compile(
+    r"\b(?:lbs?|pounds?|oz|pkg|pack|boneless|skinless|steak|steaks|roast|ground|fillet|filet|chops?|"
+    r"ribs|loin|butt|breasts?|thighs?|drumsticks?|wings?|fresh|frozen|uncured|smoked|rotisserie|usda|"
+    r"choice|angus|grass[\s-]fed|wild[\s-]caught|raw|shrimp|catfish|salmon|bacon|sausage|smokies|ham|deli|patties)\b",
+    re.IGNORECASE,
+)
+
+
+def is_meat_deal(
+    store: str,
+    category: str,
+    title: str,
+    tags: Optional[Sequence[str]] = None,
+) -> bool:
+    """Strictly classify real grocery/butcher meat deals and reject apparel/pet/seasoning false positives."""
+    store_low = str(store or "").strip().lower()
+    cat_low = str(category or "").strip().lower()
+    title_str = str(title or "").strip()
+    tags_low = {str(t).lower() for t in (tags or ())}
+
+    # 1. Exclude non-food stores unless explicitly categorized as food/grocery/meat/butcher/deli
+    explicit_food_cat = cat_low in ("grocery", "meat", "butcher", "deli", "food")
+    if store_low in NON_FOOD_STORES and not explicit_food_cat:
+        return False
+
+    # 2. Exclude non-meat / apparel / pet / seasoning / broth / novelty titles
+    if _NON_MEAT_EXCLUSION_RE.search(title_str):
+        return False
+
+    # 3. Require word-boundary meat cut / protein match in title (or explicit meat/butcher category)
+    has_meat_word = bool(_MEAT_CUT_RE.search(title_str))
+    if not has_meat_word and cat_low not in ("meat", "butcher"):
+        return False
+
+    # 4. Dedicated grocery stores or explicit meat/butcher/deli category pass directly
+    if store_low in GROCERY_FOOD_STORES or cat_low in ("grocery", "meat", "butcher", "deli"):
+        return True
+
+    # 5. Ambiguous stores (Walmart, Target, Sam's Club, Dollar General, etc.) require food/weight signals
+    has_food_signal = (
+        bool(_MEAT_FOOD_SIGNAL_RE.search(title_str))
+        or bool(tags_low & {"per-lb", "loss-leader", "front-page", "meat", "butcher"})
+        or "/lb" in title_str.lower()
+    )
+    return has_food_signal
 
 
 def load_fixture_file(fixtures_dir: Optional[Path], filename: str) -> Optional[str]:
