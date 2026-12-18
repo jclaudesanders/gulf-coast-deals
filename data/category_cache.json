@@ -9,6 +9,11 @@
     "classified_at": "2026-12-18T05:19:50.126452+00:00",
     "method": "heuristic"
   },
+  "ace hardware|5/pk. 4.5\" high performance stainless cutting wheel": {
+    "category": "other",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
   "ace hardware|ace mini tote bag": {
     "category": "other",
     "classified_at": "2026-12-18T05:19:50.126452+00:00",
@@ -47,6 +52,11 @@
   "ace hardware|craftsman hand tools and tool box": {
     "category": "tools",
     "classified_at": "2026-12-18T05:19:50.126452+00:00",
+    "method": "heuristic"
+  },
+  "ace hardware|craftsman hand vacuum kit with 1.5 ah battery and charger": {
+    "category": "tools",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
     "method": "heuristic"
   },
   "ace hardware|craftsman impact driver kit with 2 ah battery, charger": {
@@ -174,6 +184,76 @@
     "classified_at": "2026-12-18T05:19:50.126452+00:00",
     "method": "heuristic"
   },
+  "aldi|appleton farms spiral sliced half ham": {
+    "category": "meat",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "aldi|countryside creamery butter quarters": {
+    "category": "dairy_produce",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "aldi|fremont fish market shrimp ring": {
+    "category": "meat",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "aldi|french green beans": {
+    "category": "pantry",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "aldi|fresh antibiotic free boneless skinless chicken thighs": {
+    "category": "meat",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "aldi|fresh bacon-wrapped stuffed jalape\u00f1os": {
+    "category": "meat",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "aldi|fresh black angus bottom round roast": {
+    "category": "meat",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "aldi|fresh chicken breasts": {
+    "category": "meat",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "aldi|fresh family pack chicken breasts": {
+    "category": "meat",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "aldi|melii glass overnight oats jars": {
+    "category": "pantry",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "aldi|morton's of omaha fresh garlic or steakhouse petite beef tender": {
+    "category": "meat",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "aldi|season's choice frozen extra fine green beans": {
+    "category": "pantry",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "aldi|specially selected black tiger shrimp": {
+    "category": "meat",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "aldi|specially selected frozen tuna steaks": {
+    "category": "meat",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
   "autozone|3/8 drive 10mm socket $1.19": {
     "category": "auto",
     "classified_at": "2026-12-18T05:19:50.126452+00:00",
@@ -264,6 +344,11 @@
     "classified_at": "2026-12-18T05:19:50.126452+00:00",
     "method": "heuristic"
   },
+  "best buy|bandai - gashapon demon slayer - nemurasetai wave 3 - 2\" figure (blind pack - 1 character chosen at random)\u2026": {
+    "category": "other",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
   "best buy|bandai - gashapon jujutsu kaisen - 2\" anime minis blind pack (1 random character per order) - styles may vary": {
     "category": "other",
     "classified_at": "2026-12-18T05:19:50.126452+00:00",
@@ -274,14 +359,29 @@
     "classified_at": "2026-12-18T05:19:50.126452+00:00",
     "method": "heuristic"
   },
+  "best buy|bella pro - 12.6-qt. air fryer oven: air fry, roast, broil, bake, dehydrate, toast, rotisserie + keep warm\u2026": {
+    "category": "other",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
   "best buy|blink - mini 2k+ compact plug-in security camera, 2k video resolution, color night vision, enhanced audio - 1 cam - black": {
     "category": "other",
     "classified_at": "2026-12-18T05:19:50.126452+00:00",
     "method": "heuristic"
   },
+  "best buy|blink - mini 2k+ compact plug-in security camera, 2k video resolution, color night vision, enhanced audio - 1 cam\u2026": {
+    "category": "other",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
   "best buy|blink - mini 2k+ compact plug-in security camera, 2k video resolution, color night vision, enhanced audio - 2 cam - white": {
     "category": "other",
     "classified_at": "2026-12-18T05:19:50.126452+00:00",
+    "method": "heuristic"
+  },
+  "best buy|blink - mini 2k+ compact plug-in security camera, 2k video resolution, color night vision, enhanced audio - 2 cam\u2026": {
+    "category": "other",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
     "method": "heuristic"
   },
   "best buy|galaxy watch8 44m aluminum smartwatch $99": {
@@ -394,14 +494,174 @@
     "classified_at": "2026-12-18T05:19:50.126452+00:00",
     "method": "heuristic"
   },
+  "dollar general|a.1. steak sauce": {
+    "category": "pantry",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "dollar general|ajax dish liquid 52-90 oz": {
+    "category": "pantry",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "dollar general|arm & hammer liquid laundry detergent 74-105 load/ 96.2-105 oz. or power paks 42 ct": {
+    "category": "tools",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "dollar general|banquet brown 'n serve sausage patties or links": {
+    "category": "meat",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "dollar general|batiste dry shampoo original, dark or tropical 3.81 oz": {
+    "category": "pantry",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "dollar general|campbell's cream of mushroom or cream of chicken": {
+    "category": "meat",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "dollar general|dinty moore chicken & dumplings or beef stew 20 oz. or hormel corned beef or roast beef hash 14 oz": {
+    "category": "meat",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "dollar general|eckrich smoked sausage rope": {
+    "category": "meat",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "dollar general|farm rich mozzarella cheese sticks, buffalo popcorn chicken, pizza crunchers or cheese curds 8-10 oz": {
+    "category": "meat",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "dollar general|heartland farms dog food tender & crunchy or beef & chicken high protein 12 lb. or steak & vegetable or t-bone &\u2026": {
+    "category": "dairy_produce",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "dollar general|heartland farms dog treats medium assorted biscuit 60 oz., sweet potato & chicken wraps 7.5 oz., wavy bacon\u2026": {
+    "category": "pantry",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "dollar general|knorr pasta or rice sides 4.3-5.8 oz": {
+    "category": "pantry",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
   "dollar general|knorr pasta or rice sides 4.3-5.8 oz. $2.76/lb vs $4.23/lb sam's club baseline": {
     "category": "pantry",
     "classified_at": "2026-12-18T05:19:50.126452+00:00",
     "method": "heuristic"
   },
+  "dollar general|knorr rice or pasta cups": {
+    "category": "pantry",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "dollar general|l'oreal shampoo or conditioner 12.6-26.5 oz": {
+    "category": "pantry",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "dollar general|nilla vanilla wafers 11 oz. or honey maid graham crackers original 14.4 oz. or fresh stacks 12.2 oz": {
+    "category": "pantry",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "dollar general|planters dry roasted peanuts 16 oz": {
+    "category": "pantry",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "dollar general|swanson chicken or beef broth 32 oz": {
+    "category": "pantry",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "dollar general|tide simply liquid laundry detergent 22-138 load/30-173 oz": {
+    "category": "pantry",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "dollar general|true living dish liquid ultra 18 oz. or quick squeeze 14.7 oz. or diamond 16.2 oz": {
+    "category": "pantry",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
   "greer's cashsaver|avocados $1.48/lb vs $2.51/lb sam's club baseline": {
     "category": "dairy_produce",
     "classified_at": "2026-12-18T05:19:50.126452+00:00",
+    "method": "heuristic"
+  },
+  "greer's cashsaver|boneless bottom round or rump roast": {
+    "category": "meat",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "greer's cashsaver|boneless center cut pork chops": {
+    "category": "meat",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "greer's cashsaver|boneless rib eye steaks": {
+    "category": "meat",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "greer's cashsaver|boneless ribeye steaks": {
+    "category": "meat",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "greer's cashsaver|hormel black label premium hickory smoked bacon": {
+    "category": "meat",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "greer's cashsaver|hormel premium hickory smoked spiral sliced half ham": {
+    "category": "meat",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "greer's cashsaver|land o lakes butter quarters": {
+    "category": "dairy_produce",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "greer's cashsaver|lean baby back pork ribs": {
+    "category": "meat",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "greer's cashsaver|meaty pork spareribs": {
+    "category": "meat",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "greer's cashsaver|nature's best argentine red shrimp": {
+    "category": "meat",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "greer's cashsaver|sugardale supertrim hickory smoked half butt ham, sugardale supertrim hickory smoked half shank ham": {
+    "category": "meat",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "greer's cashsaver|swanson chicken broth": {
+    "category": "pantry",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "greer's cashsaver|taylor farms veggie tray with bacon ranch dip": {
+    "category": "meat",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
     "method": "heuristic"
   },
   "harbor freight|30% off all earthquake and earthquake xt air impact and ratchet wrenches": {
@@ -449,6 +709,11 @@
     "classified_at": "2026-12-18T05:19:50.126452+00:00",
     "method": "heuristic"
   },
+  "home depot|ecosmart 60-watt equivalent smart a19 e26 base color changing cec led light bulb with voice control (4-bulb)\u2026": {
+    "category": "household",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
   "home depot|hdx 2.5 qt. tough storage bin tote in black with red lid": {
     "category": "household",
     "classified_at": "2026-12-18T05:19:50.126452+00:00",
@@ -472,6 +737,11 @@
   "home depot|husky 12 in. 4-pocket red tool bag with zippered top": {
     "category": "tools",
     "classified_at": "2026-12-18T05:19:50.126452+00:00",
+    "method": "heuristic"
+  },
+  "home depot|husky 24-piece sae/metric 3/8 in. drive ratchet and socket set with case": {
+    "category": "tools",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
     "method": "heuristic"
   },
   "home depot|husky 46-piece 1/4 in. and 3/8 in. drive stubby ratchet and socket set": {
@@ -679,6 +949,11 @@
     "classified_at": "2026-12-18T05:19:50.126452+00:00",
     "method": "heuristic"
   },
+  "neco's family market|marshmallows 25 smoked ham rolls": {
+    "category": "meat",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
   "neco's family market|rump roast ham drumsticks beef": {
     "category": "meat",
     "classified_at": "2026-12-18T05:19:50.126452+00:00",
@@ -689,9 +964,19 @@
     "classified_at": "2026-12-18T05:19:50.126452+00:00",
     "method": "heuristic"
   },
+  "neco's family market|stock os ack zon. con butter large eggs": {
+    "category": "dairy_produce",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
   "neco's family market|sugary sam sweet": {
     "category": "pantry",
     "classified_at": "2026-12-18T05:19:50.126452+00:00",
+    "method": "heuristic"
+  },
+  "neco's family market|we roast ham drumsticks beef": {
+    "category": "meat",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
     "method": "heuristic"
   },
   "office depot / officemax|ativa hdmi cable, 6', black": {
@@ -734,6 +1019,11 @@
     "classified_at": "2026-12-18T05:19:50.126452+00:00",
     "method": "heuristic"
   },
+  "office depot / officemax|martha stewart ryder mesh metal small desktop organizer with pen holder and drawer, 5\"h x 8-3/4\"w x 5-1/2\"d, gold": {
+    "category": "other",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
   "office depot / officemax|office depot brand monthly desk pad calendar, 21 3/4\" x 17\", white/black, january 2027 to december 2027": {
     "category": "other",
     "classified_at": "2026-12-18T05:19:50.126452+00:00",
@@ -749,9 +1039,19 @@
     "classified_at": "2026-12-18T05:19:50.126452+00:00",
     "method": "heuristic"
   },
+  "office depot / officemax|post-it super sticky notes, 3 x 3 in, 5 sticky note pads, 90 sheets/pad, 2x the sticking power, school supplies\u2026": {
+    "category": "other",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
   "office depot / officemax|post-it super sticky notes, 4 x 6 in, 3 lined sticky note pads, 90 sheets/pad, 2x the sticking power, school and office supplies\u2026": {
     "category": "other",
     "classified_at": "2026-12-18T05:19:50.126452+00:00",
+    "method": "heuristic"
+  },
+  "office depot / officemax|upunch digital time clock and date stamp bundle, unlimited employees, 8\"h x 6-13/16\"w x 6\"w, black": {
+    "category": "other",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
     "method": "heuristic"
   },
   "ollie's bargain outlet|16\" x 24\" printed coir mats": {
@@ -814,6 +1114,131 @@
     "classified_at": "2026-12-18T05:19:50.126452+00:00",
     "method": "heuristic"
   },
+  "rouses markets|9/12 count louisiana shrimp": {
+    "category": "meat",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "rouses markets|best choice brown or powdered sugar": {
+    "category": "pantry",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "rouses markets|boar's head bacon or breakfast sausage": {
+    "category": "meat",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "rouses markets|boneless sirloin tip roast": {
+    "category": "meat",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "rouses markets|butterball 85% lean ground turkey": {
+    "category": "meat",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "rouses markets|butterball 93% lean ground turkey": {
+    "category": "meat",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "rouses markets|campbell's cream of mushroom or cream of chicken soup": {
+    "category": "dairy_produce",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "rouses markets|chicken wings": {
+    "category": "meat",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "rouses markets|conecuh smoked sausage": {
+    "category": "meat",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "rouses markets|green beans": {
+    "category": "pantry",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "rouses markets|hormel cure 81 spiral sliced ham": {
+    "category": "meat",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "rouses markets|jimmy dean all natural sausage links or patties": {
+    "category": "meat",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "rouses markets|jimmy dean roll sausage": {
+    "category": "meat",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "rouses markets|manda diced smoked ham for seasoning": {
+    "category": "pantry",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "rouses markets|pillsbury all purpose or self rising flour": {
+    "category": "pantry",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "rouses markets|reese ham glaze": {
+    "category": "pantry",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "rouses markets|rouses 51/70 count peeled louisiana shrimp": {
+    "category": "meat",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "rouses markets|rouses dirty rice dressing": {
+    "category": "pantry",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "rouses markets|rouses or best choice cut green beans or whole kernel corn": {
+    "category": "pantry",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "rouses markets|rouses rice": {
+    "category": "pantry",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "rouses markets|sugardale butt portion smoked ham": {
+    "category": "meat",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "rouses markets|sugardale shank portion smoked ham": {
+    "category": "meat",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "rouses markets|swans down cake flour": {
+    "category": "pantry",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "rouses markets|teriyaki chicken & fried rice bowl": {
+    "category": "meat",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "rouses markets|vital farms pasture raised large eggs": {
+    "category": "dairy_produce",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
   "sam's club|folgers classic medium roast ground coffee, 43.5 oz": {
     "category": "pantry",
     "classified_at": "2026-12-18T05:19:50.126452+00:00",
@@ -854,6 +1279,11 @@
     "classified_at": "2026-12-18T05:19:50.126452+00:00",
     "method": "heuristic"
   },
+  "sam's club|member's mark girls active 7/8 ankle legging": {
+    "category": "other",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
   "sam's club|member's mark himalayan pink salt grinder, 14.3 oz": {
     "category": "tools",
     "classified_at": "2026-12-18T05:19:50.126452+00:00",
@@ -864,6 +1294,11 @@
     "classified_at": "2026-12-18T05:19:50.126452+00:00",
     "method": "heuristic"
   },
+  "sam's club|member's mark spinach artichoke dip, 32 oz": {
+    "category": "dairy_produce",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
   "sam's club|member's mark sun-dried tomato chicken wrap pinwheel tray": {
     "category": "other",
     "classified_at": "2026-12-18T05:19:50.126452+00:00",
@@ -872,6 +1307,11 @@
   "sam's club|member's mark toddler 2-piece holiday pajamas": {
     "category": "other",
     "classified_at": "2026-12-18T05:19:50.126452+00:00",
+    "method": "heuristic"
+  },
+  "sam's club|member's mark women's sandwash jogger": {
+    "category": "other",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
     "method": "heuristic"
   },
   "target|animal crossing switch 2": {
@@ -922,6 +1362,11 @@
   "target|sugar paper gifting": {
     "category": "pantry",
     "classified_at": "2026-12-18T05:19:50.126452+00:00",
+    "method": "heuristic"
+  },
+  "target|switch 1/2 games various": {
+    "category": "other",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
     "method": "heuristic"
   },
   "target|the pink stuff 60g miracle cleaning paste": {
@@ -979,6 +1424,11 @@
     "classified_at": "2026-12-18T05:19:50.126452+00:00",
     "method": "heuristic"
   },
+  "tractor supply|dewalt 8 in. 20v cordless pruning chainsaw, tool only, 0.043 in. gauge, 3/8 in. pitch": {
+    "category": "tools",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
   "tractor supply|dewalt fencing pliers": {
     "category": "tools",
     "classified_at": "2026-12-18T05:19:50.126452+00:00",
@@ -1004,9 +1454,29 @@
     "classified_at": "2026-12-18T05:19:50.126452+00:00",
     "method": "heuristic"
   },
+  "walmart|20v workprox cordless impact screwdriver & drill combo w/ accessory set $84.99 + free shipping w/ walmart+ or on $35+": {
+    "category": "tools",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "walmart|betty crocker sugar cookies, cookie baking mix": {
+    "category": "pantry",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
   "walmart|de'longhi dedica maestro espresso machine (ec900m) $179": {
     "category": "pantry",
     "classified_at": "2026-12-18T05:19:50.126452+00:00",
+    "method": "heuristic"
+  },
+  "walmart|great value cut green beans": {
+    "category": "pantry",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
+    "method": "heuristic"
+  },
+  "walmart|marketside natural juice boneless spiral-cut brown sugar double glazed ham, whole muscle cut, pork, 3 - 4.8 lbs\u2026": {
+    "category": "meat",
+    "classified_at": "2026-12-18T05:24:32.760250+00:00",
     "method": "heuristic"
   },
   "walmart|pcket hose copper head 50 ft 360 swivel hose $19.99": {
