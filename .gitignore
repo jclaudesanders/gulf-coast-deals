@@ -1,0 +1,18 @@
+# Secrets & private local outputs (NEVER commit)
+.env
+data/private.html
+data/index.html
+data/receipts/
+data/ocr_cache/
+
+# Local SQLite database & logs (state persists via lightweight data/alerted_ids.json)
+*.db
+deals.db
+data/deals.db
+logs/
+
+# Python & macOS artifacts
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store

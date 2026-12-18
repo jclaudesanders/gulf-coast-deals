@@ -1,0 +1,636 @@
+"""Self-contained, mobile-friendly HTML dashboard generator for Gulf Coast Deals.
+
+Writes inline CSS + minimal vanilla JS (zero external dependencies) to:
+  1. ~/Library/Mobile Documents/com~apple~CloudDocs/GulfCoastDeals/index.html
+  2. ~/gulf_coast_deals/data/index.html (local fallback copy)
+"""
+
+from __future__ import annotations
+
+import html
+import json
+import logging
+import re
+from datetime import datetime
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+from urllib.parse import urlparse
+
+from collectors.azure import get_azure_drop_fee_pct
+from db import DealsDB, PROJECT_ROOT
+
+logger = logging.getLogger("gulf_coast_deals.dashboard")
+
+DEFAULT_ICLOUD_DIR = (
+    Path.home() / "Library" / "Mobile Documents" / "com~apple~CloudDocs" / "GulfCoastDeals"
+)
+DEFAULT_ICLOUD_DASHBOARD = DEFAULT_ICLOUD_DIR / "index.html"
+DEFAULT_ICLOUD_PRIVATE = DEFAULT_ICLOUD_DIR / "private.html"
+DEFAULT_LOCAL_DASHBOARD = PROJECT_ROOT / "data" / "index.html"
+DEFAULT_LOCAL_PRIVATE = PROJECT_ROOT / "data" / "private.html"
+
+_FLIPP_API_FLYER_RE = re.compile(
+    r"^https?://backflipp\.wishabi\.com/flipp/flyers/(\d+)",
+    re.IGNORECASE,
+)
+_HTTP_URL_RE = re.compile(r"https?://[^\s\"'<>\\]+", re.IGNORECASE)
+
+
+def is_expired_url(raw_url: Any) -> bool:
+    """Return True if a URL path clearly points to an expired promo (e.g. /expired/)."""
+    if not raw_url:
+        return False
+    return "/expired/" in str(raw_url).lower()
+
+
+def sanitize_url(raw_url: Any) -> str:
+    """Return a clean http(s) web URL or '' if invalid/raw-API/expired/non-http.
+
+    - Extracts URLs from dicts, JSON strings, or backslash-escaped strings.
+    - Rewrites Flipp's raw JSON API endpoint (backflipp.wishabi.com/flipp/flyers/<id>)
+      to the human-readable https://flipp.com/flyer/<id> URL.
+    - Rejects /expired/ URLs and non-http(s) schemes (javascript:, data:, file:, relative).
+    """
+    if raw_url is None:
+        return ""
+
+    candidate: Any = raw_url
+    if isinstance(candidate, dict):
+        candidate = candidate.get("url") or candidate.get("href") or candidate.get("link") or ""
+
+    text = str(candidate).strip()
+    if not text:
+        return ""
+
+    # Unwrap JSON-encoded dict/list/string if stored accidentally
+    if text[0] in ('{', '[', '"'):
+        try:
+            decoded = json.loads(text)
+            if isinstance(decoded, dict):
+                text = str(decoded.get("url") or decoded.get("href") or decoded.get("link") or "").strip()
+            elif isinstance(decoded, list) and decoded:
+                text = str(decoded[0]).strip()
+            elif isinstance(decoded, str):
+                text = decoded.strip()
+        except ValueError:
+            pass
+
+    # Unescape JSON-escaped forward slashes (https:\/\/...)
+    text = text.replace(r"\/", "/").strip().strip('"').strip("'")
+
+    # Extract embedded http(s) URL if wrapped in extra characters
+    if not text.lower().startswith(("http://", "https://")):
+        m_http = _HTTP_URL_RE.search(text)
+        if not m_http:
+            return ""
+        text = m_http.group(0).rstrip(".,);]}")
+
+    if is_expired_url(text):
+        return ""
+
+    # Rewrite raw Flipp JSON API endpoint into https://flipp.com/flyer/<id>
+    m_flipp = _FLIPP_API_FLYER_RE.match(text)
+    if m_flipp:
+        return f"https://flipp.com/flyer/{m_flipp.group(1)}"
+
+    parsed = urlparse(text)
+    if parsed.scheme.lower() not in ("http", "https"):
+        return ""
+    if not parsed.netloc or "." not in parsed.netloc or any(ch.isspace() for ch in text):
+        return ""
+    # Block raw backend JSON API endpoints without a known human web rewrite
+    if parsed.netloc.lower() == "backflipp.wishabi.com":
+        return ""
+    return text
+
+
+def _esc(val: Any) -> str:
+    return html.escape(str(val or ""), quote=True)
+
+
+def render_dashboard_html(
+    db: DealsDB,
+    config: Dict[str, Any],
+    flyers_footer: str = "",
+    *,
+    public: bool = False,
+) -> str:
+    """Render a self-contained mobile HTML dashboard from deals.db.
+
+    When `public=True`, omits personal receipt history, purchase counts, and
+    the Staple Baselines section so it is safe to publish on GitHub Pages.
+    """
+    loc = config.get("location", {})
+    home_zip = loc.get("home_zip", "39560")
+    loc_name = loc.get("name", "MS Gulf Coast (25-30 mi radius)")
+    drop_fee_pct = get_azure_drop_fee_pct(config) * 100.0
+    cutoff_date = str(config.get("stores", {}).get("azure_drop_cutoff_date") or "")
+    win = db.get_tracking_window_info(config)
+    generated_at = datetime.now().astimezone().strftime("%b %d, %Y %I:%M %p %Z")
+
+    # 1. Gas (Net)
+    gas_rows = db.conn.execute(
+        """
+        SELECT store, brand, raw_price, unit_price, metadata_json
+        FROM price_history
+        WHERE source = 'gas'
+        ORDER BY observed_at DESC, unit_price ASC
+        """
+    ).fetchall()
+    best_gas: Dict[str, Dict[str, Any]] = {}
+    for r in gas_rows:
+        ft = str(r["brand"] or "regular").lower()
+        if ft not in best_gas or float(r["unit_price"]) < best_gas[ft]["net"]:
+            meta = json.loads(r["metadata_json"] or "{}")
+            best_gas[ft] = {
+                "fuel": ft.title(),
+                "store": str(r["store"]),
+                "net": float(r["unit_price"]),
+                "pump": float(meta.get("pump_price", r["raw_price"])),
+                "avg": float(meta.get("area_avg") or 0.0),
+                "city": str(meta.get("city") or ""),
+                "zip": str(meta.get("zip") or home_zip),
+                "note": str(meta.get("reward_note") or ""),
+            }
+
+    # 2. Azure vs. Local
+    azure_rows = db.conn.execute(
+        """
+        SELECT s.canonical_name, cm.local_store, cm.local_unit_price,
+               cm.compare_item, cm.compare_effective_price, cm.compare_unit_price,
+               cm.unit, cm.savings_pct, cm.winner
+        FROM comparable_matches cm
+        JOIN staples s ON s.id = cm.staple_id
+        WHERE cm.compare_store = 'Azure Standard'
+        ORDER BY cm.savings_pct DESC
+        """
+    ).fetchall()
+
+    # 3. All Active Coupons (excluding /expired/ URLs)
+    raw_coupon_rows = db.conn.execute(
+        """
+        SELECT store, code, discount_summary, min_spend, expires_at, source_url
+        FROM coupons
+        WHERE expires_at IS NULL OR TRIM(expires_at) = '' OR substr(expires_at, 1, 10) >= date('now')
+        ORDER BY
+            CASE WHEN expires_at IS NULL OR TRIM(expires_at) = '' THEN 1 ELSE 0 END ASC,
+            substr(expires_at, 1, 10) ASC,
+            store ASC
+        """
+    ).fetchall()
+    coupon_rows = [r for r in raw_coupon_rows if not is_expired_url(r["source_url"])]
+
+    # 4. All Deals (excluding suppressed fake discounts & /expired/ URLs)
+    raw_deal_rows = db.conn.execute(
+        """
+        SELECT id, source, store, category, title, price, regular_price,
+               discount_pct, unit_price, unit, coupon_code, expires_at,
+               is_itc, is_big_deal, is_watchlist, score, tags_json, url, found_at
+        FROM deals_found
+        WHERE tags_json NOT LIKE '%suppressed-fake-discount%'
+        ORDER BY COALESCE(discount_pct, 0) DESC, score DESC, found_at DESC
+        LIMIT 250
+        """
+    ).fetchall()
+    deal_rows = [r for r in raw_deal_rows if not is_expired_url(r["url"])]
+
+    # 5. Staple Baselines (strictly private — omitted from public GitHub Pages HTML)
+    staple_rows = (
+        []
+        if public
+        else db.conn.execute(
+            """
+            SELECT canonical_name, category, unit, baseline_unit_price,
+                   target_price, purchase_count, last_purchased
+            FROM staples
+            WHERE baseline_unit_price IS NOT NULL
+            ORDER BY purchase_count DESC, canonical_name ASC
+            """
+        ).fetchall()
+    )
+
+    # Collect unique stores for filter chips
+    store_counts: Dict[str, int] = {}
+    for r in deal_rows:
+        st = str(r["store"])
+        store_counts[st] = store_counts.get(st, 0) + 1
+    for r in coupon_rows:
+        st = str(r["store"])
+        store_counts[st] = store_counts.get(st, 0) + 1
+    top_stores = [st for st, _ in sorted(store_counts.items(), key=lambda kv: (-kv[1], kv[0]))]
+
+    # Build HTML fragments
+    gas_cards_html: List[str] = []
+    for ft in ("regular", "diesel"):
+        g = best_gas.get(ft)
+        if not g:
+            continue
+        loc_s = f"{g['city']} {g['zip']}".strip()
+        sub_parts = [p for p in (loc_s, f"Pump ${g['pump']:.2f}" if g["pump"] > g["net"] else "", g["note"], f"Avg ${g['avg']:.2f}" if g["avg"] else "") if p]
+        gas_cards_html.append(
+            f'<div class="gas-card">'
+            f'<div class="gas-label">{_esc(g["fuel"])}</div>'
+            f'<div class="gas-price">${g["net"]:.2f}<span class="unit">/gal</span></div>'
+            f'<div class="gas-store">{_esc(g["store"])}</div>'
+            f'<div class="muted">{_esc(" · ".join(sub_parts))}</div>'
+            f'</div>'
+        )
+    if not gas_cards_html:
+        gas_cards_html.append('<div class="empty">No gas quotes recorded yet.</div>')
+
+    azure_items_html: List[str] = []
+    for r in azure_rows:
+        u = str(r["unit"])
+        spct = float(r["savings_pct"])
+        is_az = r["winner"] == "Azure Standard"
+        badge_cls = "badge-win" if is_az else "badge-local"
+        sign = "-" if spct >= 0 else "+"
+        azure_items_html.append(
+            f'<div class="card filterable" data-store="Azure Standard" data-text="{_esc((r["canonical_name"] + " " + r["compare_item"] + " " + r["local_store"]).lower())}">'
+            f'<div class="row-top"><span class="item-title">{_esc(r["canonical_name"].title())}</span>'
+            f'<span class="badge {badge_cls}">{sign}{abs(spct):.0f}% → {_esc("AZURE" if is_az else r["local_store"].upper())}</span></div>'
+            f'<div class="muted">{_esc(r["compare_item"])} · Eff ${float(r["compare_effective_price"]):.2f}</div>'
+            f'<div class="price-line"><strong>Azure ${float(r["compare_unit_price"]):.2f}/{_esc(u)}</strong> vs {_esc(r["local_store"])} ${float(r["local_unit_price"]):.2f}/{_esc(u)}</div>'
+            f'</div>'
+        )
+    if not azure_items_html:
+        azure_items_html.append('<div class="empty">Import receipts and run pipeline to compare Azure (+8.5% fee) vs. local baselines.</div>')
+
+    coupon_items_html: List[str] = []
+    for r in coupon_rows:
+        store = str(r["store"])
+        code = str(r["code"])
+        min_s = f" · Min ${float(r['min_spend']):.0f}" if r["min_spend"] else ""
+        exp_s = f" · Exp {r['expires_at']}" if r["expires_at"] else ""
+        coupon_items_html.append(
+            f'<div class="card filterable" data-store="{_esc(store)}" data-text="{_esc((store + " " + code + " " + str(r["discount_summary"])).lower())}">'
+            f'<div class="row-top"><span class="store-pill">{_esc(store)}</span>'
+            f'<button type="button" class="copy-btn" data-code="{_esc(code)}" onclick="copyCode(this)">{_esc(code)} ⧉</button></div>'
+            f'<div class="item-title">{_esc(r["discount_summary"])}</div>'
+            f'<div class="muted">Tap code to copy{_esc(min_s)}{_esc(exp_s)}</div>'
+            f'</div>'
+        )
+    if not coupon_items_html:
+        coupon_items_html.append('<div class="empty">No active coupons right now.</div>')
+
+    deal_items_html: List[str] = []
+    for r in deal_rows:
+        store = str(r["store"])
+        title = str(r["title"])
+        price = float(r["price"]) if r["price"] is not None else -1.0
+        disc = float(r["discount_pct"]) if r["discount_pct"] is not None else 0.0
+        score = int(r["score"] or 0)
+        tags = json.loads(r["tags_json"] or "[]")
+        clean_url = sanitize_url(r["url"])
+        price_disp = f"${price:.2f}" if price >= 0 else "Promo"
+        reg_disp = f'<span class="strike">${float(r["regular_price"]):.2f}</span>' if r["regular_price"] and price >= 0 and float(r["regular_price"]) > price else ""
+        disc_badge = f'<span class="badge badge-hot">-{disc:.0f}%</span>' if disc >= 50 else (f'<span class="badge badge-disc">-{disc:.0f}%</span>' if disc > 0 else "")
+        tag_pills = "".join(f'<span class="tag">{_esc(t)}</span>' for t in tags[:4])
+        link_html = (
+            f'<a class="deal-link" href="{html.escape(clean_url, quote=True)}" target="_blank" rel="noopener noreferrer">{_esc(title)}</a>'
+            if clean_url
+            else _esc(title)
+        )
+        code_btn = f'<button type="button" class="copy-btn sm" data-code="{_esc(r["coupon_code"])}" onclick="copyCode(this)">{_esc(r["coupon_code"])} ⧉</button>' if r["coupon_code"] else ""
+        deal_items_html.append(
+            f'<div class="card deal-card filterable" data-store="{_esc(store)}" '
+            f'data-disc="{disc:.2f}" data-price="{price if price >= 0 else 999999:.2f}" data-score="{score}" '
+            f'data-text="{_esc((store + " " + title + " " + " ".join(tags) + " " + str(r["category"])).lower())}">'
+            f'<div class="row-top"><span class="store-pill">{_esc(store)}</span><div>{disc_badge} {code_btn}</div></div>'
+            f'<div class="item-title">{link_html}</div>'
+            f'<div class="price-line"><strong>{price_disp}</strong> {reg_disp}</div>'
+            f'<div class="tags">{tag_pills}</div>'
+            f'</div>'
+        )
+    if not deal_items_html:
+        deal_items_html.append('<div class="empty">No deals tracked yet.</div>')
+
+    staple_rows_html: List[str] = []
+    for r in staple_rows:
+        u = str(r["unit"])
+        staple_rows_html.append(
+            f'<tr class="filterable" data-store="ALL" data-text="{_esc((str(r["canonical_name"]) + " " + str(r["category"])).lower())}">'
+            f'<td>{_esc(str(r["canonical_name"]).title())}</td>'
+            f'<td class="num">${float(r["baseline_unit_price"]):.2f}/{_esc(u)}</td>'
+            f'<td class="num">{int(r["purchase_count"])}</td>'
+            f'<td class="muted">{_esc(r["last_purchased"] or "")}</td>'
+            f'</tr>'
+        )
+
+    chips_html = ['<button type="button" class="chip active" data-chip="ALL" onclick="selectStore(this)">All Stores</button>']
+    for st in top_stores:
+        chips_html.append(
+            f'<button type="button" class="chip" data-chip="{_esc(st)}" onclick="selectStore(this)">{_esc(st)} ({store_counts[st]})</button>'
+        )
+
+    cutoff_note = f" · Drop Cutoff {cutoff_date}" if cutoff_date else ""
+    header_sub = (
+        f"{_esc(loc_name)} · Updated {_esc(generated_at)}"
+        if public
+        else f"{_esc(loc_name)} · {_esc(win['label'])} · Private View · Updated {_esc(generated_at)}"
+    )
+    search_placeholder = (
+        "Search deals, stores, coupons..."
+        if public
+        else "Search deals, coupons, staples..."
+    )
+    staples_section_html = (
+        ""
+        if public
+        else (
+            f'  <details>\n'
+            f'    <summary>📊 Staple Baselines ({len(staple_rows)})</summary>\n'
+            f'    <div class="sec-body">\n'
+            f'      <table>\n'
+            f'        <thead><tr><th>Staple</th><th class="num">Baseline</th><th class="num">Buys</th><th>Last</th></tr></thead>\n'
+            f'        <tbody>{"".join(staple_rows_html)}</tbody>\n'
+            f'      </table>\n'
+            f'    </div>\n'
+            f'  </details>\n'
+        )
+    )
+
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gulf Coast Deals — { _esc(home_zip) }</title>
+<style>
+  :root {{
+    --bg: #0f172a; --card: #1e293b; --card-alt: #162033; --border: #334155;
+    --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; --win: #22c55e;
+    --hot: #f97316; --warn: #eab308; --chip: #1e293b;
+  }}
+  @media (prefers-color-scheme: light) {{
+    :root {{
+      --bg: #f8fafc; --card: #ffffff; --card-alt: #f1f5f9; --border: #e2e8f0;
+      --text: #0f172a; --muted: #64748b; --accent: #0284c7; --win: #16a34a;
+      --hot: #ea580c; --warn: #ca8a04; --chip: #e2e8f0;
+    }}
+  }}
+  * {{ box-sizing: border-box; }}
+  body {{
+    margin: 0; padding: 12px 12px 64px; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.4; max-width: 820px; margin-inline: auto;
+  }}
+  header {{ margin-bottom: 12px; }}
+  h1 {{ margin: 0 0 4px; font-size: 1.35rem; letter-spacing: -0.02em; }}
+  .sub {{ font-size: 0.82rem; color: var(--muted); }}
+  .controls {{
+    position: sticky; top: 0; z-index: 20; background: var(--bg);
+    padding: 8px 0 10px; border-bottom: 1px solid var(--border); margin-bottom: 12px;
+  }}
+  .search-row {{ display: flex; gap: 8px; margin-bottom: 8px; }}
+  #searchInput {{
+    flex: 1; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text); font-size: 1rem;
+  }}
+  .sort-btn {{
+    padding: 0 12px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--card); color: var(--accent); font-weight: 600; font-size: 0.85rem; white-space: nowrap; cursor: pointer;
+  }}
+  .chips {{ display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }}
+  .chip {{
+    border: 1px solid var(--border); background: var(--chip); color: var(--text);
+    padding: 6px 11px; border-radius: 999px; font-size: 0.8rem; white-space: nowrap; cursor: pointer;
+  }}
+  .chip.active {{ background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }}
+  details {{
+    background: var(--card-alt); border: 1px solid var(--border); border-radius: 12px;
+    margin-bottom: 12px; overflow: hidden;
+  }}
+  summary {{
+    padding: 12px 14px; font-weight: 700; font-size: 0.98rem; cursor: pointer;
+    list-style: none; display: flex; justify-content: space-between; align-items: center;
+  }}
+  summary::-webkit-details-marker {{ display: none; }}
+  summary::after {{ content: "▾"; color: var(--muted); font-size: 0.9rem; }}
+  details:not([open]) summary::after {{ content: "▸"; }}
+  .sec-body {{ padding: 0 10px 10px; }}
+  .gas-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 8px; }}
+  .gas-card, .card {{
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px 12px; margin-bottom: 8px;
+  }}
+  .gas-card {{ margin-bottom: 0; }}
+  .gas-label {{ font-size: 0.78rem; text-transform: uppercase; color: var(--muted); font-weight: 700; }}
+  .gas-price {{ font-size: 1.45rem; font-weight: 800; color: var(--win); }}
+  .gas-price .unit {{ font-size: 0.8rem; color: var(--muted); font-weight: 500; }}
+  .gas-store {{ font-weight: 600; font-size: 0.9rem; }}
+  .row-top {{ display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; flex-wrap: wrap; }}
+  .store-pill {{
+    font-size: 0.75rem; font-weight: 700; background: var(--card-alt); border: 1px solid var(--border);
+    padding: 2px 8px; border-radius: 6px;
+  }}
+  .item-title {{ font-weight: 600; font-size: 0.94rem; margin-bottom: 4px; }}
+  .deal-link {{ color: var(--text); text-decoration: none; }}
+  .deal-link:hover {{ color: var(--accent); text-decoration: underline; }}
+  .price-line {{ font-size: 0.95rem; margin-bottom: 4px; }}
+  .strike {{ text-decoration: line-through; color: var(--muted); font-size: 0.85rem; margin-left: 6px; }}
+  .muted {{ color: var(--muted); font-size: 0.8rem; }}
+  .badge {{ font-size: 0.74rem; font-weight: 700; padding: 2px 7px; border-radius: 6px; color: #fff; }}
+  .badge-win {{ background: var(--win); }}
+  .badge-local {{ background: #64748b; }}
+  .badge-hot {{ background: var(--hot); }}
+  .badge-disc {{ background: var(--accent); }}
+  .tags {{ display: flex; flex-wrap: wrap; gap: 4px; }}
+  .tag {{ font-size: 0.72rem; color: var(--muted); background: var(--card-alt); padding: 2px 6px; border-radius: 5px; border: 1px solid var(--border); }}
+  .copy-btn {{
+    background: var(--accent); color: #fff; border: none; border-radius: 7px;
+    padding: 5px 10px; font-family: ui-monospace, SFMono-Regular, monospace; font-weight: 700; font-size: 0.82rem; cursor: pointer;
+  }}
+  .copy-btn.sm {{ padding: 2px 7px; font-size: 0.74rem; }}
+  table {{ width: 100%; border-collapse: collapse; font-size: 0.85rem; background: var(--card); border-radius: 8px; overflow: hidden; }}
+  th, td {{ padding: 7px 8px; border-bottom: 1px solid var(--border); text-align: left; }}
+  th {{ font-size: 0.75rem; text-transform: uppercase; color: var(--muted); }}
+  .num {{ text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }}
+  .flyers-bar {{ font-size: 0.78rem; color: var(--muted); background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; margin-top: 8px; }}
+  .empty {{ padding: 10px; color: var(--muted); font-size: 0.86rem; }}
+  .hidden {{ display: none !important; }}
+  #toast {{
+    position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #fff; padding: 8px 16px; border-radius: 999px;
+    font-size: 0.85rem; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.2s;
+    border: 1px solid var(--accent); z-index: 100;
+  }}
+  #toast.show {{ opacity: 1; }}
+</style>
+</head>
+<body>
+  <header>
+    <h1>Gulf Coast Deals · {_esc(home_zip)}</h1>
+    <div class="sub">{header_sub}</div>
+  </header>
+
+  <div class="controls">
+    <div class="search-row">
+      <input id="searchInput" type="search" placeholder="{search_placeholder}" oninput="applyFilters()">
+      <button id="sortBtn" type="button" class="sort-btn" onclick="toggleSort()">Sort: % Off ↓</button>
+    </div>
+    <div class="chips" id="storeChips">{"".join(chips_html)}</div>
+  </div>
+
+  <details open>
+    <summary>⛽ Gas (Net After Rewards)</summary>
+    <div class="sec-body"><div class="gas-grid">{"".join(gas_cards_html)}</div></div>
+  </details>
+
+  <details open>
+    <summary>🌾 Azure (+{drop_fee_pct:.1f}% Fee) vs. Local{_esc(cutoff_note)}</summary>
+    <div class="sec-body">{"".join(azure_items_html)}</div>
+  </details>
+
+  <details open>
+    <summary>🎟️ All Coupons ({len(coupon_rows)}) — Tap to Copy</summary>
+    <div class="sec-body">{"".join(coupon_items_html)}</div>
+  </details>
+
+  <details open>
+    <summary>🔥 All Deals (<span id="dealCount">{len(deal_rows)}</span>)</summary>
+    <div class="sec-body" id="dealsContainer">{"".join(deal_items_html)}</div>
+  </details>
+
+{staples_section_html}
+  <div class="flyers-bar">{_esc(flyers_footer)}</div>
+  <div id="toast">Copied!</div>
+
+<script>
+  let activeStore = "ALL";
+  let sortMode = "disc"; // "disc" (% off desc) or "price" (price asc)
+
+  function selectStore(btn) {{
+    activeStore = btn.getAttribute("data-chip") || "ALL";
+    document.querySelectorAll("#storeChips .chip").forEach(c => c.classList.toggle("active", c === btn));
+    applyFilters();
+  }}
+
+  function applyFilters() {{
+    const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+    let visibleDeals = 0;
+    document.querySelectorAll(".filterable").forEach(el => {{
+      const st = el.getAttribute("data-store") || "ALL";
+      const txt = el.getAttribute("data-text") || "";
+      const storeOk = (activeStore === "ALL") || (st === "ALL") || (st === activeStore);
+      const qOk = !q || txt.includes(q);
+      const show = storeOk && qOk;
+      el.classList.toggle("hidden", !show);
+      if (show && el.classList.contains("deal-card")) visibleDeals++;
+    }});
+    const cntEl = document.getElementById("dealCount");
+    if (cntEl) cntEl.textContent = String(visibleDeals);
+  }}
+
+  function toggleSort() {{
+    sortMode = (sortMode === "disc") ? "price" : "disc";
+    document.getElementById("sortBtn").textContent = (sortMode === "disc") ? "Sort: % Off ↓" : "Sort: Price ↑";
+    const container = document.getElementById("dealsContainer");
+    const cards = Array.from(container.querySelectorAll(".deal-card"));
+    cards.sort((a, b) => {{
+      if (sortMode === "price") {{
+        return parseFloat(a.dataset.price) - parseFloat(b.dataset.price);
+      }}
+      const dDiff = parseFloat(b.dataset.disc) - parseFloat(a.dataset.disc);
+      return dDiff !== 0 ? dDiff : (parseFloat(b.dataset.score) - parseFloat(a.dataset.score));
+    }});
+    cards.forEach(c => container.appendChild(c));
+  }}
+
+  function showToast(msg) {{
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 1600);
+  }}
+
+  function copyCode(btn) {{
+    const code = btn.getAttribute("data-code") || "";
+    if (!code) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {{
+      navigator.clipboard.writeText(code).then(() => showToast("Copied: " + code)).catch(() => fallbackCopy(code));
+    }} else {{
+      fallbackCopy(code);
+    }}
+  }}
+
+  function fallbackCopy(code) {{
+    const ta = document.createElement("textarea");
+    ta.value = code;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {{ document.execCommand("copy"); showToast("Copied: " + code); }} catch (e) {{ showToast(code); }}
+    document.body.removeChild(ta);
+  }}
+</script>
+</body>
+</html>
+"""
+
+
+def write_dashboard_files(
+    db: DealsDB,
+    config: Dict[str, Any],
+    *,
+    flyers_footer: str = "",
+    icloud_path: Optional[Path] = None,
+    local_path: Optional[Path] = None,
+    icloud_private_path: Optional[Path] = None,
+    local_private_path: Optional[Path] = None,
+    public_only: bool = False,
+    public_out_path: Optional[Path] = None,
+) -> Dict[str, Any]:
+    """Generate public index.html and (unless public_only=True) personal private.html copies."""
+    public_html = render_dashboard_html(db, config, flyers_footer=flyers_footer, public=True)
+    written: List[str] = []
+    errors: List[str] = []
+
+    if public_only:
+        target = public_out_path or local_path or DEFAULT_LOCAL_DASHBOARD
+        try:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(public_html, encoding="utf-8")
+            written.append(str(target))
+        except OSError as exc:
+            logger.warning("Could not write public dashboard to %s: %s", target, exc)
+            errors.append(f"{target}: {exc}")
+        return {
+            "written": written,
+            "errors": errors,
+            "bytes": len(public_html.encode("utf-8")),
+            "private_bytes": 0,
+            "public_path": str(target),
+        }
+
+    private_html = render_dashboard_html(db, config, flyers_footer=flyers_footer, public=False)
+    target_local_pub = public_out_path or local_path or DEFAULT_LOCAL_DASHBOARD
+    target_icloud_pub = icloud_path if icloud_path is not None else DEFAULT_ICLOUD_DASHBOARD
+    target_local_priv = local_private_path or (
+        local_path.parent / "private.html" if local_path is not None else DEFAULT_LOCAL_PRIVATE
+    )
+    target_icloud_priv = icloud_private_path or (
+        icloud_path.parent / "private.html" if icloud_path is not None else DEFAULT_ICLOUD_PRIVATE
+    )
+
+    for path, content in (
+        (target_icloud_pub, public_html),
+        (target_local_pub, public_html),
+        (target_icloud_priv, private_html),
+        (target_local_priv, private_html),
+    ):
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(content, encoding="utf-8")
+            written.append(str(path))
+        except OSError as exc:
+            logger.warning("Could not write dashboard to %s: %s", path, exc)
+            errors.append(f"{path}: {exc}")
+
+    return {
+        "written": written,
+        "errors": errors,
+        "bytes": len(public_html.encode("utf-8")),
+        "private_bytes": len(private_html.encode("utf-8")),
+        "public_path": str(target_local_pub),
+    }

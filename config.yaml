@@ -1,0 +1,484 @@
+# Gulf Coast Deals — Local-First Price Tracking & Deal Comparison Config
+# Tailored to Long Beach / Gulfport, MS (39560 / 39503)
+
+location:
+  name: "MS Gulf Coast (25-30 mi radius)"
+  home_zip: "39560"
+  primary_zip: "39560"
+  radius_miles: 30
+  state: "MS"
+  target_zips:
+    "39560": "Long Beach"
+    "39501": "Gulfport"
+    "39503": "Gulfport"
+    "39507": "Gulfport"
+    "39571": "Pass Christian"
+    "39520": "Bay St. Louis"
+    "39576": "Waveland"
+    "39525": "Diamondhead"
+    "39556": "Kiln"
+    "39530": "Biloxi"
+    "39531": "Biloxi"
+    "39532": "Biloxi"
+    "39540": "D'Iberville"
+    "39564": "Ocean Springs"
+    "39574": "Saucier"
+  flyer_representative_zips:
+    - "39560"
+    - "39503"
+    - "39540"
+    - "39520"
+    - "39564"
+
+database:
+  path: "deals.db"
+
+retention:
+  tracking_start_date: "2026-12-17"
+  deals_max_age_days: 45
+  prune_expired_coupons: true
+
+logging:
+  path: "logs/pipeline.log"
+  alerts_log: "logs/alerts.log"
+  level: "INFO"
+
+http:
+  timeout_seconds: 12
+  max_retries: 3
+  backoff_base_seconds: 1.5
+  user_agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+
+stores:
+  azure_drop_fee_pct: 0.085
+  azure_drop_cutoff_date: "2026-12-23"
+  azure_basket_min_savings_pct: 10.0
+  brand_aliases:
+    walmart:
+      - "Great Value"
+      - "GV"
+      - "SuperTech"
+      - "Equate"
+      - "Walmart"
+    sams_club:
+      - "Member's Mark"
+      - "Members Mark"
+      - "MM"
+      - "Sam's Club"
+      - "Sams Club"
+    aldi:
+      - "Simply Nature"
+      - "Millville"
+      - "Baker's Corner"
+      - "Bakers Corner"
+      - "Dakota's Pride"
+      - "Dakotas Pride"
+      - "Stonemill"
+      - "Earthly Grains"
+      - "Aldi"
+    azure:
+      - "Azure Market"
+      - "Azure Market Organics"
+      - "Azure Standard"
+
+importer:
+  receipts_dir: "data/receipts"
+  min_purchases_for_staple: 2
+  baseline_window_days: 30
+
+matcher:
+  baseline_window_days: 30
+  min_savings_pct: 10.0
+  strong_savings_pct: 15.0
+  dedup_window_hours: 72
+
+# Seeded pantry staples (auto-populated staples from 2+ receipt purchases merge into these)
+staples:
+  - canonical_name: "long grain white rice"
+    category: "pantry"
+    unit: "lb"
+    target_price: 0.72
+    keywords: ["long grain rice", "white rice", "jasmine rice", "basmati rice", "rice"]
+    azure_query: "azure market white rice"
+  - canonical_name: "dry pinto beans"
+    category: "pantry"
+    unit: "lb"
+    target_price: 0.95
+    keywords: ["pinto beans", "dry beans", "black beans", "navy beans", "great northern beans", "beans"]
+    azure_query: "azure market pinto beans"
+  - canonical_name: "bread flour"
+    category: "baking"
+    unit: "lb"
+    target_price: 0.75
+    keywords: ["bread flour", "unbleached bread flour", "hard red wheat flour", "high gluten flour"]
+    azure_query: "azure market bread flour"
+  - canonical_name: "rolled oats"
+    category: "pantry"
+    unit: "lb"
+    target_price: 0.95
+    keywords: ["rolled oats", "old fashioned oats", "quick oats", "organic oats", "oats"]
+    azure_query: "azure market rolled oats"
+  - canonical_name: "active dry yeast"
+    category: "baking"
+    unit: "oz"
+    target_price: 0.35
+    keywords: ["active dry yeast", "instant yeast", "dry yeast", "saf instant yeast", "yeast"]
+    azure_query: "active dry yeast"
+  - canonical_name: "black pepper"
+    category: "spices"
+    unit: "oz"
+    target_price: 0.40
+    keywords: ["black pepper", "peppercorns", "ground black pepper", "coarse black pepper"]
+    azure_query: "azure market black pepper"
+  - canonical_name: "garlic powder"
+    category: "spices"
+    unit: "oz"
+    target_price: 0.32
+    keywords: ["garlic powder", "granulated garlic", "organic garlic powder"]
+    azure_query: "azure market garlic powder"
+
+# Optional auto-maintenance watchlist
+auto_watchlist:
+  - name: "full synthetic motor oil"
+    category: "auto"
+    unit: "qt"
+    target_price: 4.50
+    keywords: ["5w-30", "0w-20", "5w-20", "full synthetic motor oil", "mobil 1", "pennzoil platinum", "valvoline", "supertech synthetic", "motor oil"]
+  - name: "oil filter"
+    category: "auto"
+    unit: "ea"
+    target_price: 5.50
+    keywords: ["oil filter", "wix oil filter", "mobil 1 oil filter", "fram ultra", "purolator"]
+  - name: "engine coolant"
+    category: "auto"
+    unit: "gal"
+    target_price: 11.00
+    keywords: ["coolant", "antifreeze", "prestone", "zerex", "peak antifreeze"]
+  - name: "wiper blades"
+    category: "auto"
+    unit: "ea"
+    target_price: 10.00
+    keywords: ["wiper blade", "wiper blades", "bosch icon", "rain-x", "tricho", "windshield wiper"]
+  - name: "car battery"
+    category: "auto"
+    unit: "ea"
+    target_price: 135.00
+    keywords: ["car battery", "automotive battery", "agm battery", "everstart", "diehard", "duralast"]
+
+# Optional manufacturer rebates stacked against Walmart/AutoZone/O'Reilly/Advance prices
+auto_rebates:
+  - brand: "Mobil 1"
+    rebate_amount: 12.00
+    min_quarts: 5.0
+    expires_at: "2026-12-31"
+    keywords: ["mobil 1", "mobil1"]
+    eligible_stores: ["Walmart", "Sam's Club", "AutoZone", "O'Reilly Auto Parts", "Advance Auto Parts"]
+    note: "$12 Mobil 1 5-qt manufacturer rebate"
+  - brand: "Pennzoil Platinum"
+    rebate_amount: 10.00
+    min_quarts: 5.0
+    expires_at: "2026-12-31"
+    keywords: ["pennzoil platinum", "pennzoil ultra"]
+    eligible_stores: ["Walmart", "AutoZone", "O'Reilly Auto Parts", "Advance Auto Parts"]
+    note: "$10 Pennzoil Platinum 5-qt rebate ($20/2 jugs)"
+  - brand: "Valvoline"
+    rebate_amount: 15.00
+    min_quarts: 5.0
+    expires_at: "2026-12-31"
+    keywords: ["valvoline"]
+    eligible_stores: ["Walmart", "AutoZone", "O'Reilly Auto Parts", "Advance Auto Parts"]
+    note: "$15 Valvoline Full Synthetic 5-qt rebate"
+
+collectors:
+  gas:
+    enabled: true
+    home_zip: "39560"
+    zip_code: "39560"
+    poll_zips: ["39560", "39503", "39540", "39520", "39564"]
+    fuel_types: ["regular", "diesel"]
+    station_rewards:
+      - match: "Murphy USA"
+        cents_off_per_gal: 0.10
+        note: "Walmart+ -10c"
+      - match: "Sam's Club"
+        pct_cashback: 0.05
+        note: "Sam's MC 5%"
+      - match: "Exxon"
+        cents_off_per_gal: 0.10
+        note: "Walmart+ -10c"
+    urls:
+      gasbuddy_regular: "https://www.gasbuddy.com/home?search={zip}&fuel=1"
+      gasbuddy_diesel: "https://www.gasbuddy.com/home?search={zip}&fuel=4"
+      aaa_state: "https://gasprices.aaa.com/?state=MS"
+
+  flyers:
+    enabled: true
+    zip_code: "39560"
+    representative_zips: ["39560", "39503", "39540", "39520", "39564"]
+    stores:
+      - "Aldi"
+      - "Walmart"
+      - "Rouses Markets"
+      - "Winn-Dixie"
+      - "Dollar General"
+      - "Neco's Family Market"
+      - "Save A Lot"
+      - "Froogle's"
+      - "Greer's CashSaver"
+      - "Lowe's"
+      - "Home Depot"
+      - "Academy Sports"
+      - "Michaels"
+      - "AutoZone"
+      - "O'Reilly Auto Parts"
+      - "Advance Auto Parts"
+      - "Best Buy"
+      - "Sam's Club"
+      - "Target"
+      - "JCPenney"
+      - "Belk"
+      - "Dick's Sporting Goods"
+      - "Office Depot / OfficeMax"
+      - "Ace Hardware"
+      - "Ollie's Bargain Outlet"
+      - "Tractor Supply"
+    ocr_cache_dir: "data/ocr_cache"
+    ocr_max_pages: 4
+    max_items_per_grocery_store: 25
+    max_items_per_retail_store: 12
+    non_grocery_queries:
+      - "deal of the day"
+      - "special buy"
+      - "motor oil"
+      - "clearance"
+      - "tools"
+    dollar_general_saturday_note: true
+    flipp_flyers_url: "https://backflipp.wishabi.com/flipp/flyers"
+    flipp_flyer_items_url: "https://backflipp.wishabi.com/flipp/flyers/{flyer_id}"
+    flipp_search_url: "https://backflipp.wishabi.com/flipp/items/search"
+    rouses_gulfport_fallback_url: "https://orderonline.rouses.com/online/77gulfport/pages/weeklyad"
+    aldi_weekly_url: "https://www.aldi.us/weekly-specials/our-weekly-ads/"
+    necos:
+      enabled: true
+      url: "https://necosfamilymarket.com/"
+      loss_leader_keywords:
+        - "pork chop"
+        - "pork chops"
+        - "roast"
+        - "chuck roast"
+        - "boston butt"
+        - "rice"
+        - "beans"
+        - "shrimp"
+        - "chicken"
+        - "ground beef"
+        - "steak"
+        - "ribs"
+        - "bacon"
+        - "sausage"
+        - "ham"
+        - "catfish"
+        - "flour"
+        - "oats"
+        - "sugar"
+        - "butter"
+        - "eggs"
+    froogles:
+      enabled: true
+      url: "https://www.froogels.com/"
+      weekly_ad_url: "https://www.froogels.com/weekly-ad"
+      loss_leader_keywords:
+        - "pork chop"
+        - "pork chops"
+        - "roast"
+        - "chuck roast"
+        - "boston butt"
+        - "ground beef"
+        - "chicken"
+        - "shrimp"
+        - "steak"
+        - "ribs"
+        - "bacon"
+        - "sausage"
+        - "ham"
+        - "potatoes"
+        - "onions"
+        - "apples"
+        - "oranges"
+        - "bananas"
+        - "tomatoes"
+        - "produce"
+        - "rice"
+        - "beans"
+        - "flour"
+        - "oats"
+
+  azure:
+    enabled: true
+    drop_fee_pct: 0.085
+    local_catalog_csv: "data/azure_catalog.csv"
+    search_url_template: "https://www.azurestandard.com/shop/search/{query}"
+    preferred_brands:
+      - "Azure Market"
+      - "Azure Market Organics"
+      - "Azure Standard"
+
+  harbor_freight:
+    enabled: true
+    min_discount_pct: 25.0
+    deep_discount_pct: 40.0
+    urls:
+      official_coupons: "https://go.harborfreight.com/cpi/digital/coupons/"
+      official_home: "https://go.harborfreight.com/"
+      hfqpdb: "https://www.hfqpdb.com/"
+    watched_skus:
+      - sku: "64200"
+        name: "Daytona 3 Ton Low Profile Floor Jack"
+        target_price: 149.99
+      - sku: "57080"
+        name: "Icon 3/8 in. Drive Torque Wrench"
+        target_price: 79.99
+      - sku: "63882"
+        name: "Pittsburgh 1/2 in. Drive Click Torque Wrench"
+        target_price: 12.99
+      - sku: "56404"
+        name: "Bauer 20V Brushless Impact Driver Kit"
+        target_price: 69.99
+      - sku: "64545"
+        name: "Hercules 20V Compact Hammer Drill"
+        target_price: 89.99
+      - sku: "58154"
+        name: "Quinn 66-Piece Master Bit Socket Set"
+        target_price: 59.99
+
+  rss_deals:
+    enabled: true
+    allowed_stores:
+      - "Lowe's"
+      - "Home Depot"
+      - "Best Buy"
+      - "Academy Sports"
+      - "Michaels"
+      - "Harbor Freight"
+      - "Walmart"
+      - "Sam's Club"
+      - "AutoZone"
+      - "O'Reilly Auto Parts"
+      - "Advance Auto Parts"
+      - "Target"
+      - "JCPenney"
+      - "Belk"
+      - "Dick's Sporting Goods"
+      - "Office Depot / OfficeMax"
+      - "Ace Hardware"
+    excluded_stores:
+      - "HomeGoods"
+      - "Home Goods"
+      - "T.J. Maxx"
+      - "TJ Maxx"
+      - "TJMaxx"
+    big_deal_mode:
+      min_discount_pct: 50.0
+      min_community_score: 25
+      keywords:
+        - "clearance"
+        - "penny"
+        - "ymmv"
+        - "oil"
+        - "promo code"
+        - "price mistake"
+        - "bogo"
+    restaurant_deals:
+      enabled: true
+      min_community_score: 30
+      max_report_items: 2
+      required_keywords:
+        - "bogo"
+        - "b1g1"
+        - "buy one get one"
+        - "free"
+        - "promo code"
+        - "gift card"
+        - "bonus card"
+      feeds:
+        - name: "Slickdeals Restaurants & Fast Food"
+          url: "https://slickdeals.net/newsearch.php?q=restaurant+OR+bogo+OR+b1g1+OR+chipotle+OR+wendy+OR+mcdonald+OR+popeyes+OR+chick-fil-a+OR+domino+OR+starbucks+OR+dunkin+OR+panera+OR+taco+bell+OR+subway+OR+chili+OR+outback+OR+texas+roadhouse&searcharea=deals&searchin=first&rss=1"
+    priority_watchlist:
+      - "motor oil"
+      - "5w-30"
+      - "0w-20"
+      - "oil filter"
+      - "coolant"
+      - "wiper"
+      - "car battery"
+      - "bread flour"
+      - "rice"
+      - "oats"
+      - "beans"
+      - "yeast"
+      - "floor jack"
+      - "torque wrench"
+      - "socket set"
+    feeds:
+      - name: "Slickdeals Frontpage"
+        url: "https://slickdeals.net/newsearch.php?mode=frontpage&searcharea=deals&searchin=first&rss=1"
+      - name: "Slickdeals Popular"
+        url: "https://slickdeals.net/newsearch.php?mode=popdeals&searcharea=deals&searchin=first&rss=1"
+      - name: "Slickdeals Clearance"
+        url: "https://slickdeals.net/newsearch.php?q=clearance&searcharea=deals&searchin=first&rss=1"
+      - name: "Slickdeals Auto Parts"
+        url: "https://slickdeals.net/newsearch.php?q=autozone+OR+oreilly+OR+advance+auto+OR+motor+oil&searcharea=deals&searchin=first&rss=1"
+      - name: "Slickdeals Retail Clearance"
+        url: "https://slickdeals.net/newsearch.php?q=(target+OR+jcpenney+OR+belk+OR+dicks+OR+office+depot+OR+%22ace+hardware%22)+clearance+OR+grill+OR+combo+OR+deal+of+the+day&searcharea=deals&searchin=first&rss=1"
+
+  coupons:
+    enabled: true
+    allowed_stores:
+      - "Harbor Freight"
+      - "AutoZone"
+      - "O'Reilly Auto Parts"
+      - "Advance Auto Parts"
+      - "Lowe's"
+      - "Home Depot"
+      - "Michaels"
+      - "Best Buy"
+      - "Academy Sports"
+      - "Walmart"
+      - "Sam's Club"
+      - "Target"
+      - "JCPenney"
+      - "Belk"
+      - "Dick's Sporting Goods"
+      - "Office Depot / OfficeMax"
+      - "Ace Hardware"
+    excluded_stores:
+      - "HomeGoods"
+      - "Home Goods"
+      - "T.J. Maxx"
+      - "TJ Maxx"
+      - "TJMaxx"
+    feeds:
+      - name: "Slickdeals Frontpage Coupons & Codes"
+        type: "rss"
+        url: "https://slickdeals.net/newsearch.php?mode=frontpage&searcharea=deals&searchin=first&rss=1"
+      - name: "Slickdeals Promo Codes"
+        type: "rss"
+        url: "https://slickdeals.net/newsearch.php?q=code+OR+coupon&searcharea=deals&searchin=first&rss=1"
+      - name: "Slickdeals Auto & Home Coupons"
+        type: "rss"
+        url: "https://slickdeals.net/newsearch.php?q=autozone+OR+oreilly+OR+advance+auto+OR+harbor+freight+OR+lowes+OR+home+depot+OR+michaels+OR+ace+hardware&searcharea=deals&searchin=first&rss=1"
+      - name: "Slickdeals Retail & Target Circle Coupons"
+        type: "rss"
+        url: "https://slickdeals.net/newsearch.php?q=target+OR+jcpenney+OR+belk+OR+dicks+OR+office+depot+OR+best+buy+OR+academy+OR+walmart+OR+sams+club&searcharea=deals&searchin=first&rss=1"
+      - name: "Harbor Freight Digital Coupons"
+        type: "html"
+        store_hint: "Harbor Freight"
+        url: "https://go.harborfreight.com/cpi/digital/coupons/"
+
+notifier:
+  console: true
+  log_file: "logs/alerts.log"
+  webhook_url: ""
+  instant_macos: false
+  urgent_min_discount_pct: 60.0
+  env_file: ".env"
