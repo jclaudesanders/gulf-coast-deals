@@ -1,5 +1,5 @@
 {
-  "updated_at_cst": "2026-12-17 11:58 PM CST",
+  "updated_at_cst": "2026-12-18 12:24 AM CST",
   "gas": {
     "regular": {
       "net_price": 2.937,
@@ -20,11 +20,11 @@
   },
   "top_deals": [
     {
-      "title": "Scott Brand Heavy Duty Shop Towels Roll, 60 Towels + Permatex Fine Pumice Lotion Hand\u2026",
-      "store": "Advance Auto Parts",
-      "price": 7.0,
-      "discount_pct": 80.0,
-      "url": "https://shop.advanceautoparts.com/web/PartSearchCmd?searchTerm=Scott+Brand+Heavy+Duty+Shop+Towels+Roll%2C+60+Towels+%2B+Permatex+Fine"
+      "title": "Azure Market Long Grain White Rice 25 lb",
+      "store": "Azure Standard",
+      "price": 17.9,
+      "discount_pct": 83.1,
+      "url": "https://www.azurestandard.com/shop/search/Azure+Market+Long+Grain+White+Rice+25+lb"
     },
     {
       "title": "Wonder Nation Baby Boys' Striped Polo Shirt & Pants 2-Piece Set (Brilliant Red or Light Grey\u2026",
@@ -34,13 +34,13 @@
       "url": "https://www.walmart.com/search?q=Wonder+Nation+Baby+Boys%27+Striped+Polo+Shirt+%26+Pants+2-Piece+Set"
     },
     {
-      "title": "Siemens BoltShield Whole House Surge Protection Device",
-      "store": "Home Depot",
-      "price": 50.0,
-      "discount_pct": 72.8,
-      "url": "https://www.homedepot.com/s/Siemens%20BoltShield%20Whole%20House%20Surge%20Protection%20Device"
+      "title": "Azure Market Regular Rolled Oats 25 lb",
+      "store": "Azure Standard",
+      "price": 25.5,
+      "discount_pct": 73.7,
+      "url": "https://www.azurestandard.com/shop/search/Azure+Market+Regular+Rolled+Oats+25+lb"
     }
   ],
   "azure_cutoff": "2026-12-23",
-  "total_deals": 264
+  "total_deals": 189
 }

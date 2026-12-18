@@ -89,8 +89,10 @@ def publish_to_github_pages(
     dest_html = docs_dir / "index.html"
     dest_manifest = docs_dir / "manifest.json"
     dest_summary = docs_dir / "summary.json"
+    dest_sw = docs_dir / "sw.js"
     src_manifest = src_html.parent / "manifest.json"
     src_summary = src_html.parent / "summary.json"
+    src_sw = src_html.parent / "sw.js"
     nojekyll = docs_dir / ".nojekyll"
 
     try:
@@ -100,7 +102,11 @@ def publish_to_github_pages(
         if content_changed:
             shutil.copyfile(src_html, dest_html)
 
-        for src_asset, dest_asset in ((src_manifest, dest_manifest), (src_summary, dest_summary)):
+        for src_asset, dest_asset in (
+            (src_manifest, dest_manifest),
+            (src_summary, dest_summary),
+            (src_sw, dest_sw),
+        ):
             if src_asset.exists():
                 new_a = src_asset.read_bytes()
                 old_a = dest_asset.read_bytes() if dest_asset.exists() else None
@@ -147,6 +153,8 @@ def publish_to_github_pages(
             add_targets.append("docs/manifest.json")
         if dest_summary.exists():
             add_targets.append("docs/summary.json")
+        if dest_sw.exists():
+            add_targets.append("docs/sw.js")
         if nojekyll.exists():
             add_targets.append("docs/.nojekyll")
         add_res = _run_git(["add", *add_targets], cwd=repo_dir, timeout=10)

@@ -12,9 +12,9 @@ import html
 import json
 import logging
 import re
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 from urllib.parse import urlparse
 
 from classifier import ALLOWED_CATEGORY_SET, heuristic_classify_item, load_category_cache, make_category_key
@@ -76,6 +76,166 @@ _PWA_SVG_ICON = (
     "%20font-weight%3D%27800%27%20fill%3D%27%2338bdf8%27%20text-anchor%3D%27middle%27%3EGC%3C%2Ftext%3E"
     "%3C%2Fsvg%3E"
 )
+
+
+SW_CACHE_VERSION = "gcd-pwa-v1"
+
+
+def build_service_worker_js(cache_version: str = SW_CACHE_VERSION) -> str:
+    """Build a compact network-first Service Worker for offline in-store PWA access."""
+    return f"""// Gulf Coast Deals Offline Service Worker ({cache_version})
+const CACHE_NAME = {json.dumps(cache_version)};
+const CORE_ASSETS = ["./", "./index.html", "./manifest.json", "./summary.json"];
+
+self.addEventListener("install", (event) => {{
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(CORE_ASSETS).catch(() => {{}}))
+      .then(() => self.skipWaiting())
+  );
+}});
+
+self.addEventListener("activate", (event) => {{
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+}});
+
+async function notifyOfflineCache() {{
+  try {{
+    const allClients = await self.clients.matchAll({{ type: "window", includeUncontrolled: true }});
+    for (const c of allClients) {{
+      c.postMessage({{ type: "GCD_OFFLINE_CACHE", cache: CACHE_NAME }});
+    }}
+  }} catch (e) {{}}
+}}
+
+self.addEventListener("fetch", (event) => {{
+  const req = event.request;
+  if (!req || req.method !== "GET") return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+
+  const isCore =
+    req.mode === "navigate" ||
+    url.pathname.endsWith("/") ||
+    /\\/(index\\.html|summary\\.json|manifest\\.json|icon[^/]*\\.(?:png|svg|ico))$/i.test(url.pathname);
+  if (!isCore) return;
+
+  event.respondWith(
+    fetch(req)
+      .then((networkResp) => {{
+        if (networkResp && networkResp.ok) {{
+          const copy = networkResp.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy)).catch(() => {{}});
+        }}
+        return networkResp;
+      }})
+      .catch(async () => {{
+        const cache = await caches.open(CACHE_NAME);
+        const cached = (await cache.match(req)) || (req.mode === "navigate" ? await cache.match("./index.html") : null);
+        if (cached) {{
+          notifyOfflineCache();
+          const headers = new Headers(cached.headers);
+          headers.set("X-GCD-Offline-Cache", "1");
+          return new Response(cached.body, {{
+            status: cached.status,
+            statusText: cached.statusText,
+            headers,
+          }});
+        }}
+        return new Response("Offline — no cached copy available yet.", {{ status: 503, headers: {{ "Content-Type": "text/plain" }} }});
+      }})
+  );
+}});
+"""
+
+
+def _parse_date_only(raw_val: Optional[str]) -> Optional[date]:
+    if not raw_val:
+        return None
+    s = str(raw_val).strip()
+    if not s:
+        return None
+    # Fast ISO prefix YYYY-MM-DD
+    iso_m = re.match(r"^(\d{4})-(\d{2})-(\d{2})", s)
+    if iso_m:
+        try:
+            return date(int(iso_m.group(1)), int(iso_m.group(2)), int(iso_m.group(3)))
+        except ValueError:
+            return None
+    for fmt in ("%m/%d/%Y", "%m/%d/%y", "%b %d, %Y", "%B %d, %Y"):
+        try:
+            return datetime.strptime(s[:20], fmt).date()
+        except ValueError:
+            continue
+    return None
+
+
+def format_expiry_badge(
+    expires_at: Optional[str],
+    *,
+    today_cst: Optional[date] = None,
+) -> Tuple[str, str]:
+    """Return (label, css_class) for deals ending within 6 days (CST), else ('', '')."""
+    exp_date = _parse_date_only(expires_at)
+    if exp_date is None:
+        return "", ""
+    ref = today_cst or datetime.now(CST_TZ).date()
+    delta = (exp_date - ref).days
+    if delta < 0 or delta > 6:
+        return "", ""
+    if delta == 0:
+        return "Ends Today", "badge-exp-urgent"
+    if delta == 1:
+        return "Ends Tomorrow", "badge-exp-soon"
+    return f"Ends {exp_date.strftime('%a')}", "badge-exp-week"
+
+
+def build_rollover_banners_html(
+    config: Dict[str, Any],
+    *,
+    today_cst: Optional[date] = None,
+) -> str:
+    """Build compact Friday/Saturday DG $5/$25 reminder & Azure <=3d cutoff countdown banners."""
+    ref = today_cst or datetime.now(CST_TZ).date()
+    banners: List[str] = []
+
+    # Dollar General Saturday $5 off $25 reminder on Fridays (4) & Saturdays (5)
+    if ref.weekday() == 4:
+        banners.append(
+            '<div class="rollover-banner banner-dg">'
+            '<strong>🟡 Dollar General $5 off $25 Tomorrow (Sat):</strong> '
+            'Clip the digital coupon in the DG app to stack with weekly pantry &amp; auto deals.'
+            '</div>'
+        )
+    elif ref.weekday() == 5:
+        banners.append(
+            '<div class="rollover-banner banner-dg">'
+            '<strong>🟡 Today Only (Sat): Dollar General $5 off $25</strong> '
+            'digital coupon is active — stack with weekly ad loss-leaders!'
+            '</div>'
+        )
+
+    # Azure Standard drop-cutoff countdown whenever within 3 days
+    cutoff_raw = str(config.get("stores", {}).get("azure_drop_cutoff_date") or "").strip()
+    cutoff_d = _parse_date_only(cutoff_raw)
+    if cutoff_d is not None:
+        delta = (cutoff_d - ref).days
+        if 0 <= delta <= 3:
+            if delta == 0:
+                msg = f"<strong>🌾 Azure Standard Drop Cutoff is TODAY ({_esc(cutoff_raw)}):</strong> Finalize your bulk basket before cutoff!"
+            elif delta == 1:
+                msg = f"<strong>🌾 Azure Standard Drop Cutoff is TOMORROW ({_esc(cutoff_raw)}):</strong> Review Azure vs. Local winners today."
+            else:
+                msg = f"<strong>🌾 Azure Standard Drop Cutoff in {delta} days ({_esc(cutoff_raw)}):</strong> Check bulk savings before cutoff."
+            banners.append(f'<div class="rollover-banner banner-azure">{msg}</div>')
+
+    if not banners:
+        return ""
+    return '<div class="rollover-banners">' + "".join(banners) + "</div>"
 
 
 def build_public_summary_json(
@@ -315,6 +475,7 @@ def render_dashboard_html(
     flyers_footer: str = "",
     *,
     public: bool = False,
+    today_cst: Optional[date] = None,
 ) -> str:
     """Render a self-contained mobile PWA HTML dashboard from deals.db.
 
@@ -575,6 +736,11 @@ def render_dashboard_html(
             if ("today-only" in tags_low or "[today only]" in raw_title.lower())
             else ""
         )
+        exp_source = r["expires_at"] or raw_meta.get("valid_to")
+        exp_label, exp_cls = format_expiry_badge(exp_source, today_cst=today_cst)
+        if today_badge and exp_label == "Ends Today":
+            exp_label = ""
+        exp_badge = f'<span class="badge {exp_cls}">{_esc(exp_label)}</span>' if exp_label else ""
         atl_badge = (
             '<span class="badge badge-atl">ATL</span>'
             if ("atl" in tags_low or "[atl]" in raw_title.lower())
@@ -613,7 +779,7 @@ def render_dashboard_html(
             f'data-perlb="{per_lb_sort:.4f}" data-score="{score}" '
             f'data-text="{_esc((store + " " + display_title + " " + " ".join(tags) + " " + category).lower())}">'
             f'<div class="row-top"><span class="store-pill">{_esc(store)}</span>'
-            f'<div class="badge-row">{today_badge} {atl_badge} {drop_badge} {disc_badge} {code_btn}</div></div>'
+            f'<div class="badge-row">{today_badge} {exp_badge} {atl_badge} {drop_badge} {disc_badge} {code_btn}</div></div>'
             f'<div class="item-title">{link_html}</div>'
             f'<div class="price-line"><strong>{price_disp}</strong>{unit_disp} {reg_disp}</div>'
             f'<div class="card-foot"><div class="tags">{tag_pills}</div>'
@@ -648,6 +814,7 @@ def render_dashboard_html(
         )
 
     cutoff_note = f" · Drop Cutoff {cutoff_date}" if cutoff_date else ""
+    rollover_banners_html = build_rollover_banners_html(config, today_cst=today_cst)
     header_sub = (
         f"{_esc(loc_name)} · Updated {_esc(generated_at)}"
         if public
@@ -872,6 +1039,21 @@ def render_dashboard_html(
   .badge-local {{ background: #64748b; }}
   .badge-hot {{ background: var(--hot); }}
   .badge-disc {{ background: var(--accent); }}
+  .badge-exp-urgent {{ background: #dc2626; }}
+  .badge-exp-soon {{ background: #d97706; }}
+  .badge-exp-week {{ background: #475569; }}
+  .offline-pill {{
+    display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px;
+    font-size: 0.72rem; font-weight: 700; vertical-align: middle;
+    background: rgba(234, 179, 8, 0.18); color: var(--warn); border: 1px solid var(--warn);
+  }}
+  .rollover-banners {{ display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }}
+  .rollover-banner {{
+    font-size: 0.82rem; padding: 8px 11px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--card); line-height: 1.35;
+  }}
+  .banner-dg {{ border-color: rgba(234, 179, 8, 0.55); background: rgba(234, 179, 8, 0.10); }}
+  .banner-azure {{ border-color: rgba(34, 197, 94, 0.55); background: rgba(34, 197, 94, 0.10); }}
   .tags {{ display: flex; flex-wrap: wrap; gap: 4px; }}
   .tag {{ font-size: 0.72rem; color: var(--muted); background: var(--card-alt); padding: 2px 6px; border-radius: 5px; border: 1px solid var(--border); }}
   .copy-btn {{
@@ -899,10 +1081,11 @@ def render_dashboard_html(
   <header>
     <div>
       <h1>Gulf Coast Deals</h1>
-      <div class="sub">{header_sub}</div>
+      <div class="sub">{header_sub} <span id="offlineBadge" class="offline-pill hidden" title="Showing cached deals saved on this device">📡 Offline copy</span></div>
     </div>
     <button type="button" class="trip-open-btn" onclick="openTripModal()">🛒 Trip (<span id="tripCount">0</span>)</button>
   </header>
+  {rollover_banners_html}
 
   <div class="controls">
     <div class="search-row">
@@ -1572,6 +1755,25 @@ def render_dashboard_html(
     if (priceEl) priceEl.focus();
   }}
 
+  function setOfflineMode(isOffline) {{
+    const el = document.getElementById("offlineBadge");
+    if (el) el.classList.toggle("hidden", !isOffline);
+  }}
+  window.addEventListener("offline", () => setOfflineMode(true));
+  window.addEventListener("online", () => setOfflineMode(false));
+  setOfflineMode(typeof navigator !== "undefined" && navigator.onLine === false);
+
+  if ("serviceWorker" in navigator && /^https?:$/.test(window.location.protocol)) {{
+    navigator.serviceWorker.register("./sw.js", {{ updateViaCache: "none" }}).then((reg) => {{
+      if (reg && reg.update) reg.update().catch(() => {{}});
+    }}).catch(() => {{}});
+    navigator.serviceWorker.addEventListener("message", (ev) => {{
+      if (ev && ev.data && ev.data.type === "GCD_OFFLINE_CACHE") {{
+        setOfflineMode(true);
+      }}
+    }});
+  }}
+
   renderWatchChips();
   syncTripButtons();
   applyFilters();
@@ -1593,10 +1795,11 @@ def write_dashboard_files(
     public_only: bool = False,
     public_out_path: Optional[Path] = None,
 ) -> Dict[str, Any]:
-    """Generate public index.html + manifest.json + summary.json and (unless public_only=True) personal private.html."""
+    """Generate public index.html + manifest.json + summary.json + sw.js and (unless public_only=True) personal private.html."""
     public_html = render_dashboard_html(db, config, flyers_footer=flyers_footer, public=True)
     manifest_json = json.dumps(build_pwa_manifest(), indent=2) + "\n"
     summary_json = json.dumps(build_public_summary_json(db, config), indent=2) + "\n"
+    sw_js = build_service_worker_js()
     written: List[str] = []
     errors: List[str] = []
 
@@ -1604,10 +1807,12 @@ def write_dashboard_files(
         target = public_out_path or local_path or DEFAULT_LOCAL_DASHBOARD
         manifest_target = target.parent / "manifest.json"
         summary_target = target.parent / "summary.json"
+        sw_target = target.parent / "sw.js"
         for path, content in (
             (target, public_html),
             (manifest_target, manifest_json),
             (summary_target, summary_json),
+            (sw_target, sw_js),
         ):
             try:
                 path.parent.mkdir(parents=True, exist_ok=True)
@@ -1624,6 +1829,7 @@ def write_dashboard_files(
             "public_path": str(target),
             "manifest_path": str(manifest_target),
             "summary_path": str(summary_target),
+            "sw_path": str(sw_target),
         }
 
     private_html = render_dashboard_html(db, config, flyers_footer=flyers_footer, public=False)
@@ -1637,12 +1843,14 @@ def write_dashboard_files(
     )
     target_local_manifest = target_local_pub.parent / "manifest.json"
     target_local_summary = target_local_pub.parent / "summary.json"
+    target_local_sw = target_local_pub.parent / "sw.js"
 
     for path, content in (
         (target_icloud_pub, public_html),
         (target_local_pub, public_html),
         (target_local_manifest, manifest_json),
         (target_local_summary, summary_json),
+        (target_local_sw, sw_js),
         (target_icloud_priv, private_html),
         (target_local_priv, private_html),
     ):
@@ -1662,4 +1870,5 @@ def write_dashboard_files(
         "public_path": str(target_local_pub),
         "manifest_path": str(target_local_manifest),
         "summary_path": str(target_local_summary),
+        "sw_path": str(target_local_sw),
     }

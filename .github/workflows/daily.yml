@@ -58,7 +58,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/index.html docs/manifest.json docs/summary.json docs/.nojekyll data/alerted_ids.json data/atl_cache.json data/ocr_cache.json data/category_cache.json
+          git add docs/index.html docs/manifest.json docs/summary.json docs/sw.js docs/.nojekyll data/alerted_ids.json data/atl_cache.json data/ocr_cache.json data/category_cache.json
           if git diff --cached --quiet; then
             echo "No dashboard or cache state changes to commit."
             exit 0

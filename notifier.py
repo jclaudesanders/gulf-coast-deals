@@ -16,6 +16,7 @@ import hashlib
 import json
 import logging
 import os
+import re
 import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
@@ -27,6 +28,7 @@ import requests
 from collectors.common import is_date_expired_cst, is_expired_text_or_url, resolve_deal_url
 from dashboard import is_expired_url, sanitize_url
 from db import DealsDB, PROJECT_ROOT, utc_now_iso
+from units import calculate_unit_price, parse_pack_size
 
 logger = logging.getLogger("gulf_coast_deals.notifier")
 
@@ -120,6 +122,106 @@ def resolve_github_pages_url(config: Dict[str, Any]) -> Optional[str]:
     return raw or None
 
 
+def _convert_unit_price_for_target(
+    unit_price: Optional[float],
+    unit_name: Optional[str],
+    target_unit: str,
+) -> Optional[float]:
+    """Convert an item's unit_price to the target's unit (lb/oz/qt/gal/ea) when compatible."""
+    if unit_price is None or unit_price <= 0:
+        return None
+    u = str(unit_name or "").strip().lower().lstrip("/").rstrip(".")
+    tu = str(target_unit or "").strip().lower().lstrip("/").rstrip(".")
+    if not tu or tu == "ea":
+        return float(unit_price) if u in ("", "ea", "each", "pkg", "ct") else None
+    if u == tu:
+        return float(unit_price)
+    # Weight conversions
+    if u == "oz" and tu == "lb":
+        return round(float(unit_price) * 16.0, 4)
+    if u == "lb" and tu == "oz":
+        return round(float(unit_price) / 16.0, 4)
+    # Volume conversions (especially motor oil: qt <-> gal <-> fl_oz)
+    if u == "gal" and tu == "qt":
+        return round(float(unit_price) / 4.0, 4)
+    if u == "qt" and tu == "gal":
+        return round(float(unit_price) * 4.0, 4)
+    if u in ("fl_oz", "fl oz", "oz") and tu == "qt":
+        return round(float(unit_price) * 32.0, 4)
+    return None
+
+
+def match_price_target(deal: Dict[str, Any], config: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """Return matching non-personal price_targets entry if deal meets keyword & max_price threshold.
+
+    Compares normalized unit price ($/lb, $/qt, etc.) when the target specifies a unit,
+    converting pack sizes parsed from the title when unit_price is absent on the deal row.
+    """
+    targets = config.get("price_targets") or []
+    if not targets:
+        return None
+
+    text = f"{deal.get('title') or ''} {deal.get('item_name') or ''}".strip()
+    if not text:
+        return None
+    text_low = text.lower()
+
+    raw_price = float(deal["price"]) if deal.get("price") is not None else None
+    deal_unit_price = float(deal["unit_price"]) if deal.get("unit_price") is not None else None
+    deal_unit = str(deal.get("unit") or "").strip().lower()
+
+    for rule in targets:
+        if not isinstance(rule, dict):
+            continue
+        keywords = [str(k).strip().lower() for k in (rule.get("keywords") or []) if str(k).strip()]
+        if not keywords:
+            continue
+        if not any(re.search(rf"(?<!\w){re.escape(kw)}(?!\w)", text_low) for kw in keywords):
+            continue
+        excludes = [str(k).strip().lower() for k in (rule.get("exclude_keywords") or []) if str(k).strip()]
+        if any(re.search(rf"(?<!\w){re.escape(ex)}(?!\w)", text_low) for ex in excludes):
+            continue
+
+        try:
+            max_price = float(rule["max_price"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if max_price <= 0:
+            continue
+
+        target_unit = str(rule.get("unit") or "ea").strip().lower().lstrip("/").rstrip(".")
+        compare_price: Optional[float] = None
+
+        if target_unit in ("", "ea", "each"):
+            if raw_price is not None and raw_price > 0:
+                compare_price = raw_price
+            elif deal_unit_price is not None and deal_unit_price > 0 and deal_unit in ("", "ea", "each"):
+                compare_price = deal_unit_price
+        else:
+            # 1. Try existing deal unit_price first
+            compare_price = _convert_unit_price_for_target(deal_unit_price, deal_unit, target_unit)
+            # 2. Otherwise parse pack size from title (e.g., "5 qt" or "3 lb") with raw_price
+            if compare_price is None and raw_price is not None and raw_price > 0:
+                pack = parse_pack_size(text)
+                if pack and pack.unit and pack.unit != "ea":
+                    u_price, norm_u, _ = calculate_unit_price(raw_price, pack, target_unit=target_unit)
+                    compare_price = _convert_unit_price_for_target(u_price, norm_u, target_unit)
+                elif target_unit == "lb" and re.search(r"(?:/\s*lb\b|per\s+lb\b)", text_low):
+                    compare_price = raw_price
+                elif target_unit == "qt" and re.search(r"(?:/\s*qt\b|per\s+qt\b|per\s+quart\b)", text_low):
+                    compare_price = raw_price
+
+        if compare_price is not None and 0 < compare_price <= max_price:
+            return {
+                "target_name": str(rule.get("name") or keywords[0]),
+                "max_price": max_price,
+                "unit": target_unit or "ea",
+                "matched_price": round(compare_price, 2),
+            }
+
+    return None
+
+
 def is_urgent_steal(deal: Dict[str, Any], config: Dict[str, Any]) -> bool:
     """Return True for high-signal steals warranting instant ntfy.sh alert.
 
@@ -128,6 +230,7 @@ def is_urgent_steal(deal: Dict[str, Any], config: Dict[str, Any]) -> bool:
       - >= 60% off clearance / deal drop
       - Tracked staple below baseline (source == 'matcher' and staple_id present)
       - Watched Harbor Freight SKU below target price
+      - Non-personal price_targets match at or below max_price
     """
     noti_cfg = config.get("notifier", {})
     urgent_min_disc = float(noti_cfg.get("urgent_min_discount_pct", 60.0))
@@ -139,6 +242,10 @@ def is_urgent_steal(deal: Dict[str, Any], config: Dict[str, Any]) -> bool:
     title_low = str(deal.get("title") or "").lower()
     source = str(deal.get("source") or "").lower()
     disc = float(deal["discount_pct"]) if deal.get("discount_pct") is not None else 0.0
+
+    # 0. Configured price_targets hit (e.g., ribeye <= $8.99/lb, 5W-30 <= $4.50/qt)
+    if match_price_target(deal, config) is not None:
+        return True
 
     # 1. Home Depot markdown/penny endings (.01/.03/.04/.06) or penny/price mistake
     if any(
@@ -275,12 +382,25 @@ def send_ntfy_push(
         return False, str(exc)
 
 
-def format_ntfy_deal_payload(deal: Dict[str, Any]) -> tuple[str, str, str]:
+def format_ntfy_deal_payload(
+    deal: Dict[str, Any],
+    *,
+    target_match: Optional[Dict[str, Any]] = None,
+) -> tuple[str, str, str]:
     """Return (title, body, priority) for a high-signal deal ntfy.sh push."""
     store = str(deal.get("store") or "Deal")
     item = str(deal.get("title") or deal.get("item_name") or "Special")
     disc = f"{float(deal['discount_pct']):.0f}% off" if deal.get("discount_pct") else ""
-    if deal.get("unit_price") is not None and deal.get("unit"):
+    if target_match:
+        tu = target_match["unit"]
+        price_str = (
+            f"${float(target_match['matched_price']):.2f}/{tu}"
+            if tu and tu != "ea"
+            else f"${float(target_match['matched_price']):.2f}"
+        )
+        if deal.get("price") is not None and tu and tu != "ea":
+            price_str += f" (${float(deal['price']):.2f} total)"
+    elif deal.get("unit_price") is not None and deal.get("unit"):
         price_str = f"${float(deal['unit_price']):.2f}/{deal['unit']}"
         if deal.get("price") is not None:
             price_str += f" (${float(deal['price']):.2f} total)"
@@ -291,8 +411,13 @@ def format_ntfy_deal_payload(deal: Dict[str, Any]) -> tuple[str, str, str]:
 
     tags = {str(t).lower() for t in json.loads(deal.get("tags_json") or "[]")}
     priority = "urgent" if ("hd-penny-out(.01)" in tags or "penny" in tags) else "high"
-    title = f"[{store}] {disc or 'Deal Drop'} — {price_str}"
+    label = f"TARGET HIT: {target_match['target_name']}" if target_match else (disc or "Deal Drop")
+    title = f"[{store}] {label} — {price_str}"
     body_parts = [f"Store: {store}", f"Item: {item}", f"Price: {price_str}"]
+    if target_match:
+        tu = target_match["unit"]
+        thresh = f"${float(target_match['max_price']):.2f}/{tu}" if tu and tu != "ea" else f"${float(target_match['max_price']):.2f}"
+        body_parts.append(f"Target: {target_match['target_name']} <= {thresh}")
     if disc:
         body_parts.append(f"Discount: {disc}")
     if deal.get("coupon_code"):
@@ -342,13 +467,14 @@ def check_and_push_ntfy_alerts(
             continue
         if is_expired_url(deal.get("url")) or is_date_expired_cst(deal.get("expires_at")) or is_expired_text_or_url(deal.get("title"), deal.get("url")):
             continue
-        if not is_urgent_steal(deal, config):
+        target_hit = match_price_target(deal, config)
+        if not target_hit and not is_urgent_steal(deal, config):
             continue
         evaluated += 1
         if pushed >= max_pushes:
             break
 
-        title, body, priority = format_ntfy_deal_payload(deal)
+        title, body, priority = format_ntfy_deal_payload(deal, target_match=target_hit)
         deal_store = str(deal.get("store") or "")
         deal_title = str(deal.get("title") or "")
         click_target = (

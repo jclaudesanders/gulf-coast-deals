@@ -494,6 +494,32 @@ collectors:
         store_hint: "Harbor Freight"
         url: "https://go.harborfreight.com/cpi/digital/coupons/"
 
+# Non-personal target-price ntfy triggers (checked on every alert run)
+price_targets:
+  - name: "Ribeye Steak"
+    keywords: ["ribeye", "rib eye"]
+    max_price: 8.99
+    unit: "lb"
+    exclude_keywords: ["dog", "cat", "pet", "jerky", "seasoning", "rub", "sauce", "chips"]
+  - name: "Ground Beef"
+    keywords: ["ground beef", "ground chuck", "ground sirloin"]
+    max_price: 3.99
+    unit: "lb"
+    exclude_keywords: ["dog", "cat", "pet", "seasoning", "taco mix"]
+  - name: "Chicken Breast"
+    keywords: ["chicken breast", "boneless skinless chicken"]
+    max_price: 2.49
+    unit: "lb"
+    exclude_keywords: ["dog", "cat", "pet", "broth", "soup", "nugget", "patty", "tender", "salad"]
+  - name: "Full Synthetic 5W-30 Oil"
+    keywords: ["5w-30", "5w30"]
+    max_price: 4.50
+    unit: "qt"
+  - name: "Hercules 20V Tool / Kit"
+    keywords: ["hercules 20v", "hercules brushless"]
+    max_price: 49.00
+    unit: "ea"
+
 notifier:
   console: true
   log_file: "logs/alerts.log"
