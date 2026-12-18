@@ -2,7 +2,7 @@
   "ace hardware|10\" framing circular saw blade": {
     "item": "10\" Framing Circular Saw Blade",
     "last_price": 19.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 19.99,
     "meta": {
       "category": "tools",
@@ -31,7 +31,7 @@
   "ace hardware|38 pc. shockwave impact driver bit set": {
     "item": "38 Pc. SHOCKWAVE Impact Driver Bit Set",
     "last_price": 19.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 19.99,
     "meta": {
       "category": "tools",
@@ -44,11 +44,12 @@
       "regular_price": null,
       "score": 38,
       "tags": [
+        "ATL",
         "ace-ad",
         "red-hot-buy",
         "tools"
       ],
-      "title": "38 Pc. SHOCKWAVE Impact Driver Bit Set",
+      "title": "[ATL] 38 Pc. SHOCKWAVE Impact Driver Bit Set",
       "unit_price": null,
       "url": "https://www.acehardware.com/search?query=38+Pc.+SHOCKWAVE+Impact+Driver+Bit+Set"
     },
@@ -59,7 +60,7 @@
   "ace hardware|5/pk. 4.5\" high performance stainless cutting wheel": {
     "item": "5/Pk. 4.5\" High Performance Stainless Cutting Wheel",
     "last_price": 9.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 9.99,
     "meta": {
       "category": "other",
@@ -72,9 +73,10 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular"
       ],
-      "title": "5/Pk. 4.5\" High Performance Stainless Cutting Wheel",
+      "title": "[ATL] 5/Pk. 4.5\" High Performance Stainless Cutting Wheel",
       "unit_price": null,
       "url": "https://www.acehardware.com/search?query=5%2FPk.+4.5%22+High+Performance+Stainless+Cutting+Wheel"
     },
@@ -113,7 +115,7 @@
   "ace hardware|ace mini tote bag": {
     "item": "Ace Mini Tote Bag",
     "last_price": 3.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 3.99,
     "meta": {
       "category": "other",
@@ -126,9 +128,10 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular"
       ],
-      "title": "Ace Mini Tote Bag",
+      "title": "[ATL] Ace Mini Tote Bag",
       "unit_price": null,
       "url": "https://www.acehardware.com/search?query=Ace+Mini+Tote+Bag"
     },
@@ -166,7 +169,7 @@
   "ace hardware|battery daddy storage system": {
     "item": "Battery Daddy Storage System",
     "last_price": 19.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 19.99,
     "meta": {
       "category": "tools",
@@ -179,11 +182,12 @@
       "regular_price": null,
       "score": 38,
       "tags": [
+        "ATL",
         "ace-ad",
         "red-hot-buy",
         "tools"
       ],
-      "title": "Battery Daddy Storage System",
+      "title": "[ATL] Battery Daddy Storage System",
       "unit_price": null,
       "url": "https://www.acehardware.com/search?query=Battery+Daddy+Storage+System"
     },
@@ -222,7 +226,7 @@
   "ace hardware|craftsman 135 pc. mechanic's tool set": {
     "item": "CRAFTSMAN 135 Pc. Mechanic's Tool Set",
     "last_price": 89.0,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 89.0,
     "meta": {
       "category": "tools",
@@ -235,11 +239,12 @@
       "regular_price": null,
       "score": 38,
       "tags": [
+        "ATL",
         "ace-ad",
         "red-hot-buy",
         "tools"
       ],
-      "title": "CRAFTSMAN 135 Pc. Mechanic's Tool Set",
+      "title": "[ATL] CRAFTSMAN 135 Pc. Mechanic's Tool Set",
       "unit_price": null,
       "url": "https://www.acehardware.com/search?query=CRAFTSMAN+135+Pc.+Mechanic%27s+Tool+Set"
     },
@@ -250,7 +255,7 @@
   "ace hardware|craftsman 15 pc. ratcheting screwdriver set": {
     "item": "CRAFTSMAN 15 PC. Ratcheting Screwdriver Set",
     "last_price": 19.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 19.99,
     "meta": {
       "category": "tools",
@@ -279,7 +284,7 @@
   "ace hardware|craftsman 24 pc. 1/4\" drive sae 6 pt. mechanics tool set": {
     "item": "CRAFTSMAN 24 Pc. 1/4\" Drive SAE 6 Pt. Mechanics Tool Set",
     "last_price": 19.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 19.99,
     "meta": {
       "category": "tools",
@@ -308,7 +313,7 @@
   "ace hardware|craftsman 4 ah battery": {
     "item": "CRAFTSMAN 4 Ah Battery",
     "last_price": 99.0,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 99.0,
     "meta": {
       "category": "tools",
@@ -337,7 +342,7 @@
   "ace hardware|craftsman 9 gal. 4.25 hp wet/dry vac": {
     "item": "CRAFTSMAN 9 Gal. 4.25 HP Wet/Dry Vac",
     "last_price": 79.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 79.99,
     "meta": {
       "category": "tools",
@@ -350,11 +355,12 @@
       "regular_price": null,
       "score": 38,
       "tags": [
+        "ATL",
         "ace-ad",
         "red-hot-buy",
         "tools"
       ],
-      "title": "CRAFTSMAN 9 Gal. 4.25 HP Wet/Dry Vac",
+      "title": "[ATL] CRAFTSMAN 9 Gal. 4.25 HP Wet/Dry Vac",
       "unit_price": null,
       "url": "https://www.acehardware.com/search?query=CRAFTSMAN+9+Gal.+4.25+HP+Wet%2FDry+Vac"
     },
@@ -365,7 +371,7 @@
   "ace hardware|craftsman hand tools and tool box": {
     "item": "CRAFTSMAN Hand Tools and Tool Box",
     "last_price": 19.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 19.99,
     "meta": {
       "category": "tools",
@@ -378,11 +384,12 @@
       "regular_price": null,
       "score": 38,
       "tags": [
+        "ATL",
         "ace-ad",
         "red-hot-buy",
         "tools"
       ],
-      "title": "CRAFTSMAN Hand Tools and Tool Box",
+      "title": "[ATL] CRAFTSMAN Hand Tools and Tool Box",
       "unit_price": null,
       "url": "https://www.acehardware.com/search?query=CRAFTSMAN+Hand+Tools+and+Tool+Box"
     },
@@ -393,7 +400,7 @@
   "ace hardware|craftsman hand vacuum kit with 1.5 ah battery and charger": {
     "item": "CRAFTSMAN Hand Vacuum Kit with 1.5 Ah Battery and Charger",
     "last_price": 99.0,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 99.0,
     "meta": {
       "category": "tools",
@@ -406,11 +413,12 @@
       "regular_price": null,
       "score": 38,
       "tags": [
+        "ATL",
         "ace-ad",
         "red-hot-buy",
         "tools"
       ],
-      "title": "CRAFTSMAN Hand Vacuum Kit with 1.5 Ah Battery and Charger",
+      "title": "[ATL] CRAFTSMAN Hand Vacuum Kit with 1.5 Ah Battery and Charger",
       "unit_price": null,
       "url": "https://www.acehardware.com/search?query=CRAFTSMAN+Hand+Vacuum+Kit+with+1.5+Ah+Battery+and+Charger"
     },
@@ -421,7 +429,7 @@
   "ace hardware|craftsman impact driver kit with 2 ah battery, charger": {
     "item": "Craftsman Impact Driver Kit with 2 Ah Battery, Charger",
     "last_price": 99.0,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 99.0,
     "meta": {
       "category": "tools",
@@ -450,7 +458,7 @@
   "ace hardware|craftsman versastack v20 4 ah battery 2/pk, 242 pc. mechanics tool set or wheeled tower tool box": {
     "item": "CRAFTSMAN VERSASTACK V20 4 Ah Battery 2/Pk, 242 Pc. Mechanics Tool Set or Wheeled Tower Tool Box",
     "last_price": 99.0,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 99.0,
     "meta": {
       "category": "tools",
@@ -463,11 +471,12 @@
       "regular_price": null,
       "score": 38,
       "tags": [
+        "ATL",
         "ace-ad",
         "red-hot-buy",
         "tools"
       ],
-      "title": "CRAFTSMAN VERSASTACK V20 4 Ah Battery 2/Pk, 242 Pc. Mechanics Tool Set or Wheeled Tower Tool Box",
+      "title": "[ATL] CRAFTSMAN VERSASTACK V20 4 Ah Battery 2/Pk, 242 Pc. Mechanics Tool Set or Wheeled Tower Tool Box",
       "unit_price": null,
       "url": "https://www.acehardware.com/search?query=CRAFTSMAN+VERSASTACK+V20+4+Ah+Battery+2%2FPk%2C+242+Pc.+Mechanics+Tool+Set"
     },
@@ -590,7 +599,7 @@
   "ace hardware|dewalt 20v max atomic brushless hammer drill & impact driver kit": {
     "item": "DEWALT 20V MAX ATOMIC Brushless Hammer Drill & Impact Driver Kit",
     "last_price": 299.0,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 299.0,
     "meta": {
       "category": "tools",
@@ -603,10 +612,11 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular",
         "loss-leader"
       ],
-      "title": "DEWALT 20V MAX ATOMIC Brushless Hammer Drill & Impact Driver Kit",
+      "title": "[ATL] DEWALT 20V MAX ATOMIC Brushless Hammer Drill & Impact Driver Kit",
       "unit_price": null,
       "url": "https://www.acehardware.com/search?query=DEWALT+20V+MAX+ATOMIC+Brushless+Hammer+Drill+%26+Impact+Driver+Kit"
     },
@@ -617,7 +627,7 @@
   "ace hardware|dewalt 30 pc. com. max fit screwdriver bit set": {
     "item": "DEWALT 30 Pc. Com. Max Fit Screwdriver Bit Set",
     "last_price": 9.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 9.99,
     "meta": {
       "category": "tools",
@@ -630,9 +640,10 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular"
       ],
-      "title": "DEWALT 30 Pc. Com. Max Fit Screwdriver Bit Set",
+      "title": "[ATL] DEWALT 30 Pc. Com. Max Fit Screwdriver Bit Set",
       "unit_price": null,
       "url": "https://www.acehardware.com/search?query=DEWALT+30+Pc.+Com.+Max+Fit+Screwdriver+Bit+Set"
     },
@@ -670,7 +681,7 @@
   "ace hardware|dewalt 4 pc. max fit magnetic steel nut driver set": {
     "item": "DEWALT 4 Pc. Max Fit Magnetic Steel Nut Driver Set",
     "last_price": 9.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 9.99,
     "meta": {
       "category": "tools",
@@ -683,11 +694,12 @@
       "regular_price": null,
       "score": 38,
       "tags": [
+        "ATL",
         "ace-ad",
         "red-hot-buy",
         "tools"
       ],
-      "title": "DEWALT 4 Pc. Max Fit Magnetic Steel Nut Driver Set",
+      "title": "[ATL] DEWALT 4 Pc. Max Fit Magnetic Steel Nut Driver Set",
       "unit_price": null,
       "url": "https://www.acehardware.com/search?query=DEWALT+4+Pc.+Max+Fit+Magnetic+Steel+Nut+Driver+Set"
     },
@@ -726,7 +738,7 @@
   "ace hardware|dewalt 60 pc. max fit screwdriver bit set": {
     "item": "DEWALT 60 Pc. Max fit Screwdriver Bit Set",
     "last_price": 19.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 19.99,
     "meta": {
       "category": "tools",
@@ -755,7 +767,7 @@
   "ace hardware|dewalt 7 pc. black & gold impact ready drill bit set": {
     "item": "Dewalt 7 pc. BLACK & GOLD IMPACT READY Drill Bit Set",
     "last_price": 9.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 9.99,
     "meta": {
       "category": "tools",
@@ -768,9 +780,10 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular"
       ],
-      "title": "Dewalt 7 pc. BLACK & GOLD IMPACT READY Drill Bit Set",
+      "title": "[ATL] Dewalt 7 pc. BLACK & GOLD IMPACT READY Drill Bit Set",
       "unit_price": null,
       "url": "https://www.acehardware.com/search?query=Dewalt+7+pc.+BLACK+%26+GOLD+IMPACT+READY+Drill+Bit+Set"
     },
@@ -808,7 +821,7 @@
   "ace hardware|dewalt saw blades and drill/driver bit sets": {
     "item": "DEWALT Saw Blades and Drill/Driver Bit Sets",
     "last_price": 19.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 19.99,
     "meta": {
       "category": "tools",
@@ -821,11 +834,12 @@
       "regular_price": null,
       "score": 38,
       "tags": [
+        "ATL",
         "ace-ad",
         "red-hot-buy",
         "tools"
       ],
-      "title": "DEWALT Saw Blades and Drill/Driver Bit Sets",
+      "title": "[ATL] DEWALT Saw Blades and Drill/Driver Bit Sets",
       "unit_price": null,
       "url": "https://www.acehardware.com/search?query=DEWALT+Saw+Blades+and+Drill%2FDriver+Bit+Sets"
     },
@@ -892,7 +906,7 @@
   "ace hardware|final charge global prediluted coolant/ antifreeze, 1 gal": {
     "item": "Final Charge Global Prediluted Coolant/ Antifreeze, 1 Gal",
     "last_price": 19.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 19.99,
     "meta": {
       "category": "auto",
@@ -905,12 +919,13 @@
       "regular_price": null,
       "score": 38,
       "tags": [
+        "ATL",
         "ace-ad",
         "auto",
         "auto-maintenance",
         "red-hot-buy"
       ],
-      "title": "Final Charge Global Prediluted Coolant/ Antifreeze, 1 Gal",
+      "title": "[ATL] Final Charge Global Prediluted Coolant/ Antifreeze, 1 Gal",
       "unit_price": null,
       "url": "https://www.acehardware.com/search?query=Final+Charge+Global+Prediluted+Coolant%2F+Antifreeze%2C+1+Gal"
     },
@@ -950,7 +965,7 @@
   "ace hardware|holiday led necklaces": {
     "item": "Holiday LED Necklaces",
     "last_price": 4.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 4.99,
     "meta": {
       "category": "other",
@@ -977,7 +992,7 @@
   "ace hardware|milwaukee 10 pc. screwdriver set": {
     "item": "Milwaukee 10 Pc. Screwdriver Set",
     "last_price": 19.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 19.99,
     "meta": {
       "category": "tools",
@@ -1006,7 +1021,7 @@
   "ace hardware|milwaukee 15 pc. shockwave titanium drill bit set": {
     "item": "Milwaukee 15 Pc. SHOCKWAVE Titanium Drill Bit Set",
     "last_price": 19.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 19.99,
     "meta": {
       "category": "tools",
@@ -1019,11 +1034,12 @@
       "regular_price": null,
       "score": 38,
       "tags": [
+        "ATL",
         "ace-ad",
         "red-hot-buy",
         "tools"
       ],
-      "title": "Milwaukee 15 Pc. SHOCKWAVE Titanium Drill Bit Set",
+      "title": "[ATL] Milwaukee 15 Pc. SHOCKWAVE Titanium Drill Bit Set",
       "unit_price": null,
       "url": "https://www.acehardware.com/search?query=Milwaukee+15+Pc.+SHOCKWAVE+Titanium+Drill+Bit+Set"
     },
@@ -1062,7 +1078,7 @@
   "ace hardware|milwaukee 25' wide blade magnetic tape measure 2/pk": {
     "item": "Milwaukee 25' Wide Blade Magnetic Tape Measure 2/Pk",
     "last_price": 19.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 19.99,
     "meta": {
       "category": "tools",
@@ -1091,7 +1107,7 @@
   "ace hardware|mrs. meyer's holiday hand soap": {
     "item": "Mrs. Meyer's Holiday Hand Soap",
     "last_price": 9.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 9.99,
     "meta": {
       "category": "household",
@@ -1104,9 +1120,10 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular"
       ],
-      "title": "Mrs. Meyer's Holiday Hand Soap",
+      "title": "[ATL] Mrs. Meyer's Holiday Hand Soap",
       "unit_price": null,
       "url": "https://www.acehardware.com/search?query=Mrs.+Meyer%27s+Holiday+Hand+Soap"
     },
@@ -1144,7 +1161,7 @@
   "ace hardware|muk luk's winter hats, socks, slippers or sherpa fleece throw": {
     "item": "Muk Luk's Winter Hats, Socks, Slippers or Sherpa Fleece Throw",
     "last_price": 9.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 9.99,
     "meta": {
       "category": "other",
@@ -1157,9 +1174,10 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular"
       ],
-      "title": "Muk Luk's Winter Hats, Socks, Slippers or Sherpa Fleece Throw",
+      "title": "[ATL] Muk Luk's Winter Hats, Socks, Slippers or Sherpa Fleece Throw",
       "unit_price": null,
       "url": "https://www.acehardware.com/search?query=Muk+Luk%27s+Winter+Hats%2C+Socks%2C+Slippers+or+Sherpa+Fleece+Throw"
     },
@@ -1197,7 +1215,7 @@
   "ace hardware|muk luks winter hats, socks, slippers or sherpa fleece throw": {
     "item": "Muk Luks Winter Hats, Socks, Slippers or Sherpa Fleece Throw",
     "last_price": 9.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 9.99,
     "meta": {
       "category": "other",
@@ -1210,9 +1228,10 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular"
       ],
-      "title": "Muk Luks Winter Hats, Socks, Slippers or Sherpa Fleece Throw",
+      "title": "[ATL] Muk Luks Winter Hats, Socks, Slippers or Sherpa Fleece Throw",
       "unit_price": null,
       "url": "https://www.acehardware.com/search?query=Muk+Luks+Winter+Hats%2C+Socks%2C+Slippers+or+Sherpa+Fleece+Throw"
     },
@@ -1250,7 +1269,7 @@
   "ace hardware|nebo columbo 150 led pen light": {
     "item": "NEBO Columbo 150 LED Pen Light",
     "last_price": 9.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 9.99,
     "meta": {
       "category": "other",
@@ -1263,9 +1282,10 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular"
       ],
-      "title": "NEBO Columbo 150 LED Pen Light",
+      "title": "[ATL] NEBO Columbo 150 LED Pen Light",
       "unit_price": null,
       "url": "https://www.acehardware.com/search?query=NEBO+Columbo+150+LED+Pen+Light"
     },
@@ -1303,7 +1323,7 @@
   "ace hardware|peak prediluted antifreeze + coolant": {
     "item": "PEAK Prediluted Antifreeze + Coolant",
     "last_price": 12.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 12.99,
     "meta": {
       "category": "auto",
@@ -1316,12 +1336,13 @@
       "regular_price": null,
       "score": 38,
       "tags": [
+        "ATL",
         "ace-ad",
         "auto",
         "auto-maintenance",
         "red-hot-buy"
       ],
-      "title": "PEAK Prediluted Antifreeze + Coolant",
+      "title": "[ATL] PEAK Prediluted Antifreeze + Coolant",
       "unit_price": null,
       "url": "https://www.acehardware.com/search?query=PEAK+Prediluted+Antifreeze+%2B+Coolant"
     },
@@ -1361,7 +1382,7 @@
   "ace hardware|stanley the quencher h2.0 flowstate or iceflow flip straw 2.0 tumbler": {
     "item": "Stanley The Quencher H2.0 FlowState or IceFlow Flip Straw 2.0 Tumbler",
     "last_price": 45.0,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 45.0,
     "meta": {
       "category": "tools",
@@ -1374,11 +1395,12 @@
       "regular_price": null,
       "score": 38,
       "tags": [
+        "ATL",
         "ace-ad",
         "red-hot-buy",
         "tools"
       ],
-      "title": "Stanley The Quencher H2.0 FlowState or IceFlow Flip Straw 2.0 Tumbler",
+      "title": "[ATL] Stanley The Quencher H2.0 FlowState or IceFlow Flip Straw 2.0 Tumbler",
       "unit_price": null,
       "url": "https://www.acehardware.com/search?query=Stanley+The+Quencher+H2.0+FlowState+or+IceFlow+Flip+Straw+2.0+Tumbler"
     },
@@ -1389,7 +1411,7 @@
   "ace hardware|stanley the quencher h2.0 flowstate or iceflow flip straw 2.0 tumbler, 40 oz": {
     "item": "Stanley The Quencher H2.0 FlowState or IceFlow Flip Straw 2.0 Tumbler, 40 Oz",
     "last_price": 45.0,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 45.0,
     "meta": {
       "category": "tools",
@@ -1402,11 +1424,12 @@
       "regular_price": null,
       "score": 38,
       "tags": [
+        "ATL",
         "ace-ad",
         "red-hot-buy",
         "tools"
       ],
-      "title": "Stanley The Quencher H2.0 FlowState or IceFlow Flip Straw 2.0 Tumbler, 40 Oz",
+      "title": "[ATL] Stanley The Quencher H2.0 FlowState or IceFlow Flip Straw 2.0 Tumbler, 40 Oz",
       "unit_price": null,
       "url": "https://www.acehardware.com/search?query=Stanley+The+Quencher+H2.0+FlowState+or+IceFlow+Flip+Straw+2.0+Tumbler"
     },
@@ -1500,7 +1523,7 @@
   "ace hardware|sterilite 18 gal. red storage tote": {
     "item": "Sterilite 18 Gal. Red Storage Tote",
     "last_price": 8.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 8.99,
     "meta": {
       "category": "household",
@@ -1513,9 +1536,10 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular"
       ],
-      "title": "Sterilite 18 Gal. Red Storage Tote",
+      "title": "[ATL] Sterilite 18 Gal. Red Storage Tote",
       "unit_price": null,
       "url": "https://www.acehardware.com/search?query=Sterilite+18+Gal.+Red+Storage+Tote"
     },
@@ -1553,7 +1577,7 @@
   "ace hardware|women's heat retainer socks": {
     "item": "Women's Heat Retainer Socks",
     "last_price": 6.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 6.99,
     "meta": {
       "category": "other",
@@ -1580,7 +1604,7 @@
   "advance auto parts|(ymmv) advance auto parts: up to $8 off any 2 carquest engine or cabin air filters + free pickup": {
     "item": "(YMMV) Advance Auto Parts: Up to $8 Off Any 2 Carquest Engine OR Cabin Air Filters + Free Pickup",
     "last_price": 8.0,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 8.0,
     "meta": {
       "category": "auto",
@@ -1604,10 +1628,37 @@
     "store": "Advance Auto Parts",
     "unit": "ea"
   },
+  "advance auto parts|scott brand heavy duty shop towels roll, 60 towels + permatex fine pumice lotion hand cleaner, 7.5 oz. bundle $7 + free s&h on $35+ or free ": {
+    "item": "Scott Brand Heavy Duty Shop Towels Roll, 60 Towels + Permatex Fine Pumice Lotion Hand Cleaner, 7.5 oz. Bundle $7 + Free S&H on $35+ or Free ",
+    "last_price": 7.0,
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
+    "lowest_price": 7.0,
+    "meta": {
+      "category": "auto",
+      "coupon_code": null,
+      "discount_pct": 80.0,
+      "expires_at": null,
+      "is_big_deal": true,
+      "is_deal": true,
+      "is_watchlist": false,
+      "regular_price": 35.0,
+      "score": 50,
+      "tags": [
+        "80%-off",
+        "deep-60%+"
+      ],
+      "title": "Scott Brand Heavy Duty Shop Towels Roll, 60 Towels + Permatex Fine Pumice Lotion Hand Cleaner, 7.5 oz. Bundle $7 + Free S&H on $35+ or Free Store Pickup",
+      "unit_price": null,
+      "url": "https://shop.advanceautoparts.com/web/PartSearchCmd?searchTerm=Scott+Brand+Heavy+Duty+Shop+Towels+Roll%2C+60+Towels+%2B+Permatex+Fine"
+    },
+    "source": "rss_deals",
+    "store": "Advance Auto Parts",
+    "unit": "ea"
+  },
   "aldi|appleton farms spiral sliced half ham": {
     "item": "APPLETON FARMS Spiral Sliced Half Ham",
     "last_price": 2.19,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 2.19,
     "meta": {
       "category": "meat",
@@ -1635,7 +1686,7 @@
   "aldi|blackberries": {
     "item": "Blackberries",
     "last_price": 1.49,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 1.49,
     "meta": {
       "brand": null,
@@ -1653,7 +1704,7 @@
   "aldi|chef's cupboard condensed cream of mushroom": {
     "item": "CHEF'S CUPBOARD Condensed Cream of Mushroom",
     "last_price": 0.69,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 0.69,
     "meta": {
       "brand": null,
@@ -1671,7 +1722,7 @@
   "aldi|chef's cupboard french fried onions": {
     "item": "CHEF'S CUPBOARD French Fried Onions",
     "last_price": 1.49,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 1.49,
     "meta": {
       "brand": null,
@@ -1689,7 +1740,7 @@
   "aldi|chef's cupboard scalloped or au gratin potatoes": {
     "item": "CHEF'S CUPBOARD Scalloped or Au Gratin Potatoes",
     "last_price": 1.25,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 1.25,
     "meta": {
       "brand": null,
@@ -1707,7 +1758,7 @@
   "aldi|countryside creamery butter quarters": {
     "item": "COUNTRYSIDE CREAMERY Butter Quarters",
     "last_price": 1.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 1.99,
     "meta": {
       "category": "dairy_produce",
@@ -1735,7 +1786,7 @@
   "aldi|fremont fish market shrimp ring": {
     "item": "FREMONT FISH MARKET Shrimp Ring",
     "last_price": 8.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 8.99,
     "meta": {
       "category": "meat",
@@ -1763,7 +1814,7 @@
   "aldi|french green beans": {
     "item": "French Green Beans",
     "last_price": 2.69,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 2.69,
     "meta": {
       "category": "pantry",
@@ -1791,7 +1842,7 @@
   "aldi|fresh antibiotic free boneless skinless chicken thighs": {
     "item": "Fresh Antibiotic Free Boneless Skinless Chicken Thighs",
     "last_price": 3.49,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 3.49,
     "meta": {
       "category": "meat",
@@ -1819,7 +1870,7 @@
   "aldi|fresh bacon-wrapped stuffed jalape\u00f1os": {
     "item": "Fresh Bacon-Wrapped Stuffed Jalape\u00f1os",
     "last_price": 6.49,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 6.49,
     "meta": {
       "category": "meat",
@@ -1847,7 +1898,7 @@
   "aldi|fresh black angus bottom round roast": {
     "item": "Fresh Black Angus Bottom Round Roast",
     "last_price": 6.49,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 6.49,
     "meta": {
       "category": "meat",
@@ -1875,7 +1926,7 @@
   "aldi|fresh chicken breasts": {
     "item": "Fresh Chicken Breasts",
     "last_price": 1.69,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 1.69,
     "meta": {
       "category": "meat",
@@ -1903,7 +1954,7 @@
   "aldi|fresh family pack chicken breasts": {
     "item": "Fresh Family Pack Chicken Breasts",
     "last_price": 1.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 1.99,
     "meta": {
       "category": "meat",
@@ -1931,7 +1982,7 @@
   "aldi|friendly farms sour cream": {
     "item": "FRIENDLY FARMS Sour Cream",
     "last_price": 1.75,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 1.75,
     "meta": {
       "brand": null,
@@ -1949,7 +2000,7 @@
   "aldi|great gherkins kosher baby dill pickles": {
     "item": "GREAT GHERKINS Kosher Baby Dill Pickles",
     "last_price": 1.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 1.99,
     "meta": {
       "brand": null,
@@ -1967,7 +2018,7 @@
   "aldi|melii glass overnight oats jars": {
     "item": "MELII Glass Overnight Oats Jars",
     "last_price": 5.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 5.99,
     "meta": {
       "category": "pantry",
@@ -1995,7 +2046,7 @@
   "aldi|morton's of omaha fresh garlic or steakhouse petite beef tender": {
     "item": "MORTON'S OF OMAHA Fresh Garlic or Steakhouse Petite Beef Tender",
     "last_price": 6.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 6.99,
     "meta": {
       "category": "meat",
@@ -2041,7 +2092,7 @@
   "aldi|savoritz entertainment crackers": {
     "item": "SAVORITZ Entertainment Crackers",
     "last_price": 1.79,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 1.79,
     "meta": {
       "brand": null,
@@ -2059,7 +2110,7 @@
   "aldi|savoritz flatbread crackers": {
     "item": "SAVORITZ Flatbread Crackers",
     "last_price": 1.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 1.99,
     "meta": {
       "brand": null,
@@ -2077,7 +2128,7 @@
   "aldi|season's choice frozen extra fine green beans": {
     "item": "SEASON'S CHOICE Frozen Extra Fine Green Beans",
     "last_price": 2.49,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 2.49,
     "meta": {
       "category": "pantry",
@@ -2105,7 +2156,7 @@
   "aldi|specially selected black tiger shrimp": {
     "item": "SPECIALLY SELECTED Black Tiger Shrimp",
     "last_price": 11.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 11.99,
     "meta": {
       "category": "meat",
@@ -2133,7 +2184,7 @@
   "aldi|specially selected cr\u00e8me br\u00fbl\u00e9e": {
     "item": "SPECIALLY SELECTED Cr\u00e8me Br\u00fbl\u00e9e",
     "last_price": 1.79,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 1.79,
     "meta": {
       "brand": null,
@@ -2151,7 +2202,7 @@
   "aldi|specially selected french baguette": {
     "item": "SPECIALLY SELECTED French Baguette",
     "last_price": 1.75,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 1.75,
     "meta": {
       "brand": null,
@@ -2169,7 +2220,7 @@
   "aldi|specially selected frozen tuna steaks": {
     "item": "SPECIALLY SELECTED Frozen Tuna Steaks",
     "last_price": 4.85,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 4.85,
     "meta": {
       "category": "meat",
@@ -2197,7 +2248,7 @@
   "aldi|sweet potatoes": {
     "item": "Sweet Potatoes",
     "last_price": 0.65,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 0.65,
     "meta": {
       "brand": null,
@@ -2260,7 +2311,7 @@
   "autozone|valvoline restore & protect fuel system cleaner $14 buy 1 get 1 free autozone": {
     "item": "Valvoline Restore & Protect Fuel System Cleaner $14 Buy 1 Get 1 Free Autozone",
     "last_price": 14.0,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 14.0,
     "meta": {
       "category": "auto",
@@ -2287,7 +2338,7 @@
   "azure standard|azure market dry pinto beans 25 lb": {
     "item": "Azure Market Dry Pinto Beans 25 lb",
     "last_price": 0.9222,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 0.9222,
     "meta": {
       "brand": "Azure Market",
@@ -2305,7 +2356,7 @@
   "azure standard|azure market long grain white rice 25 lb": {
     "item": "Azure Market Long Grain White Rice 25 lb",
     "last_price": 0.7161,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 0.7161,
     "meta": {
       "brand": "Azure Market",
@@ -2323,7 +2374,7 @@
   "azure standard|azure market organic garlic powder 16 oz": {
     "item": "Azure Market Organic Garlic Powder 16 oz",
     "last_price": 0.4035,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 0.4035,
     "meta": {
       "brand": "Azure Market Organics",
@@ -2341,7 +2392,7 @@
   "azure standard|azure market organic ground black pepper 16 oz": {
     "item": "Azure Market Organic Ground Black Pepper 16 oz",
     "last_price": 0.5289,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 0.5289,
     "meta": {
       "brand": "Azure Market Organics",
@@ -2359,7 +2410,7 @@
   "azure standard|azure market regular rolled oats 25 lb": {
     "item": "Azure Market Regular Rolled Oats 25 lb",
     "last_price": 1.0199,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 1.0199,
     "meta": {
       "brand": "Azure Market",
@@ -2377,7 +2428,7 @@
   "azure standard|azure market unbleached bread flour 25 lb": {
     "item": "Azure Market Unbleached Bread Flour 25 lb",
     "last_price": 0.7703,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 0.7703,
     "meta": {
       "brand": "Azure Market",
@@ -2395,7 +2446,7 @@
   "azure standard|saf instant active dry yeast 1 lb": {
     "item": "SAF Instant Active Dry Yeast 1 lb",
     "last_price": 0.3357,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 0.3357,
     "meta": {
       "brand": "Azure Standard",
@@ -2413,7 +2464,7 @@
   "belk|32 oz premium sugar cookie tin - winters eve": {
     "item": "32 oz Premium Sugar Cookie Tin - Winters Eve",
     "last_price": 8.75,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 8.75,
     "meta": {
       "category": "other",
@@ -2442,7 +2493,7 @@
   "belk|7-pack frozen underwear toddler girls": {
     "item": "7-Pack Frozen Underwear Toddler Girls",
     "last_price": 15.0,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 15.0,
     "meta": {
       "category": "other",
@@ -2469,7 +2520,7 @@
   "belk|gingham on-the-go brrr shirt": {
     "item": "Gingham On-The-Go brrr Shirt",
     "last_price": 70.4,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 70.4,
     "meta": {
       "category": "other",
@@ -2497,7 +2548,7 @@
   "belk|girls 7-16 print pajama set": {
     "item": "Girls 7-16 Print Pajama Set",
     "last_price": 14.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 14.99,
     "meta": {
       "category": "other",
@@ -2524,7 +2575,7 @@
   "belk|holiday moose munch 4.5 oz caramel popcorn": {
     "item": "Holiday Moose Munch 4.5 oz Caramel Popcorn",
     "last_price": 4.8,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 4.8,
     "meta": {
       "category": "other",
@@ -2551,7 +2602,7 @@
   "belk|holiday moose munch 4.5 oz dark chocolate": {
     "item": "Holiday Moose Munch 4.5 oz Dark Chocolate",
     "last_price": 4.8,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 4.8,
     "meta": {
       "category": "other",
@@ -2578,7 +2629,7 @@
   "belk|holiday moose munch 4.5 oz milk chocolate popcorn": {
     "item": "Holiday Moose Munch 4.5 oz Milk Chocolate Popcorn",
     "last_price": 4.8,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 4.8,
     "meta": {
       "category": "other",
@@ -2605,7 +2656,7 @@
   "belk|holiday sweets gift tower set": {
     "item": "Holiday Sweets Gift Tower Set",
     "last_price": 15.0,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 15.0,
     "meta": {
       "category": "other",
@@ -2632,7 +2683,7 @@
   "belk|merry christmas poinsettia accent rug": {
     "item": "Merry Christmas Poinsettia Accent Rug",
     "last_price": 12.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 12.99,
     "meta": {
       "category": "other",
@@ -2659,7 +2710,7 @@
   "belk|thomas kincade christmas festival musical sugar cookie tin": {
     "item": "Thomas Kincade Christmas Festival Musical Sugar Cookie Tin",
     "last_price": 14.0,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 14.0,
     "meta": {
       "category": "other",
@@ -2687,7 +2738,7 @@
   "belk|traditional cheese straws": {
     "item": "Traditional Cheese Straws",
     "last_price": 8.4,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 8.4,
     "meta": {
       "category": "other",
@@ -2714,7 +2765,7 @@
   "belk|women's novelty print leggings": {
     "item": "Women's Novelty Print Leggings",
     "last_price": 9.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 9.99,
     "meta": {
       "category": "other",
@@ -2768,7 +2819,7 @@
   "best buy|bandai - gashapon demon slayer - nemurasetai wave 3 - 2\" figure (blind pack - 1 character chosen at random)\u2026": {
     "item": "Bandai - Gashapon Demon Slayer - Nemurasetai Wave 3 - 2\" Figure (Blind Pack - 1 Character Chosen at Random)\u2026",
     "last_price": 5.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 5.99,
     "meta": {
       "category": "other",
@@ -2781,9 +2832,10 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular"
       ],
-      "title": "Bandai - Gashapon Demon Slayer - Nemurasetai Wave 3 - 2\" Figure (Blind Pack - 1 Character Chosen at Random)\u2026",
+      "title": "[ATL] Bandai - Gashapon Demon Slayer - Nemurasetai Wave 3 - 2\" Figure (Blind Pack - 1 Character Chosen at Random)\u2026",
       "unit_price": null,
       "url": "https://www.bestbuy.com/site/searchpage.jsp?st=Bandai+-+Gashapon+Demon+Slayer+-+Nemurasetai+Wave+3+-+2%22+Figure+%28Blind"
     },
@@ -2794,7 +2846,7 @@
   "best buy|bandai - gashapon jujutsu kaisen - 2\" anime minis blind pack (1 random character per order) - styles may vary": {
     "item": "Bandai - Gashapon Jujutsu Kaisen - 2\" Anime Minis Blind Pack (1 Random Character per Order) - Styles May Vary",
     "last_price": 5.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 5.99,
     "meta": {
       "category": "other",
@@ -2849,7 +2901,7 @@
   "best buy|bella pro - 12.6-qt. air fryer oven: air fry, roast, broil, bake, dehydrate, toast, rotisserie + keep warm\u2026": {
     "item": "bella PRO - 12.6-qt. Air Fryer Oven: Air Fry, Roast, Broil, Bake, Dehydrate, Toast, Rotisserie + Keep Warm\u2026",
     "last_price": 109.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 109.99,
     "meta": {
       "category": "other",
@@ -2862,10 +2914,11 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular",
         "loss-leader"
       ],
-      "title": "bella PRO - 12.6-qt. Air Fryer Oven: Air Fry, Roast, Broil, Bake, Dehydrate, Toast, Rotisserie + Keep Warm\u2026",
+      "title": "[ATL] bella PRO - 12.6-qt. Air Fryer Oven: Air Fry, Roast, Broil, Bake, Dehydrate, Toast, Rotisserie + Keep Warm\u2026",
       "unit_price": null,
       "url": "https://www.bestbuy.com/site/searchpage.jsp?st=bella+PRO+-+12.6-qt.+Air+Fryer+Oven%3A+Air+Fry%2C+Roast%2C+Broil%2C+Bake"
     },
@@ -2929,7 +2982,7 @@
   "best buy|blink - mini 2k+ compact plug-in security camera, 2k video resolution, color night vision, enhanced audio - 1 cam\u2026": {
     "item": "Blink - Mini 2K+ Compact plug-in security camera, 2K video resolution, color night vision, enhanced audio - 1 Cam\u2026",
     "last_price": 15.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 15.99,
     "meta": {
       "category": "other",
@@ -2942,9 +2995,10 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular"
       ],
-      "title": "Blink - Mini 2K+ Compact plug-in security camera, 2K video resolution, color night vision, enhanced audio - 1 Cam\u2026",
+      "title": "[ATL] Blink - Mini 2K+ Compact plug-in security camera, 2K video resolution, color night vision, enhanced audio - 1 Cam\u2026",
       "unit_price": null,
       "url": "https://www.bestbuy.com/site/searchpage.jsp?st=Blink+-+Mini+2K%2B+Compact+plug-in+security+camera%2C+2K+video+resolution"
     },
@@ -2982,7 +3036,7 @@
   "best buy|blink - mini 2k+ compact plug-in security camera, 2k video resolution, color night vision, enhanced audio - 2 cam\u2026": {
     "item": "Blink - Mini 2K+ Compact plug-in security camera, 2K video resolution, color night vision, enhanced audio - 2 Cam\u2026",
     "last_price": 19.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 19.99,
     "meta": {
       "category": "other",
@@ -2995,9 +3049,10 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular"
       ],
-      "title": "Blink - Mini 2K+ Compact plug-in security camera, 2K video resolution, color night vision, enhanced audio - 2 Cam\u2026",
+      "title": "[ATL] Blink - Mini 2K+ Compact plug-in security camera, 2K video resolution, color night vision, enhanced audio - 2 Cam\u2026",
       "unit_price": null,
       "url": "https://www.bestbuy.com/site/searchpage.jsp?st=Blink+-+Mini+2K%2B+Compact+plug-in+security+camera%2C+2K+video+resolution"
     },
@@ -3008,7 +3063,7 @@
   "best buy|insignia - matte pla 1.75mm filament - matte black": {
     "item": "Insignia - Matte PLA 1.75mm Filament - Matte Black",
     "last_price": 9.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 9.99,
     "meta": {
       "category": "other",
@@ -3021,9 +3076,10 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular"
       ],
-      "title": "Insignia - Matte PLA 1.75mm Filament - Matte Black",
+      "title": "[ATL] Insignia - Matte PLA 1.75mm Filament - Matte Black",
       "unit_price": null,
       "url": "https://www.bestbuy.com/site/searchpage.jsp?st=Insignia+-+Matte+PLA+1.75mm+Filament+-+Matte+Black"
     },
@@ -3061,7 +3117,7 @@
   "best buy|konami - yu-gi-oh! trading card game beyond the brave sleeved booster": {
     "item": "Konami - Yu-Gi-Oh! Trading Card Game Beyond the Brave Sleeved Booster",
     "last_price": 3.49,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 3.49,
     "meta": {
       "category": "other",
@@ -3088,7 +3144,7 @@
   "best buy|nintendo - amiibo - poplin & prince florian - super mario bros. wonder series - multi": {
     "item": "Nintendo - amiibo - Poplin & Prince Florian - Super Mario Bros. Wonder Series - Multi",
     "last_price": 7.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 7.99,
     "meta": {
       "category": "other",
@@ -3115,7 +3171,7 @@
   "best buy|nintendo - amiibo - samus & vi-o-la - metroid prime 4: beyond series - multi": {
     "item": "Nintendo - amiibo - Samus & Vi-O-La - Metroid Prime 4: Beyond Series - Multi",
     "last_price": 14.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 14.99,
     "meta": {
       "category": "other",
@@ -3142,7 +3198,7 @@
   "best buy|nintendo - amiibo - samus - metroid prime 4: beyond series - multi": {
     "item": "Nintendo - amiibo - Samus - Metroid Prime 4: Beyond Series - Multi",
     "last_price": 14.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 14.99,
     "meta": {
       "category": "other",
@@ -3169,7 +3225,7 @@
   "best buy|overpower - skybound invincible/the walking dead sleeved booster (one sleeved booster per order) - styles may vary": {
     "item": "Overpower - Skybound Invincible/The Walking Dead Sleeved Booster (One Sleeved Booster per Order) - Styles May Vary",
     "last_price": 4.49,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 4.49,
     "meta": {
       "category": "other",
@@ -3196,7 +3252,7 @@
   "best buy|ultra pro - 20-point sticker magnetic one-touch 5-count pack": {
     "item": "Ultra PRO - 20-Point Sticker Magnetic One-Touch 5-Count Pack",
     "last_price": 7.49,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 7.49,
     "meta": {
       "category": "other",
@@ -3223,7 +3279,7 @@
   "best buy|ymmv best buy clearance galaxy watch8 44m aluminum smartwatch $99": {
     "item": "YMMV Best Buy clearance Galaxy watch8 44m aluminum smartwatch $99",
     "last_price": 99.0,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 99.0,
     "meta": {
       "category": "other",
@@ -3251,7 +3307,7 @@
   "dick's sporting goods|adidas originals small washed effect shoulder bag $14.37 + free store pickup / free shipping on $49+ @ dick's sporting goods": {
     "item": "adidas Originals Small Washed Effect Shoulder Bag $14.37 + Free Store Pickup / Free Shipping on $49+ @ Dick's Sporting Goods",
     "last_price": 14.37,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 14.37,
     "meta": {
       "category": "other",
@@ -3280,7 +3336,7 @@
   "dick's sporting goods|cipton led light-up baseball": {
     "item": "Cipton LED Light-Up Baseball",
     "last_price": 19.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 19.99,
     "meta": {
       "category": "other",
@@ -3307,7 +3363,7 @@
   "dick's sporting goods|dsg women's classic fleece hoodie": {
     "item": "DSG Women's Classic Fleece Hoodie",
     "last_price": 29.98,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 29.98,
     "meta": {
       "category": "other",
@@ -3334,7 +3390,7 @@
   "dick's sporting goods|hydrojug 32 oz. sport bottle": {
     "item": "HYDROJUG 32 oz. Sport Bottle",
     "last_price": 33.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 33.99,
     "meta": {
       "category": "other",
@@ -3362,7 +3418,7 @@
   "dick's sporting goods|hydrojug 32 oz. traveler tumbler": {
     "item": "HYDROJUG 32 oz. Traveler Tumbler",
     "last_price": 33.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 33.99,
     "meta": {
       "category": "other",
@@ -3390,7 +3446,7 @@
   "dick's sporting goods|nebo poppy 2-in-1 lantern spotlight": {
     "item": "NEBO Poppy 2-in-1 Lantern Spotlight",
     "last_price": 16.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 16.99,
     "meta": {
       "category": "other",
@@ -3417,7 +3473,7 @@
   "dick's sporting goods|owala 32 oz. freesip stainless steel water bottle": {
     "item": "Owala 32 oz. FreeSip Stainless Steel Water Bottle",
     "last_price": 24.98,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 24.98,
     "meta": {
       "category": "pantry",
@@ -3445,7 +3501,7 @@
   "dick's sporting goods|owala 40 oz. freesip sway travel bottle": {
     "item": "Owala 40 oz. FreeSip Sway Travel Bottle",
     "last_price": 24.98,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 24.98,
     "meta": {
       "category": "other",
@@ -3473,7 +3529,7 @@
   "dick's sporting goods|stanley 30 oz. quencher h2.0 flowstate tumbler": {
     "item": "Stanley 30 oz. Quencher H2.0 FlowState Tumbler",
     "last_price": 25.0,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 25.0,
     "meta": {
       "category": "tools",
@@ -3501,7 +3557,7 @@
   "dick's sporting goods|stanley 30 oz. quencher h2.0 flowstate tumbler - holiday": {
     "item": "Stanley 30 oz. Quencher H2.0 FlowState Tumbler - Holiday",
     "last_price": 30.0,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 30.0,
     "meta": {
       "category": "tools",
@@ -3529,7 +3585,7 @@
   "dick's sporting goods|stanley 40 oz. quencher h2.0 flowstate tumbler": {
     "item": "Stanley 40 oz. Quencher H2.0 FlowState Tumbler",
     "last_price": 27.5,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 27.5,
     "meta": {
       "category": "tools",
@@ -3557,7 +3613,7 @@
   "dick's sporting goods|stanley 40 oz. quencher h2.0 flowstate tumbler - holiday": {
     "item": "Stanley 40 oz. Quencher H2.0 FlowState Tumbler - Holiday",
     "last_price": 33.0,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 33.0,
     "meta": {
       "category": "tools",
@@ -3585,7 +3641,7 @@
   "dick's sporting goods|yeti 20 oz. rambler tumbler with magslider lid": {
     "item": "YETI 20 oz. Rambler Tumbler with MagSlider Lid",
     "last_price": 28.0,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 28.0,
     "meta": {
       "category": "other",
@@ -3613,7 +3669,7 @@
   "dollar general|a.1. steak sauce": {
     "item": "A.1. Steak Sauce",
     "last_price": 5.25,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 5.25,
     "meta": {
       "category": "pantry",
@@ -3626,10 +3682,11 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular",
         "loss-leader"
       ],
-      "title": "A.1. Steak Sauce",
+      "title": "[ATL] A.1. Steak Sauce",
       "unit_price": 5.25,
       "url": "https://www.dollargeneral.com/product-search.html?q=A.1.+Steak+Sauce"
     },
@@ -3658,7 +3715,7 @@
   "dollar general|ajax dish liquid 52-90 oz": {
     "item": "Ajax Dish Liquid 52-90 oz",
     "last_price": 0.1333,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 0.1333,
     "meta": {
       "category": "pantry",
@@ -3671,10 +3728,11 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular",
         "per-lb"
       ],
-      "title": "Ajax Dish Liquid 52-90 oz",
+      "title": "[ATL] Ajax Dish Liquid 52-90 oz",
       "unit_price": 0.1333,
       "url": "https://www.dollargeneral.com/product-search.html?q=Ajax+Dish+Liquid+52-90+oz"
     },
@@ -3703,7 +3761,7 @@
   "dollar general|arm & hammer liquid laundry detergent 74-105 load/ 96.2-105 oz. or power paks 42 ct": {
     "item": "Arm & Hammer Liquid Laundry Detergent 74-105 Load/ 96.2-105 oz. Or Power Paks 42 ct",
     "last_price": 1.219,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 1.219,
     "meta": {
       "category": "tools",
@@ -3716,11 +3774,12 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular",
         "loss-leader",
         "per-lb"
       ],
-      "title": "Arm & Hammer Liquid Laundry Detergent 74-105 Load/ 96.2-105 oz. Or Power Paks 42 ct",
+      "title": "[ATL] Arm & Hammer Liquid Laundry Detergent 74-105 Load/ 96.2-105 oz. Or Power Paks 42 ct",
       "unit_price": 1.219,
       "url": "https://www.dollargeneral.com/product-search.html?q=Arm+%26+Hammer+Liquid+Laundry+Detergent+74-105+Load%2F+96.2-105+oz.+Or"
     },
@@ -3749,7 +3808,7 @@
   "dollar general|banquet brown 'n serve sausage patties or links": {
     "item": "Banquet Brown 'N Serve Sausage Patties or Links",
     "last_price": 1.95,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 1.95,
     "meta": {
       "category": "meat",
@@ -3762,10 +3821,11 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular",
         "loss-leader"
       ],
-      "title": "Banquet Brown 'N Serve Sausage Patties or Links",
+      "title": "[ATL] Banquet Brown 'N Serve Sausage Patties or Links",
       "unit_price": 1.95,
       "url": "https://www.dollargeneral.com/product-search.html?q=Banquet+Brown+%27N+Serve+Sausage+Patties+or+Links"
     },
@@ -3794,7 +3854,7 @@
   "dollar general|batiste dry shampoo original, dark or tropical 3.81 oz": {
     "item": "Batiste Dry Shampoo Original, Dark or Tropical 3.81 oz",
     "last_price": 0.2625,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 0.2625,
     "meta": {
       "category": "pantry",
@@ -3807,10 +3867,11 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular",
         "loss-leader"
       ],
-      "title": "Batiste Dry Shampoo Original, Dark or Tropical 3.81 oz",
+      "title": "[ATL] Batiste Dry Shampoo Original, Dark or Tropical 3.81 oz",
       "unit_price": 0.2625,
       "url": "https://www.dollargeneral.com/product-search.html?q=Batiste+Dry+Shampoo+Original%2C+Dark+or+Tropical+3.81+oz"
     },
@@ -3839,7 +3900,7 @@
   "dollar general|campbell's cream of mushroom or cream of chicken": {
     "item": "Campbell's Cream of Mushroom or Cream of Chicken",
     "last_price": 1.0,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 1.0,
     "meta": {
       "category": "meat",
@@ -3852,10 +3913,11 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular",
         "loss-leader"
       ],
-      "title": "Campbell's Cream of Mushroom or Cream of Chicken",
+      "title": "[ATL] Campbell's Cream of Mushroom or Cream of Chicken",
       "unit_price": 1.0,
       "url": "https://www.dollargeneral.com/product-search.html?q=Campbell%27s+Cream+of+Mushroom+or+Cream+of+Chicken"
     },
@@ -3884,7 +3946,7 @@
   "dollar general|dg health children's ibuprofen liquid dye-free berry or grape 4 oz. or rexall children's ibuprofen dye-free berry\u2026": {
     "item": "DG health Children's Ibuprofen Liquid Dye-Free Berry or Grape 4 oz. or Rexall Children's Ibuprofen Dye-Free Berry\u2026",
     "last_price": 0.125,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 0.125,
     "meta": {
       "brand": null,
@@ -3902,7 +3964,7 @@
   "dollar general|dg health cold & flu relief day time or night time": {
     "item": "DG health Cold & Flu Relief Day Time or Night Time",
     "last_price": 0.25,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 0.25,
     "meta": {
       "brand": null,
@@ -3920,7 +3982,7 @@
   "dollar general|dg health cold & flu relief liquids": {
     "item": "DG health Cold & Flu Relief Liquids",
     "last_price": 0.5,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 0.5,
     "meta": {
       "brand": null,
@@ -3938,7 +4000,7 @@
   "dollar general|dg health mucus relief or mucus dm 600-1200 mg": {
     "item": "DG health Mucus Relief or Mucus DM 600-1200 mg",
     "last_price": 0.5,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 0.5,
     "meta": {
       "brand": null,
@@ -4028,7 +4090,7 @@
   "dollar general|dinty moore chicken & dumplings or beef stew 20 oz. or hormel corned beef or roast beef hash 14 oz": {
     "item": "Dinty Moore Chicken & Dumplings or Beef Stew 20 oz. or Hormel Corned Beef or Roast Beef Hash 14 oz",
     "last_price": 0.3571,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 0.3571,
     "meta": {
       "category": "meat",
@@ -4041,10 +4103,11 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular",
         "loss-leader"
       ],
-      "title": "Dinty Moore Chicken & Dumplings or Beef Stew 20 oz. or Hormel Corned Beef or Roast Beef Hash 14 oz",
+      "title": "[ATL] Dinty Moore Chicken & Dumplings or Beef Stew 20 oz. or Hormel Corned Beef or Roast Beef Hash 14 oz",
       "unit_price": 0.3571,
       "url": "https://www.dollargeneral.com/product-search.html?q=Dinty+Moore+Chicken+%26+Dumplings+or+Beef+Stew+20+oz.+or+Hormel+Corned"
     },
@@ -4073,7 +4136,7 @@
   "dollar general|eckrich smoked sausage rope": {
     "item": "Eckrich Smoked Sausage Rope",
     "last_price": 3.75,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 3.75,
     "meta": {
       "category": "meat",
@@ -4086,10 +4149,11 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular",
         "loss-leader"
       ],
-      "title": "Eckrich Smoked Sausage Rope",
+      "title": "[ATL] Eckrich Smoked Sausage Rope",
       "unit_price": 3.75,
       "url": "https://www.dollargeneral.com/product-search.html?q=Eckrich+Smoked+Sausage+Rope"
     },
@@ -4118,7 +4182,7 @@
   "dollar general|farm rich mozzarella cheese sticks, buffalo popcorn chicken, pizza crunchers or cheese curds 8-10 oz": {
     "item": "Farm Rich Mozzarella Cheese Sticks, Buffalo Popcorn Chicken, Pizza Crunchers or Cheese Curds 8-10 oz",
     "last_price": 0.495,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 0.495,
     "meta": {
       "category": "meat",
@@ -4131,10 +4195,11 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular",
         "loss-leader"
       ],
-      "title": "Farm Rich Mozzarella Cheese Sticks, Buffalo Popcorn Chicken, Pizza Crunchers or Cheese Curds 8-10 oz",
+      "title": "[ATL] Farm Rich Mozzarella Cheese Sticks, Buffalo Popcorn Chicken, Pizza Crunchers or Cheese Curds 8-10 oz",
       "unit_price": 0.495,
       "url": "https://www.dollargeneral.com/product-search.html?q=Farm+Rich+Mozzarella+Cheese+Sticks%2C+Buffalo+Popcorn+Chicken%2C+Pizza"
     },
@@ -4163,7 +4228,7 @@
   "dollar general|heartland farms dog food tender & crunchy or beef & chicken high protein 12 lb. or steak & vegetable or t-bone &\u2026": {
     "item": "Heartland Farms Dog Food Tender & Crunchy or Beef & Chicken High Protein 12 lb. or Steak & Vegetable or T-Bone &\u2026",
     "last_price": 0.8542,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 0.8542,
     "meta": {
       "category": "dairy_produce",
@@ -4176,11 +4241,12 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular",
         "loss-leader",
         "per-lb"
       ],
-      "title": "Heartland Farms Dog Food Tender & Crunchy or Beef & Chicken High Protein 12 lb. or Steak & Vegetable or T-Bone &\u2026",
+      "title": "[ATL] Heartland Farms Dog Food Tender & Crunchy or Beef & Chicken High Protein 12 lb. or Steak & Vegetable or T-Bone &\u2026",
       "unit_price": 0.8542,
       "url": "https://www.dollargeneral.com/product-search.html?q=Heartland+Farms+Dog+Food+Tender+%26+Crunchy+or+Beef+%26+Chicken+High"
     },
@@ -4191,7 +4257,7 @@
   "dollar general|heartland farms dog treats medium assorted biscuit 60 oz., sweet potato & chicken wraps 7.5 oz., wavy bacon\u2026": {
     "item": "Heartland Farms Dog Treats Medium Assorted Biscuit 60 oz., Sweet Potato & Chicken Wraps 7.5 oz., Wavy Bacon\u2026",
     "last_price": 0.66,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 0.66,
     "meta": {
       "category": "pantry",
@@ -4204,10 +4270,11 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular",
         "loss-leader"
       ],
-      "title": "Heartland Farms Dog Treats Medium Assorted Biscuit 60 oz., Sweet Potato & Chicken Wraps 7.5 oz., Wavy Bacon\u2026",
+      "title": "[ATL] Heartland Farms Dog Treats Medium Assorted Biscuit 60 oz., Sweet Potato & Chicken Wraps 7.5 oz., Wavy Bacon\u2026",
       "unit_price": 0.66,
       "url": "https://www.dollargeneral.com/product-search.html?q=Heartland+Farms+Dog+Treats+Medium+Assorted+Biscuit+60+oz.%2C+Sweet"
     },
@@ -4254,7 +4321,7 @@
   "dollar general|knorr pasta or rice sides 4.3-5.8 oz": {
     "item": "Knorr Pasta or Rice Sides 4.3-5.8 oz",
     "last_price": 2.7586,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 2.7586,
     "meta": {
       "category": "pantry",
@@ -4267,11 +4334,12 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular",
         "loss-leader",
         "per-lb"
       ],
-      "title": "Knorr Pasta or Rice Sides 4.3-5.8 oz",
+      "title": "[ATL] Knorr Pasta or Rice Sides 4.3-5.8 oz",
       "unit_price": 2.7586,
       "url": "https://www.dollargeneral.com/product-search.html?q=Knorr+Pasta+or+Rice+Sides+4.3-5.8+oz"
     },
@@ -4282,7 +4350,7 @@
   "dollar general|knorr rice or pasta cups": {
     "item": "Knorr Rice or Pasta Cups",
     "last_price": 1.25,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 1.25,
     "meta": {
       "category": "pantry",
@@ -4295,10 +4363,11 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular",
         "loss-leader"
       ],
-      "title": "Knorr Rice or Pasta Cups",
+      "title": "[ATL] Knorr Rice or Pasta Cups",
       "unit_price": 1.25,
       "url": "https://www.dollargeneral.com/product-search.html?q=Knorr+Rice+or+Pasta+Cups"
     },
@@ -4345,7 +4414,7 @@
   "dollar general|l'oreal shampoo or conditioner 12.6-26.5 oz": {
     "item": "L'oreal Shampoo or Conditioner 12.6-26.5 oz",
     "last_price": 1.8113,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 1.8113,
     "meta": {
       "category": "pantry",
@@ -4358,11 +4427,12 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular",
         "loss-leader",
         "per-lb"
       ],
-      "title": "L'oreal Shampoo or Conditioner 12.6-26.5 oz",
+      "title": "[ATL] L'oreal Shampoo or Conditioner 12.6-26.5 oz",
       "unit_price": 1.8113,
       "url": "https://www.dollargeneral.com/product-search.html?q=L%27oreal+Shampoo+or+Conditioner+12.6-26.5+oz"
     },
@@ -4391,7 +4461,7 @@
   "dollar general|nilla vanilla wafers 11 oz. or honey maid graham crackers original 14.4 oz. or fresh stacks 12.2 oz": {
     "item": "NILLA Vanilla Wafers 11 oz. or HONEY MAID Graham Crackers Original 14.4 oz. or Fresh Stacks 12.2 oz",
     "last_price": 0.6967,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 0.6967,
     "meta": {
       "category": "pantry",
@@ -4404,10 +4474,11 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular",
         "loss-leader"
       ],
-      "title": "NILLA Vanilla Wafers 11 oz. or HONEY MAID Graham Crackers Original 14.4 oz. or Fresh Stacks 12.2 oz",
+      "title": "[ATL] NILLA Vanilla Wafers 11 oz. or HONEY MAID Graham Crackers Original 14.4 oz. or Fresh Stacks 12.2 oz",
       "unit_price": 0.6967,
       "url": "https://www.dollargeneral.com/product-search.html?q=NILLA+Vanilla+Wafers+11+oz.+or+HONEY+MAID+Graham+Crackers+Original"
     },
@@ -4436,7 +4507,7 @@
   "dollar general|planters dry roasted peanuts 16 oz": {
     "item": "Planters Dry Roasted Peanuts 16 oz",
     "last_price": 3.0,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 3.0,
     "meta": {
       "category": "pantry",
@@ -4449,11 +4520,12 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular",
         "loss-leader",
         "per-lb"
       ],
-      "title": "Planters Dry Roasted Peanuts 16 oz",
+      "title": "[ATL] Planters Dry Roasted Peanuts 16 oz",
       "unit_price": 3.0,
       "url": "https://www.dollargeneral.com/product-search.html?q=Planters+Dry+Roasted+Peanuts+16+oz"
     },
@@ -4482,7 +4554,7 @@
   "dollar general|swanson chicken or beef broth 32 oz": {
     "item": "Swanson Chicken or Beef Broth 32 oz",
     "last_price": 2.0,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 2.0,
     "meta": {
       "category": "pantry",
@@ -4495,11 +4567,12 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular",
         "loss-leader",
         "per-lb"
       ],
-      "title": "Swanson Chicken or Beef Broth 32 oz",
+      "title": "[ATL] Swanson Chicken or Beef Broth 32 oz",
       "unit_price": 2.0,
       "url": "https://www.dollargeneral.com/product-search.html?q=Swanson+Chicken+or+Beef+Broth+32+oz"
     },
@@ -4528,7 +4601,7 @@
   "dollar general|swiffer wejet or powermop liquid refill": {
     "item": "Swiffer WeJet or PowerMop Liquid Refill",
     "last_price": 0.25,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 0.25,
     "meta": {
       "brand": null,
@@ -4564,7 +4637,7 @@
   "dollar general|tide simply liquid laundry detergent 22-138 load/30-173 oz": {
     "item": "Tide Simply Liquid Laundry Detergent 22-138 Load/30-173 oz",
     "last_price": 0.0694,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 0.0694,
     "meta": {
       "category": "pantry",
@@ -4577,10 +4650,11 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular",
         "per-lb"
       ],
-      "title": "Tide Simply Liquid Laundry Detergent 22-138 Load/30-173 oz",
+      "title": "[ATL] Tide Simply Liquid Laundry Detergent 22-138 Load/30-173 oz",
       "unit_price": 0.0694,
       "url": "https://www.dollargeneral.com/product-search.html?q=Tide+Simply+Liquid+Laundry+Detergent+22-138+Load%2F30-173+oz"
     },
@@ -4609,7 +4683,7 @@
   "dollar general|true living dish liquid ultra 18 oz. or quick squeeze 14.7 oz. or diamond 16.2 oz": {
     "item": "True Living Dish Liquid Ultra 18 oz. or Quick Squeeze 14.7 oz. or Diamond 16.2 oz",
     "last_price": 0.2469,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 0.2469,
     "meta": {
       "category": "pantry",
@@ -4622,10 +4696,11 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular",
         "per-lb"
       ],
-      "title": "True Living Dish Liquid Ultra 18 oz. or Quick Squeeze 14.7 oz. or Diamond 16.2 oz",
+      "title": "[ATL] True Living Dish Liquid Ultra 18 oz. or Quick Squeeze 14.7 oz. or Diamond 16.2 oz",
       "unit_price": 0.2469,
       "url": "https://www.dollargeneral.com/product-search.html?q=True+Living+Dish+Liquid+Ultra+18+oz.+or+Quick+Squeeze+14.7+oz.+or"
     },
@@ -4636,7 +4711,7 @@
   "dollar general|true living plastic wrap 200 sq. ft., true living parchment paper 30 sq. ft": {
     "item": "True Living Plastic Wrap 200 sq. ft., True Living Parchment Paper 30 Sq. ft",
     "last_price": 0.5,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 0.5,
     "meta": {
       "brand": null,
@@ -4708,7 +4783,7 @@
   "greer's cashsaver|baker farms turnip or collard greens": {
     "item": "Baker Farms Turnip Or Collard Greens",
     "last_price": 3.5,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 3.5,
     "meta": {
       "brand": null,
@@ -4726,7 +4801,7 @@
   "greer's cashsaver|boneless bottom round or rump roast": {
     "item": "Boneless Bottom Round Or Rump Roast",
     "last_price": 5.36,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 5.36,
     "meta": {
       "category": "meat",
@@ -4754,7 +4829,7 @@
   "greer's cashsaver|boneless center cut pork chops": {
     "item": "Boneless Center Cut Pork Chops",
     "last_price": 2.72,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 2.72,
     "meta": {
       "category": "meat",
@@ -4782,7 +4857,7 @@
   "greer's cashsaver|boneless rib eye steaks": {
     "item": "Boneless Rib Eye Steaks",
     "last_price": 12.64,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 12.64,
     "meta": {
       "category": "meat",
@@ -4810,7 +4885,7 @@
   "greer's cashsaver|boneless ribeye steaks": {
     "item": "Boneless Ribeye Steaks",
     "last_price": 10.82,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 10.82,
     "meta": {
       "category": "meat",
@@ -4838,7 +4913,7 @@
   "greer's cashsaver|coffee-mate creamer": {
     "item": "Coffee-Mate Creamer",
     "last_price": 3.49,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 3.49,
     "meta": {
       "brand": null,
@@ -4856,7 +4931,7 @@
   "greer's cashsaver|dole american or italian blend salad mix": {
     "item": "Dole American Or Italian Blend Salad Mix",
     "last_price": 2.29,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 2.29,
     "meta": {
       "brand": null,
@@ -4874,7 +4949,7 @@
   "greer's cashsaver|green cabbage": {
     "item": "Green Cabbage",
     "last_price": 0.78,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 0.78,
     "meta": {
       "brand": null,
@@ -4892,7 +4967,7 @@
   "greer's cashsaver|hormel black label premium hickory smoked bacon": {
     "item": "Hormel Black Label Premium Hickory Smoked Bacon",
     "last_price": 4.36,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 4.36,
     "meta": {
       "category": "meat",
@@ -4920,7 +4995,7 @@
   "greer's cashsaver|hormel premium hickory smoked spiral sliced half ham": {
     "item": "Hormel Premium Hickory Smoked Spiral Sliced Half Ham",
     "last_price": 2.63,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 2.63,
     "meta": {
       "category": "meat",
@@ -4948,7 +5023,7 @@
   "greer's cashsaver|jennie-o redi basted turkey breast": {
     "item": "Jennie-O Redi Basted Turkey Breast",
     "last_price": 2.45,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 2.45,
     "meta": {
       "brand": null,
@@ -4966,7 +5041,7 @@
   "greer's cashsaver|keebler club crackers": {
     "item": "Keebler Club Crackers",
     "last_price": 2.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 2.99,
     "meta": {
       "brand": null,
@@ -4984,7 +5059,7 @@
   "greer's cashsaver|kraft salad dressings": {
     "item": "Kraft Salad Dressings",
     "last_price": 2.49,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 2.49,
     "meta": {
       "brand": null,
@@ -5002,7 +5077,7 @@
   "greer's cashsaver|land o lakes butter quarters": {
     "item": "Land O Lakes Butter Quarters",
     "last_price": 2.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 2.99,
     "meta": {
       "category": "dairy_produce",
@@ -5030,7 +5105,7 @@
   "greer's cashsaver|lean baby back pork ribs": {
     "item": "Lean Baby Back Pork Ribs",
     "last_price": 3.63,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 3.63,
     "meta": {
       "category": "meat",
@@ -5058,7 +5133,7 @@
   "greer's cashsaver|meaty pork spareribs": {
     "item": "Meaty Pork Spareribs",
     "last_price": 18.38,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 18.38,
     "meta": {
       "category": "meat",
@@ -5086,7 +5161,7 @@
   "greer's cashsaver|nature's best argentine red shrimp": {
     "item": "Nature's Best Argentine Red Shrimp",
     "last_price": 14.46,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 14.46,
     "meta": {
       "category": "meat",
@@ -5114,7 +5189,7 @@
   "greer's cashsaver|sanderson farm grade a all natural fresh tray pack": {
     "item": "Sanderson Farm Grade A All Natural Fresh Tray Pack",
     "last_price": 3.36,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 3.36,
     "meta": {
       "brand": null,
@@ -5132,7 +5207,7 @@
   "greer's cashsaver|stove top stuffing": {
     "item": "Stove Top Stuffing",
     "last_price": 3.0,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 3.0,
     "meta": {
       "brand": null,
@@ -5150,7 +5225,7 @@
   "greer's cashsaver|sugardale supertrim hickory smoked half butt ham, sugardale supertrim hickory smoked half shank ham": {
     "item": "Sugardale Supertrim Hickory Smoked Half Butt Ham, Sugardale Supertrim Hickory Smoked Half Shank Ham",
     "last_price": 2.36,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 2.36,
     "meta": {
       "category": "meat",
@@ -5178,7 +5253,7 @@
   "greer's cashsaver|swanson chicken broth": {
     "item": "Swanson Chicken Broth",
     "last_price": 2.29,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 2.29,
     "meta": {
       "category": "pantry",
@@ -5206,7 +5281,7 @@
   "greer's cashsaver|sweet potatoes": {
     "item": "Sweet Potatoes",
     "last_price": 0.88,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 0.88,
     "meta": {
       "brand": null,
@@ -5224,7 +5299,7 @@
   "greer's cashsaver|taylor farms veggie tray with bacon ranch dip": {
     "item": "Taylor Farms Veggie Tray With Bacon Ranch Dip",
     "last_price": 11.49,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 11.49,
     "meta": {
       "category": "meat",
@@ -5252,7 +5327,7 @@
   "greer's cashsaver|velveeta shells & cheese dinner": {
     "item": "Velveeta Shells & Cheese Dinner",
     "last_price": 2.49,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 2.49,
     "meta": {
       "brand": null,
@@ -5270,7 +5345,7 @@
   "greer's cashsaver|whole boneless pork loins": {
     "item": "Whole Boneless Pork Loins",
     "last_price": 2.27,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 2.27,
     "meta": {
       "brand": null,
@@ -5288,7 +5363,7 @@
   "home depot|blink mini 2k+ (newest model)-plug-in security camera-2k video resolution, enhanced audio, motion detection-(white)": {
     "item": "Blink Mini 2K+ (Newest Model)-Plug-In Security Camera-2K Video Resolution, Enhanced Audio, Motion Detection-(White)",
     "last_price": 15.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 15.99,
     "meta": {
       "category": "other",
@@ -5342,7 +5417,7 @@
   "home depot|ecosmart 60-watt equivalent smart a19 e26 base color changing cec led light bulb with voice control (4-bulb)\u2026": {
     "item": "EcoSmart 60-Watt Equivalent Smart A19 E26 Base Color Changing CEC LED Light Bulb with Voice Control (4-Bulb)\u2026",
     "last_price": 19.98,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 19.98,
     "meta": {
       "category": "household",
@@ -5355,9 +5430,10 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular"
       ],
-      "title": "EcoSmart 60-Watt Equivalent Smart A19 E26 Base Color Changing CEC LED Light Bulb with Voice Control (4-Bulb)\u2026",
+      "title": "[ATL] EcoSmart 60-Watt Equivalent Smart A19 E26 Base Color Changing CEC LED Light Bulb with Voice Control (4-Bulb)\u2026",
       "unit_price": null,
       "url": "https://www.homedepot.com/s/EcoSmart%2060-Watt%20Equivalent%20Smart%20A19%20E26%20Base%20Color%20Changing%20CEC%20LED"
     },
@@ -5368,7 +5444,7 @@
   "home depot|hdx 2.5 qt. tough storage bin tote in black with red lid": {
     "item": "HDX 2.5 qt. Tough Storage Bin Tote in Black with Red Lid",
     "last_price": 2.48,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 2.48,
     "meta": {
       "category": "household",
@@ -5395,7 +5471,7 @@
   "home depot|hdx 27 gal. tough storage bin tote in black and red": {
     "item": "HDX 27 Gal. Tough Storage Bin Tote in Black and Red",
     "last_price": 8.98,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 8.98,
     "meta": {
       "category": "household",
@@ -5422,7 +5498,7 @@
   "home depot|hdx 6.5 qt. mini storage bin tote in black with red lid": {
     "item": "HDX 6.5 qt. Mini Storage Bin Tote in Black with Red Lid",
     "last_price": 3.48,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 3.48,
     "meta": {
       "category": "household",
@@ -5449,7 +5525,7 @@
   "home depot|husky 1/4 in., 3/8 in., 1/2 in. drive accessory set (19-piece)": {
     "item": "Husky 1/4 in., 3/8 in., 1/2 in. Drive Accessory Set (19-Piece)",
     "last_price": 24.97,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 24.97,
     "meta": {
       "category": "tools",
@@ -5476,7 +5552,7 @@
   "home depot|husky 12 in. 4-pocket red tool bag with zippered top": {
     "item": "Husky 12 in. 4-Pocket Red Tool Bag with Zippered Top",
     "last_price": 9.98,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 9.98,
     "meta": {
       "category": "tools",
@@ -5503,7 +5579,7 @@
   "home depot|husky 24-piece sae/metric 3/8 in. drive ratchet and socket set with case": {
     "item": "Husky 24-Piece SAE/Metric 3/8 in. Drive Ratchet and Socket Set with Case",
     "last_price": 2.67,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 2.67,
     "meta": {
       "category": "tools",
@@ -5530,7 +5606,7 @@
   "home depot|husky 46-piece 1/4 in. and 3/8 in. drive stubby ratchet and socket set": {
     "item": "Husky 46-Piece 1/4 in. and 3/8 in. Drive Stubby Ratchet and Socket Set",
     "last_price": 19.97,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 19.97,
     "meta": {
       "category": "tools",
@@ -5557,7 +5633,7 @@
   "home depot|husky sae/metric long arm hex key set (26-piece)": {
     "item": "Husky SAE/Metric Long Arm Hex Key Set (26-Piece)",
     "last_price": 9.97,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 9.97,
     "meta": {
       "category": "tools",
@@ -5611,7 +5687,7 @@
   "home depot|one+ 18v cordless vortex telescoping power scrubber (tool only) $79": {
     "item": "ONE+ 18V Cordless VORTEX Telescoping Power Scrubber (Tool Only) $79",
     "last_price": 79.0,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 79.0,
     "meta": {
       "category": "tools",
@@ -5638,7 +5714,7 @@
   "home depot|ryobi impact rated bit holder set (3-piece)": {
     "item": "RYOBI Impact Rated Bit Holder Set (3-Piece)",
     "last_price": 4.97,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 4.97,
     "meta": {
       "category": "tools",
@@ -5665,7 +5741,7 @@
   "home depot|ryobi one+ 18v cordless high pressure inflator (tool only)": {
     "item": "RYOBI ONE+ 18V Cordless High Pressure Inflator (Tool Only)",
     "last_price": 24.97,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 24.97,
     "meta": {
       "category": "tools",
@@ -5692,7 +5768,7 @@
   "home depot|siemens boltshield whole house surge protection device model # qspd2a065p home depot clearance": {
     "item": "Siemens BoltShield Whole House Surge Protection Device Model # QSPD2A065P Home Depot Clearance",
     "last_price": 50.0,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 50.0,
     "meta": {
       "category": "other",
@@ -5721,7 +5797,7 @@
   "home depot|ymmv - moen doherty single handle pull-down sprayer kitchen faucet stainless - $44.75": {
     "item": "YMMV - Moen Doherty Single Handle Pull-Down Sprayer Kitchen Faucet Stainless - $44.75",
     "last_price": 44.75,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 44.75,
     "meta": {
       "category": "household",
@@ -5749,7 +5825,7 @@
   "jcpenney|jcpenney beauty best of beauty holiday box ($225 value)": {
     "item": "JCPenney Beauty Best Of Beauty Holiday Box ($225 Value)",
     "last_price": 38.0,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 38.0,
     "meta": {
       "category": "other",
@@ -5776,7 +5852,7 @@
   "jcpenney|too faced kissing jelly lip oil gloss collection (value $88)": {
     "item": "Too Faced Kissing Jelly Lip Oil Gloss Collection (Value $88)",
     "last_price": 25.0,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 25.0,
     "meta": {
       "category": "other",
@@ -5803,7 +5879,7 @@
   "lowe's|110-piece tough grip screwdriver bit set": {
     "item": "110-Piece TOUGH GRIP Screwdriver Bit Set",
     "last_price": 29.98,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 29.98,
     "meta": {
       "category": "tools",
@@ -5830,7 +5906,7 @@
   "lowe's|25' 16/3 orange outdoor extension cord": {
     "item": "25' 16/3 Orange Outdoor Extension Cord",
     "last_price": 0.19,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 0.19,
     "meta": {
       "category": "dairy_produce",
@@ -5857,7 +5933,7 @@
   "lowe's|4v usb max multi-cutter": {
     "item": "4V USB MAX Multi-cutter",
     "last_price": 29.98,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 29.98,
     "meta": {
       "category": "other",
@@ -5884,7 +5960,7 @@
   "lowe's|4v usb max pivoting screwdriver": {
     "item": "4V USB MAX Pivoting Screwdriver",
     "last_price": 29.98,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 29.98,
     "meta": {
       "category": "tools",
@@ -5911,7 +5987,7 @@
   "lowe's|9-pack microfiber cloth": {
     "item": "9-Pack Microfiber Cloth",
     "last_price": 4.0,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 4.0,
     "meta": {
       "category": "household",
@@ -5938,7 +6014,7 @@
   "lowe's|blue 6-in-1 screwdriver": {
     "item": "Blue 6-in-1 Screwdriver",
     "last_price": 4.98,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 4.98,
     "meta": {
       "category": "tools",
@@ -5965,7 +6041,7 @@
   "lowe's|blue compact lockback utility knife": {
     "item": "Blue Compact Lockback Utility Knife",
     "last_price": 4.98,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 4.98,
     "meta": {
       "category": "other",
@@ -5992,7 +6068,7 @@
   "lowe's|core flat ultra white interior paint + primer": {
     "item": "Core Flat Ultra White Interior Paint + Primer",
     "last_price": 24.98,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 24.98,
     "meta": {
       "category": "household",
@@ -6019,7 +6095,7 @@
   "lowe's|dewalt 16-piece bi-metal reciprocating saw blade set": {
     "item": "DEWALT 16-Piece Bi-Metal Reciprocating Saw Blade Set",
     "last_price": 19.98,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 19.98,
     "meta": {
       "category": "tools",
@@ -6032,9 +6108,10 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular"
       ],
-      "title": "DEWALT 16-Piece Bi-Metal Reciprocating Saw Blade Set",
+      "title": "[ATL] DEWALT 16-Piece Bi-Metal Reciprocating Saw Blade Set",
       "unit_price": null,
       "url": "https://www.lowes.com/search?searchTerm=DEWALT+16-Piece+Bi-Metal+Reciprocating+Saw+Blade+Set"
     },
@@ -6072,7 +6149,7 @@
   "lowe's|kobalt black 13-oz fiberglass hammer": {
     "item": "Kobalt Black 13-oz Fiberglass Hammer",
     "last_price": 4.98,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 4.98,
     "meta": {
       "category": "tools",
@@ -6085,10 +6162,11 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular",
         "loss-leader"
       ],
-      "title": "Kobalt Black 13-oz Fiberglass Hammer",
+      "title": "[ATL] Kobalt Black 13-oz Fiberglass Hammer",
       "unit_price": null,
       "url": "https://www.lowes.com/search?searchTerm=Kobalt+Black+13-oz+Fiberglass+Hammer"
     },
@@ -6127,7 +6205,7 @@
   "lowe's|lowe's essentials aa alkaline batteries": {
     "item": "Lowe's Essentials AA Alkaline Batteries",
     "last_price": 3.5,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 3.5,
     "meta": {
       "category": "household",
@@ -6140,9 +6218,10 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular"
       ],
-      "title": "Lowe's Essentials AA Alkaline Batteries",
+      "title": "[ATL] Lowe's Essentials AA Alkaline Batteries",
       "unit_price": null,
       "url": "https://www.lowes.com/search?searchTerm=Lowe%27s+Essentials+AA+Alkaline+Batteries"
     },
@@ -6180,7 +6259,7 @@
   "lowe's|myq smart garage door video keypad lowes b&m $29.98 ymmv": {
     "item": "myQ Smart Garage Door Video Keypad Lowes B&M $29.98 YMMV",
     "last_price": 29.98,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 29.98,
     "meta": {
       "category": "other",
@@ -6209,7 +6288,7 @@
   "lowe's|original he 125-fl oz 100-load liquid laundry detergent": {
     "item": "Original HE 125-fl oz 100-Load Liquid Laundry Detergent",
     "last_price": 18.0,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 18.0,
     "meta": {
       "category": "household",
@@ -6236,7 +6315,7 @@
   "michaels|11\" standard latex balloons": {
     "item": "11\" Standard Latex Balloons",
     "last_price": 15.0,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 15.0,
     "meta": {
       "category": "other",
@@ -6263,7 +6342,7 @@
   "michaels|6 ft. pre-lit windham spruce tree": {
     "item": "6 ft. Pre-Lit Windham Spruce Tree",
     "last_price": 89.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 89.99,
     "meta": {
       "category": "other",
@@ -6291,7 +6370,7 @@
   "michaels|6 pk. chargers by celebrate it": {
     "item": "6 pk. Chargers by Celebrate It",
     "last_price": 7.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 7.99,
     "meta": {
       "category": "other",
@@ -6304,9 +6383,10 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular"
       ],
-      "title": "6 pk. Chargers by Celebrate It",
+      "title": "[ATL] 6 pk. Chargers by Celebrate It",
       "unit_price": null,
       "url": "https://www.michaels.com/search?q=6+pk.+Chargers+by+Celebrate+It"
     },
@@ -6344,7 +6424,7 @@
   "michaels|7.5 ft. pre-lit sugar plum pine tree": {
     "item": "7.5 ft. Pre-Lit Sugar Plum Pine Tree",
     "last_price": 299.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 299.99,
     "meta": {
       "category": "other",
@@ -6372,7 +6452,7 @@
   "michaels|creatology 101 pc. art set": {
     "item": "Creatology 101 pc. Art Set",
     "last_price": 2.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 2.99,
     "meta": {
       "category": "other",
@@ -6385,9 +6465,10 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular"
       ],
-      "title": "Creatology 101 pc. Art Set",
+      "title": "[ATL] Creatology 101 pc. Art Set",
       "unit_price": null,
       "url": "https://www.michaels.com/search?q=Creatology+101+pc.+Art+Set"
     },
@@ -6398,7 +6479,7 @@
   "michaels|creatology crafted by me art gifts": {
     "item": "Creatology Crafted by Me Art Gifts",
     "last_price": 1.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 1.99,
     "meta": {
       "category": "other",
@@ -6411,9 +6492,10 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular"
       ],
-      "title": "Creatology Crafted by Me Art Gifts",
+      "title": "[ATL] Creatology Crafted by Me Art Gifts",
       "unit_price": null,
       "url": "https://www.michaels.com/search?q=Creatology+Crafted+by+Me+Art+Gifts"
     },
@@ -6478,7 +6560,7 @@
   "michaels|gildan adult long-sleeve t-shirts": {
     "item": "Gildan Adult Long-Sleeve T-Shirts",
     "last_price": 8.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 8.99,
     "meta": {
       "category": "other",
@@ -6491,9 +6573,10 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular"
       ],
-      "title": "Gildan Adult Long-Sleeve T-Shirts",
+      "title": "[ATL] Gildan Adult Long-Sleeve T-Shirts",
       "unit_price": null,
       "url": "https://www.michaels.com/search?q=Gildan+Adult+Long-Sleeve+T-Shirts"
     },
@@ -6504,7 +6587,7 @@
   "michaels|gildan crew neck short-sleeve t-shirts": {
     "item": "Gildan Crew Neck Short-Sleeve T-Shirts",
     "last_price": 3.29,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 3.29,
     "meta": {
       "category": "other",
@@ -6517,9 +6600,10 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular"
       ],
-      "title": "Gildan Crew Neck Short-Sleeve T-Shirts",
+      "title": "[ATL] Gildan Crew Neck Short-Sleeve T-Shirts",
       "unit_price": null,
       "url": "https://www.michaels.com/search?q=Gildan+Crew+Neck+Short-Sleeve+T-Shirts"
     },
@@ -6584,7 +6668,7 @@
   "michaels|make market crewneck sweatshirts": {
     "item": "Make Market Crewneck Sweatshirts",
     "last_price": 14.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 14.99,
     "meta": {
       "category": "other",
@@ -6597,9 +6681,10 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular"
       ],
-      "title": "Make Market Crewneck Sweatshirts",
+      "title": "[ATL] Make Market Crewneck Sweatshirts",
       "unit_price": null,
       "url": "https://www.michaels.com/search?q=Make+Market+Crewneck+Sweatshirts"
     },
@@ -6637,7 +6722,7 @@
   "michaels|melt craft candy coating": {
     "item": "Melt Craft Candy Coating",
     "last_price": 5.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 5.99,
     "meta": {
       "category": "other",
@@ -6650,9 +6735,10 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular"
       ],
-      "title": "Melt Craft Candy Coating",
+      "title": "[ATL] Melt Craft Candy Coating",
       "unit_price": null,
       "url": "https://www.michaels.com/search?q=Melt+Craft+Candy+Coating"
     },
@@ -6663,7 +6749,7 @@
   "michaels|melt craft candy wafers": {
     "item": "Melt Craft Candy Wafers",
     "last_price": 3.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 3.99,
     "meta": {
       "category": "other",
@@ -6676,9 +6762,10 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular"
       ],
-      "title": "Melt Craft Candy Wafers",
+      "title": "[ATL] Melt Craft Candy Wafers",
       "unit_price": null,
       "url": "https://www.michaels.com/search?q=Melt+Craft+Candy+Wafers"
     },
@@ -6743,7 +6830,7 @@
   "michaels|standard foil balloons": {
     "item": "Standard Foil Balloons",
     "last_price": 10.0,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 10.0,
     "meta": {
       "category": "other",
@@ -6767,10 +6854,96 @@
     "store": "Michaels",
     "unit": "ea"
   },
+  "neco's family market|marshmallows 25 smoked ham rolls": {
+    "item": "Marshmallows 25 Smoked Ham Rolls",
+    "last_price": 4.99,
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
+    "lowest_price": 4.99,
+    "meta": {
+      "category": "meat",
+      "coupon_code": null,
+      "discount_pct": null,
+      "expires_at": null,
+      "is_big_deal": true,
+      "is_deal": true,
+      "is_watchlist": true,
+      "regular_price": null,
+      "score": 15,
+      "tags": [
+        "circular",
+        "front-page",
+        "loss-leader",
+        "per-lb"
+      ],
+      "title": "Marshmallows 25 Smoked Ham Rolls",
+      "unit_price": 4.99,
+      "url": "https://necosfamilymarket.com/wp-content/uploads/2026/12/necosnewweeklyad.pdf"
+    },
+    "source": "flyer",
+    "store": "Neco's Family Market",
+    "unit": "lb"
+  },
+  "neco's family market|stock os ack zon. con butter large eggs": {
+    "item": "Stock OS ack zon. con Butter Large Eggs",
+    "last_price": 4.99,
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
+    "lowest_price": 4.99,
+    "meta": {
+      "category": "dairy_produce",
+      "coupon_code": null,
+      "discount_pct": null,
+      "expires_at": null,
+      "is_big_deal": true,
+      "is_deal": true,
+      "is_watchlist": true,
+      "regular_price": null,
+      "score": 15,
+      "tags": [
+        "circular",
+        "front-page",
+        "loss-leader"
+      ],
+      "title": "Stock OS ack zon. con Butter Large Eggs",
+      "unit_price": 4.99,
+      "url": "https://necosfamilymarket.com/wp-content/uploads/2026/12/necosnewweeklyad.pdf"
+    },
+    "source": "flyer",
+    "store": "Neco's Family Market",
+    "unit": "ea"
+  },
+  "neco's family market|we roast ham drumsticks beef": {
+    "item": "we Roast Ham Drumsticks Beef",
+    "last_price": 4.39,
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
+    "lowest_price": 4.39,
+    "meta": {
+      "category": "meat",
+      "coupon_code": null,
+      "discount_pct": null,
+      "expires_at": null,
+      "is_big_deal": true,
+      "is_deal": true,
+      "is_watchlist": true,
+      "regular_price": null,
+      "score": 15,
+      "tags": [
+        "circular",
+        "front-page",
+        "loss-leader",
+        "per-lb"
+      ],
+      "title": "we Roast Ham Drumsticks Beef",
+      "unit_price": 4.39,
+      "url": "https://necosfamilymarket.com/wp-content/uploads/2026/12/necosnewweeklyad.pdf"
+    },
+    "source": "flyer",
+    "store": "Neco's Family Market",
+    "unit": "lb"
+  },
   "office depot / officemax|ativa hdmi cable, 6', black": {
     "item": "Ativa HDMI Cable, 6', Black",
     "last_price": 8.5,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 8.5,
     "meta": {
       "category": "other",
@@ -6783,9 +6956,10 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular"
       ],
-      "title": "Ativa HDMI Cable, 6', Black",
+      "title": "[ATL] Ativa HDMI Cable, 6', Black",
       "unit_price": null,
       "url": "https://www.officedepot.com/catalog/search.do?Ntt=Ativa+HDMI+Cable%2C+6%27%2C+Black"
     },
@@ -6823,7 +6997,7 @@
   "office depot / officemax|bic round stic ballpoint pens, medium point, 1.0 mm, translucent barrel, blue ink, box of 60": {
     "item": "BIC Round Stic Ballpoint Pens, Medium Point, 1.0 mm, Translucent Barrel, Blue Ink, Box Of 60",
     "last_price": 6.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 6.99,
     "meta": {
       "category": "other",
@@ -6850,7 +7024,7 @@
   "office depot / officemax|cafe bustelo keurig caf bustelo single serve pods, espresso roast, classic, box of 24 pods, case of 4 boxes": {
     "item": "Cafe Bustelo Keurig Caf Bustelo Single Serve Pods, Espresso Roast, Classic, Box Of 24 Pods, Case Of 4 Boxes",
     "last_price": 42.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 42.99,
     "meta": {
       "category": "pantry",
@@ -6878,7 +7052,7 @@
   "office depot / officemax|cordinate 60083 6-outlet surge protector, 2.5', black": {
     "item": "Cordinate 60083 6-Outlet Surge Protector, 2.5', Black",
     "last_price": 8.5,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 8.5,
     "meta": {
       "category": "household",
@@ -6905,7 +7079,7 @@
   "office depot / officemax|dunkin' donuts single-serve coffee k-cup pods, original blend, medium roast, carton of 64 pods": {
     "item": "Dunkin' Donuts Single-Serve Coffee K-Cup Pods, Original Blend, Medium Roast, Carton Of 64 Pods",
     "last_price": 44.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 44.99,
     "meta": {
       "category": "pantry",
@@ -6918,10 +7092,11 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular",
         "loss-leader"
       ],
-      "title": "Dunkin' Donuts Single-Serve Coffee K-Cup Pods, Original Blend, Medium Roast, Carton Of 64 Pods",
+      "title": "[ATL] Dunkin' Donuts Single-Serve Coffee K-Cup Pods, Original Blend, Medium Roast, Carton Of 64 Pods",
       "unit_price": null,
       "url": "https://www.officedepot.com/catalog/search.do?Ntt=Dunkin%27+Donuts+Single-Serve+Coffee+K-Cup+Pods%2C+Original+Blend%2C+Medium"
     },
@@ -6960,7 +7135,7 @@
   "office depot / officemax|green mountain coffee roasters single-serve coffee k-cup pods, holiday blend, carton of 24": {
     "item": "Green Mountain Coffee Roasters Single-Serve Coffee K-Cup Pods, Holiday Blend, Carton Of 24",
     "last_price": 15.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 15.99,
     "meta": {
       "category": "pantry",
@@ -6973,10 +7148,11 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular",
         "loss-leader"
       ],
-      "title": "Green Mountain Coffee Roasters Single-Serve Coffee K-Cup Pods, Holiday Blend, Carton Of 24",
+      "title": "[ATL] Green Mountain Coffee Roasters Single-Serve Coffee K-Cup Pods, Holiday Blend, Carton Of 24",
       "unit_price": null,
       "url": "https://www.officedepot.com/catalog/search.do?Ntt=Green+Mountain+Coffee+Roasters+Single-Serve+Coffee+K-Cup+Pods%2C+Holiday"
     },
@@ -7015,7 +7191,7 @@
   "office depot / officemax|keurig black rifle coffee company k-cup pods, just black, medium roast, pack of 22 pods": {
     "item": "Keurig Black Rifle Coffee Company K-Cup Pods, Just Black, Medium Roast, Pack Of 22 Pods",
     "last_price": 15.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 15.99,
     "meta": {
       "category": "pantry",
@@ -7070,7 +7246,7 @@
   "office depot / officemax|martha stewart ryder mesh metal small desktop organizer with pen holder and drawer, 5\"h x 8-3/4\"w x 5-1/2\"d, gold": {
     "item": "Martha Stewart Ryder Mesh Metal Small Desktop Organizer With Pen Holder And Drawer, 5\"H x 8-3/4\"W x 5-1/2\"D, Gold",
     "last_price": 1.33,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 1.33,
     "meta": {
       "category": "other",
@@ -7097,7 +7273,7 @@
   "office depot / officemax|office depot brand monthly desk pad calendar, 21 3/4\" x 17\", white/black, january 2027 to december 2027": {
     "item": "Office Depot Brand Monthly Desk Pad Calendar, 21 3/4\" x 17\", White/Black, January 2027 to December 2027",
     "last_price": 1.33,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 1.33,
     "meta": {
       "category": "other",
@@ -7110,9 +7286,10 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular"
       ],
-      "title": "Office Depot Brand Monthly Desk Pad Calendar, 21 3/4\" x 17\", White/Black, January 2027 to December 2027",
+      "title": "[ATL] Office Depot Brand Monthly Desk Pad Calendar, 21 3/4\" x 17\", White/Black, January 2027 to December 2027",
       "unit_price": null,
       "url": "https://www.officedepot.com/catalog/search.do?Ntt=Office+Depot+Brand+Monthly+Desk+Pad+Calendar%2C+21+3%2F4%22+x+17%22"
     },
@@ -7150,7 +7327,7 @@
   "office depot / officemax|pentel energel deluxe rtx retractable pens, needle point, 0.5 mm, assorted barrels, blue ink, pack of 3": {
     "item": "Pentel EnerGel Deluxe RTX Retractable Pens, Needle Point, 0.5 mm, Assorted Barrels, Blue Ink, Pack Of 3",
     "last_price": 6.0,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 6.0,
     "meta": {
       "category": "other",
@@ -7163,9 +7340,10 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular"
       ],
-      "title": "Pentel EnerGel Deluxe RTX Retractable Pens, Needle Point, 0.5 mm, Assorted Barrels, Blue Ink, Pack Of 3",
+      "title": "[ATL] Pentel EnerGel Deluxe RTX Retractable Pens, Needle Point, 0.5 mm, Assorted Barrels, Blue Ink, Pack Of 3",
       "unit_price": null,
       "url": "https://www.officedepot.com/catalog/search.do?Ntt=Pentel+EnerGel+Deluxe+RTX+Retractable+Pens%2C+Needle+Point%2C+0.5+mm"
     },
@@ -7203,7 +7381,7 @@
   "office depot / officemax|post-it super sticky notes, 3 x 3 in, 5 sticky note pads, 90 sheets/pad, 2x the sticking power, school supplies\u2026": {
     "item": "Post-it Super Sticky Notes, 3 x 3 in, 5 Sticky Note Pads, 90 Sheets/Pad, 2X the Sticking Power, School Supplies\u2026",
     "last_price": 9.49,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 9.49,
     "meta": {
       "category": "other",
@@ -7216,9 +7394,10 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular"
       ],
-      "title": "Post-it Super Sticky Notes, 3 x 3 in, 5 Sticky Note Pads, 90 Sheets/Pad, 2X the Sticking Power, School Supplies\u2026",
+      "title": "[ATL] Post-it Super Sticky Notes, 3 x 3 in, 5 Sticky Note Pads, 90 Sheets/Pad, 2X the Sticking Power, School Supplies\u2026",
       "unit_price": null,
       "url": "https://www.officedepot.com/catalog/search.do?Ntt=Post-it+Super+Sticky+Notes%2C+3+x+3+in%2C+5+Sticky+Note+Pads%2C+90"
     },
@@ -7283,7 +7462,7 @@
   "office depot / officemax|upunch digital time clock and date stamp bundle, unlimited employees, 8\"h x 6-13/16\"w x 6\"w, black": {
     "item": "uPunch Digital Time Clock And Date Stamp Bundle, Unlimited Employees, 8\"H x 6-13/16\"W x 6\"W, Black",
     "last_price": 1.23,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 1.23,
     "meta": {
       "category": "other",
@@ -7310,7 +7489,7 @@
   "ollie's bargain outlet|16\" x 24\" printed coir mats": {
     "item": "16\" x 24\" Printed Coir Mats",
     "last_price": 4.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 4.99,
     "meta": {
       "category": "other",
@@ -7337,7 +7516,7 @@
   "ollie's bargain outlet|18\" x 30\" printed coir mats": {
     "item": "18\" x 30\" Printed Coir Mats",
     "last_price": 6.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 6.99,
     "meta": {
       "category": "other",
@@ -7364,7 +7543,7 @@
   "ollie's bargain outlet|21\" x 34\" printed coir mats": {
     "item": "21\" x 34\" Printed Coir Mats",
     "last_price": 8.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 8.99,
     "meta": {
       "category": "other",
@@ -7391,7 +7570,7 @@
   "ollie's bargain outlet|adult suede fur-lined cozy clogs": {
     "item": "Adult Suede Fur-Lined Cozy Clogs",
     "last_price": 5.0,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 5.0,
     "meta": {
       "category": "other",
@@ -7418,7 +7597,7 @@
   "ollie's bargain outlet|bobcat cold weather beanies": {
     "item": "Bobcat Cold Weather Beanies",
     "last_price": 4.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 4.99,
     "meta": {
       "category": "other",
@@ -7445,7 +7624,7 @@
   "ollie's bargain outlet|cozy heated neck relaxer": {
     "item": "Cozy Heated Neck Relaxer",
     "last_price": 9.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 9.99,
     "meta": {
       "category": "other",
@@ -7472,7 +7651,7 @@
   "ollie's bargain outlet|eddie bauer men's & women's cozy slippers": {
     "item": "Eddie Bauer MEN'S & WOMEN'S COZY SLIPPERS",
     "last_price": 9.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 9.99,
     "meta": {
       "category": "tools",
@@ -7499,7 +7678,7 @@
   "ollie's bargain outlet|steelton fan heater": {
     "item": "Steelton Fan Heater",
     "last_price": 9.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 9.99,
     "meta": {
       "category": "household",
@@ -7526,7 +7705,7 @@
   "ollie's bargain outlet|ultra-plush comfort scarf": {
     "item": "Ultra-Plush Comfort Scarf",
     "last_price": 9.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 9.99,
     "meta": {
       "category": "other",
@@ -7553,7 +7732,7 @@
   "ollie's bargain outlet|wrangler 2 pk. men's beanies": {
     "item": "Wrangler 2 PK. MEN'S BEANIES",
     "last_price": 9.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 9.99,
     "meta": {
       "category": "other",
@@ -7580,7 +7759,7 @@
   "ollie's bargain outlet|wrangler premium base layer separates": {
     "item": "Wrangler Premium Base Layer Separates",
     "last_price": 7.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 7.99,
     "meta": {
       "category": "other",
@@ -7607,7 +7786,7 @@
   "ollie's bargain outlet|you may also find lined and women's fashion options": {
     "item": "You May Also Find Lined And Women's Fashion Options",
     "last_price": 5.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 5.99,
     "meta": {
       "category": "other",
@@ -7634,7 +7813,7 @@
   "rouses markets|9/12 count louisiana shrimp": {
     "item": "9/12 Count Louisiana Shrimp",
     "last_price": 0.0123,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 0.0123,
     "meta": {
       "category": "meat",
@@ -7662,7 +7841,7 @@
   "rouses markets|best choice brown or powdered sugar": {
     "item": "Best Choice Brown or Powdered Sugar",
     "last_price": 4.0,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 4.0,
     "meta": {
       "category": "pantry",
@@ -7690,7 +7869,7 @@
   "rouses markets|boar's head bacon or breakfast sausage": {
     "item": "Boar's Head Bacon or Breakfast Sausage",
     "last_price": 3.29,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 3.29,
     "meta": {
       "category": "meat",
@@ -7718,7 +7897,7 @@
   "rouses markets|boneless sirloin tip roast": {
     "item": "Boneless Sirloin Tip Roast",
     "last_price": 4.97,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 4.97,
     "meta": {
       "category": "meat",
@@ -7746,7 +7925,7 @@
   "rouses markets|butterball 85% lean ground turkey": {
     "item": "Butterball 85% Lean Ground Turkey",
     "last_price": 3.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 3.99,
     "meta": {
       "category": "meat",
@@ -7774,7 +7953,7 @@
   "rouses markets|butterball 93% lean ground turkey": {
     "item": "Butterball 93% Lean Ground Turkey",
     "last_price": 4.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 4.99,
     "meta": {
       "category": "meat",
@@ -7802,7 +7981,7 @@
   "rouses markets|campbell's cream of mushroom or cream of chicken soup": {
     "item": "Campbell's Cream of Mushroom or Cream of Chicken Soup",
     "last_price": 1.0,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 1.0,
     "meta": {
       "category": "dairy_produce",
@@ -7830,7 +8009,7 @@
   "rouses markets|chicken wings": {
     "item": "Chicken Wings",
     "last_price": 1.47,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 1.47,
     "meta": {
       "category": "meat",
@@ -7858,7 +8037,7 @@
   "rouses markets|conecuh smoked sausage": {
     "item": "Conecuh Smoked Sausage",
     "last_price": 4.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 4.99,
     "meta": {
       "category": "meat",
@@ -7886,7 +8065,7 @@
   "rouses markets|green beans": {
     "item": "Green Beans",
     "last_price": 2.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 2.99,
     "meta": {
       "category": "pantry",
@@ -7914,7 +8093,7 @@
   "rouses markets|hormel cure 81 spiral sliced ham": {
     "item": "Hormel Cure 81 Spiral Sliced Ham",
     "last_price": 0.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 0.99,
     "meta": {
       "category": "meat",
@@ -7942,7 +8121,7 @@
   "rouses markets|jimmy dean all natural sausage links or patties": {
     "item": "JIMMY DEAN ALL NATURAL Sausage Links or Patties",
     "last_price": 3.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 3.99,
     "meta": {
       "category": "meat",
@@ -7970,7 +8149,7 @@
   "rouses markets|jimmy dean roll sausage": {
     "item": "Jimmy Dean Roll Sausage",
     "last_price": 3.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 3.99,
     "meta": {
       "category": "meat",
@@ -7998,7 +8177,7 @@
   "rouses markets|manda diced smoked ham for seasoning": {
     "item": "Manda Diced Smoked Ham For Seasoning",
     "last_price": 4.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 4.99,
     "meta": {
       "category": "pantry",
@@ -8026,7 +8205,7 @@
   "rouses markets|pillsbury all purpose or self rising flour": {
     "item": "Pillsbury All Purpose or Self Rising Flour",
     "last_price": 1.97,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 1.97,
     "meta": {
       "category": "pantry",
@@ -8072,7 +8251,7 @@
   "rouses markets|reese ham glaze": {
     "item": "Reese Ham Glaze",
     "last_price": 2.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 2.99,
     "meta": {
       "category": "pantry",
@@ -8118,7 +8297,7 @@
   "rouses markets|rouses 51/70 count peeled louisiana shrimp": {
     "item": "Rouses 51/70 Count Peeled Louisiana Shrimp",
     "last_price": 0.0004,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 0.0004,
     "meta": {
       "category": "meat",
@@ -8146,7 +8325,7 @@
   "rouses markets|rouses dirty rice dressing": {
     "item": "ROUSES Dirty Rice Dressing",
     "last_price": 6.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 6.99,
     "meta": {
       "category": "pantry",
@@ -8174,7 +8353,7 @@
   "rouses markets|rouses or best choice cut green beans or whole kernel corn": {
     "item": "Rouses or Best Choice Cut Green Beans or Whole Kernel Corn",
     "last_price": 0.5,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 0.5,
     "meta": {
       "category": "pantry",
@@ -8202,7 +8381,7 @@
   "rouses markets|rouses rice": {
     "item": "Rouses Rice",
     "last_price": 2.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 2.99,
     "meta": {
       "category": "pantry",
@@ -8230,7 +8409,7 @@
   "rouses markets|sugardale butt portion smoked ham": {
     "item": "SUGARDALE Butt Portion Smoked Ham",
     "last_price": 1.57,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 1.57,
     "meta": {
       "category": "meat",
@@ -8258,7 +8437,7 @@
   "rouses markets|sugardale shank portion smoked ham": {
     "item": "SUGARDALE Shank Portion Smoked Ham",
     "last_price": 1.27,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 1.27,
     "meta": {
       "category": "meat",
@@ -8286,7 +8465,7 @@
   "rouses markets|swans down cake flour": {
     "item": "Swans Down Cake Flour",
     "last_price": 3.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 3.99,
     "meta": {
       "category": "pantry",
@@ -8314,7 +8493,7 @@
   "rouses markets|teriyaki chicken & fried rice bowl": {
     "item": "Teriyaki Chicken & Fried Rice Bowl",
     "last_price": 8.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 8.99,
     "meta": {
       "category": "meat",
@@ -8342,7 +8521,7 @@
   "rouses markets|vital farms pasture raised large eggs": {
     "item": "Vital Farms Pasture Raised Large Eggs",
     "last_price": 4.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 4.99,
     "meta": {
       "category": "dairy_produce",
@@ -8370,7 +8549,7 @@
   "sam's club|folgers classic medium roast ground coffee, 43.5 oz": {
     "item": "Folgers Classic Medium Roast Ground Coffee, 43.5 oz",
     "last_price": 13.88,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 13.88,
     "meta": {
       "category": "pantry",
@@ -8383,11 +8562,12 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular",
         "loss-leader",
         "per-lb"
       ],
-      "title": "Folgers Classic Medium Roast Ground Coffee, 43.5 oz",
+      "title": "[ATL] Folgers Classic Medium Roast Ground Coffee, 43.5 oz",
       "unit_price": null,
       "url": "https://www.samsclub.com/s/Folgers%20Classic%20Medium%20Roast%20Ground%20Coffee%2C%2043.5%20oz"
     },
@@ -8426,7 +8606,7 @@
   "sam's club|freshwater rice 8-9mm pearl station necklace in 14k gold": {
     "item": "Freshwater Rice 8-9mm Pearl Station Necklace in 14K Gold",
     "last_price": 399.0,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 399.0,
     "meta": {
       "category": "pantry",
@@ -8454,7 +8634,7 @@
   "sam's club|hillshire farm lit'l smokies smoked sausage, 3 lbs": {
     "item": "Hillshire Farm Lit'l Smokies Smoked Sausage, 3 lbs",
     "last_price": 6.98,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 6.98,
     "meta": {
       "category": "meat",
@@ -8467,11 +8647,12 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular",
         "loss-leader",
         "per-lb"
       ],
-      "title": "Hillshire Farm Lit'l Smokies Smoked Sausage, 3 lbs",
+      "title": "[ATL] Hillshire Farm Lit'l Smokies Smoked Sausage, 3 lbs",
       "unit_price": null,
       "url": "https://www.samsclub.com/s/Hillshire%20Farm%20Lit%27l%20Smokies%20Smoked%20Sausage%2C%203%20lbs"
     },
@@ -8538,7 +8719,7 @@
   "sam's club|member's mark black pepper grinder, 7 oz": {
     "item": "Member's Mark Black Pepper Grinder, 7 oz",
     "last_price": 6.98,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 6.98,
     "meta": {
       "category": "tools",
@@ -8551,9 +8732,10 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular"
       ],
-      "title": "Member's Mark Black Pepper Grinder, 7 oz",
+      "title": "[ATL] Member's Mark Black Pepper Grinder, 7 oz",
       "unit_price": null,
       "url": "https://www.samsclub.com/s/Member%27s%20Mark%20Black%20Pepper%20Grinder%2C%207%20oz"
     },
@@ -8647,7 +8829,7 @@
   "sam's club|member's mark girls 3-pack legging": {
     "item": "Member's Mark Girls 3-Pack Legging",
     "last_price": 6.81,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 6.81,
     "meta": {
       "category": "other",
@@ -8674,7 +8856,7 @@
   "sam's club|member's mark girls active 7/8 ankle legging": {
     "item": "Member's Mark Girls Active 7/8 Ankle Legging",
     "last_price": 1.14,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 1.14,
     "meta": {
       "category": "other",
@@ -8701,7 +8883,7 @@
   "sam's club|member's mark himalayan pink salt grinder, 14.3 oz": {
     "item": "Member's Mark Himalayan Pink Salt Grinder, 14.3 oz",
     "last_price": 4.48,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 4.48,
     "meta": {
       "category": "tools",
@@ -8714,9 +8896,10 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular"
       ],
-      "title": "Member's Mark Himalayan Pink Salt Grinder, 14.3 oz",
+      "title": "[ATL] Member's Mark Himalayan Pink Salt Grinder, 14.3 oz",
       "unit_price": null,
       "url": "https://www.samsclub.com/s/Member%27s%20Mark%20Himalayan%20Pink%20Salt%20Grinder%2C%2014.3%20oz"
     },
@@ -8754,7 +8937,7 @@
   "sam's club|member's mark petite dill pickles, 46 oz": {
     "item": "Member's Mark Petite Dill Pickles, 46 oz",
     "last_price": 4.48,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 4.48,
     "meta": {
       "category": "pantry",
@@ -8767,10 +8950,11 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular",
         "per-lb"
       ],
-      "title": "Member's Mark Petite Dill Pickles, 46 oz",
+      "title": "[ATL] Member's Mark Petite Dill Pickles, 46 oz",
       "unit_price": null,
       "url": "https://www.samsclub.com/s/Member%27s%20Mark%20Petite%20Dill%20Pickles%2C%2046%20oz"
     },
@@ -8808,7 +8992,7 @@
   "sam's club|member's mark spinach artichoke dip, 32 oz": {
     "item": "Member's Mark Spinach Artichoke Dip, 32 oz",
     "last_price": 7.34,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 7.34,
     "meta": {
       "category": "dairy_produce",
@@ -8821,10 +9005,11 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular",
         "per-lb"
       ],
-      "title": "Member's Mark Spinach Artichoke Dip, 32 oz",
+      "title": "[ATL] Member's Mark Spinach Artichoke Dip, 32 oz",
       "unit_price": null,
       "url": "https://www.samsclub.com/s/Member%27s%20Mark%20Spinach%20Artichoke%20Dip%2C%2032%20oz"
     },
@@ -8835,7 +9020,7 @@
   "sam's club|member's mark sun-dried tomato chicken wrap pinwheel tray": {
     "item": "Member's Mark Sun-Dried Tomato Chicken Wrap Pinwheel Tray",
     "last_price": 10.76,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 10.76,
     "meta": {
       "category": "other",
@@ -8848,10 +9033,11 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular",
         "loss-leader"
       ],
-      "title": "Member's Mark Sun-Dried Tomato Chicken Wrap Pinwheel Tray",
+      "title": "[ATL] Member's Mark Sun-Dried Tomato Chicken Wrap Pinwheel Tray",
       "unit_price": null,
       "url": "https://www.samsclub.com/s/Member%27s%20Mark%20Sun-Dried%20Tomato%20Chicken%20Wrap%20Pinwheel%20Tray"
     },
@@ -8890,7 +9076,7 @@
   "sam's club|member's mark toddler 2-piece holiday pajamas": {
     "item": "Member's Mark Toddler 2-Piece Holiday Pajamas",
     "last_price": 3.81,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 3.81,
     "meta": {
       "category": "other",
@@ -8917,7 +9103,7 @@
   "sam's club|member's mark women's sandwash jogger": {
     "item": "Member's Mark Women's Sandwash Jogger",
     "last_price": 7.81,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 7.81,
     "meta": {
       "category": "other",
@@ -8930,9 +9116,10 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular"
       ],
-      "title": "Member's Mark Women's Sandwash Jogger",
+      "title": "[ATL] Member's Mark Women's Sandwash Jogger",
       "unit_price": null,
       "url": "https://www.samsclub.com/s/Member%27s%20Mark%20Women%27s%20Sandwash%20Jogger"
     },
@@ -8943,7 +9130,7 @@
   "target|good & gather organic 1-lb. carrots": {
     "item": "Good & Gather organic 1-lb. carrots",
     "last_price": 1.39,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 1.39,
     "meta": {
       "category": "dairy_produce",
@@ -8956,10 +9143,11 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular",
         "per-lb"
       ],
-      "title": "Good & Gather organic 1-lb. carrots",
+      "title": "[ATL] Good & Gather organic 1-lb. carrots",
       "unit_price": null,
       "url": "https://www.target.com/s?searchTerm=Good+%26+Gather+organic+1-lb.+carrots"
     },
@@ -8997,7 +9185,7 @@
   "target|good & gather uncured ham": {
     "item": "Good & Gather uncured ham",
     "last_price": 1.49,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 1.49,
     "meta": {
       "category": "meat",
@@ -9010,10 +9198,11 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular",
         "loss-leader"
       ],
-      "title": "Good & Gather uncured ham",
+      "title": "[ATL] Good & Gather uncured ham",
       "unit_price": null,
       "url": "https://www.target.com/s?searchTerm=Good+%26+Gather+uncured+ham"
     },
@@ -9024,7 +9213,7 @@
   "target|good & gather uncured turkey bacon": {
     "item": "Good & Gather uncured turkey bacon",
     "last_price": 3.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 3.99,
     "meta": {
       "category": "meat",
@@ -9037,10 +9226,11 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular",
         "loss-leader"
       ],
-      "title": "Good & Gather uncured turkey bacon",
+      "title": "[ATL] Good & Gather uncured turkey bacon",
       "unit_price": null,
       "url": "https://www.target.com/s?searchTerm=Good+%26+Gather+uncured+turkey+bacon"
     },
@@ -9079,7 +9269,7 @@
   "target|jif peanut butter": {
     "item": "Jif peanut butter",
     "last_price": 5.49,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 5.49,
     "meta": {
       "category": "dairy_produce",
@@ -9092,10 +9282,11 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular",
         "loss-leader"
       ],
-      "title": "Jif peanut butter",
+      "title": "[ATL] Jif peanut butter",
       "unit_price": null,
       "url": "https://www.target.com/s?searchTerm=Jif+peanut+butter"
     },
@@ -9106,7 +9297,7 @@
   "target|jimmy dean sausage links, rolls or patties": {
     "item": "Jimmy Dean sausage links, rolls or patties",
     "last_price": 3.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 3.99,
     "meta": {
       "category": "meat",
@@ -9119,10 +9310,11 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular",
         "loss-leader"
       ],
-      "title": "Jimmy Dean sausage links, rolls or patties",
+      "title": "[ATL] Jimmy Dean sausage links, rolls or patties",
       "unit_price": null,
       "url": "https://www.target.com/s?searchTerm=Jimmy+Dean+sausage+links%2C+rolls+or+patties"
     },
@@ -9133,7 +9325,7 @@
   "target|kleenex snap & go ultra soft": {
     "item": "Kleenex Snap & Go Ultra Soft",
     "last_price": 1.89,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 1.89,
     "meta": {
       "category": "household",
@@ -9160,7 +9352,7 @@
   "target|kraft jet-puffed mini marshmallows": {
     "item": "Kraft Jet-Puffed mini marshmallows",
     "last_price": 1.49,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 1.49,
     "meta": {
       "category": "pantry",
@@ -9173,9 +9365,10 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular"
       ],
-      "title": "Kraft Jet-Puffed mini marshmallows",
+      "title": "[ATL] Kraft Jet-Puffed mini marshmallows",
       "unit_price": null,
       "url": "https://www.target.com/s?searchTerm=Kraft+Jet-Puffed+mini+marshmallows"
     },
@@ -9186,7 +9379,7 @@
   "target|land o lakes 1-lb. butter": {
     "item": "Land O Lakes 1-lb. butter",
     "last_price": 6.0,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 6.0,
     "meta": {
       "category": "dairy_produce",
@@ -9199,11 +9392,12 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular",
         "loss-leader",
         "per-lb"
       ],
-      "title": "Land O Lakes 1-lb. butter",
+      "title": "[ATL] Land O Lakes 1-lb. butter",
       "unit_price": null,
       "url": "https://www.target.com/s?searchTerm=Land+O+Lakes+1-lb.+butter"
     },
@@ -9353,7 +9547,7 @@
   "target|sugar paper gifting": {
     "item": "Sugar Paper gifting",
     "last_price": 4.0,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 4.0,
     "meta": {
       "category": "pantry",
@@ -9381,7 +9575,7 @@
   "target|target ymmv clearance switch 1/2 games various": {
     "item": "Target YMMV Clearance Switch 1/2 Games various",
     "last_price": 18.0,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 18.0,
     "meta": {
       "category": "other",
@@ -9409,7 +9603,7 @@
   "target|the pink stuff 60g miracle cleaning paste": {
     "item": "The Pink Stuff 60g miracle cleaning paste",
     "last_price": 1.49,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 1.49,
     "meta": {
       "category": "household",
@@ -9422,9 +9616,10 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular"
       ],
-      "title": "The Pink Stuff 60g miracle cleaning paste",
+      "title": "[ATL] The Pink Stuff 60g miracle cleaning paste",
       "unit_price": null,
       "url": "https://www.target.com/s?searchTerm=The+Pink+Stuff+60g+miracle+cleaning+paste"
     },
@@ -9462,7 +9657,7 @@
   "target|tineco go hammerhead cordless mop & vacuum": {
     "item": "Tineco GO HammerHead cordless mop & vacuum",
     "last_price": 139.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 139.99,
     "meta": {
       "category": "household",
@@ -9490,7 +9685,7 @@
   "target|vitamasques 0.33-oz. lip butter balm": {
     "item": "Vitamasques 0.33-oz. Lip Butter Balm",
     "last_price": 4.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 4.99,
     "meta": {
       "category": "dairy_produce",
@@ -9503,10 +9698,11 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular",
         "loss-leader"
       ],
-      "title": "Vitamasques 0.33-oz. Lip Butter Balm",
+      "title": "[ATL] Vitamasques 0.33-oz. Lip Butter Balm",
       "unit_price": null,
       "url": "https://www.target.com/s?searchTerm=Vitamasques+0.33-oz.+Lip+Butter+Balm"
     },
@@ -9545,7 +9741,7 @@
   "target|ymmv - animal crossing switch 2 target clearance": {
     "item": "YMMV - Animal Crossing Switch 2 Target Clearance",
     "last_price": 45.0,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 45.0,
     "meta": {
       "category": "other",
@@ -9573,7 +9769,7 @@
   "tractor supply|blue mountain men's relaxed fit mid-rise stretch denim jeans": {
     "item": "Blue Mountain Men's Relaxed Fit Mid-Rise Stretch Denim Jeans",
     "last_price": 14.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 14.99,
     "meta": {
       "category": "other",
@@ -9600,7 +9796,7 @@
   "tractor supply|blue mountain men's stretch flex 5-pocket basic canvas pants": {
     "item": "Blue Mountain Men's Stretch Flex 5-Pocket Basic Canvas Pants",
     "last_price": 14.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 14.99,
     "meta": {
       "category": "other",
@@ -9627,7 +9823,7 @@
   "tractor supply|blue mountain men's stretch flex relaxed fit canvas utility work pants": {
     "item": "Blue Mountain Men's Stretch Flex Relaxed Fit Canvas Utility Work Pants",
     "last_price": 14.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 14.99,
     "meta": {
       "category": "other",
@@ -9681,7 +9877,7 @@
   "tractor supply|blue mountain women's straight fit mid-rise 5-pocket jeans": {
     "item": "Blue Mountain Women's Straight Fit Mid-Rise 5-Pocket Jeans",
     "last_price": 14.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 14.99,
     "meta": {
       "category": "other",
@@ -9708,7 +9904,7 @@
   "tractor supply|calico critters 2 pc. biscuit bear twins with tricycle collectible doll figure set": {
     "item": "Calico Critters 2 pc. Biscuit Bear Twins with Tricycle Collectible Doll Figure Set",
     "last_price": 9.59,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 9.59,
     "meta": {
       "category": "other",
@@ -9735,7 +9931,7 @@
   "tractor supply|calico critters 2 pc. chocolate rabbit twins with tricycle collectible doll figure set": {
     "item": "Calico Critters 2 pc. Chocolate Rabbit Twins with Tricycle Collectible Doll Figure Set",
     "last_price": 9.59,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 9.59,
     "meta": {
       "category": "other",
@@ -9762,7 +9958,7 @@
   "tractor supply|carhartt men's force delmont relaxed fit midweight short-sleeve pocket t-shirt": {
     "item": "Carhartt Men's Force Delmont Relaxed Fit Midweight Short-Sleeve Pocket T-Shirt",
     "last_price": 19.59,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 19.59,
     "meta": {
       "category": "other",
@@ -9789,7 +9985,7 @@
   "tractor supply|dewalt 8 in. 20v cordless pruning chainsaw, tool only, 0.043 in. gauge, 3/8 in. pitch": {
     "item": "DEWALT 8 in. 20V Cordless Pruning Chainsaw, Tool Only, 0.043 in. Gauge, 3/8 in. Pitch",
     "last_price": 2.67,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 2.67,
     "meta": {
       "category": "tools",
@@ -9816,7 +10012,7 @@
   "tractor supply|dewalt fencing pliers": {
     "item": "DEWALT Fencing Pliers",
     "last_price": 19.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 19.99,
     "meta": {
       "category": "tools",
@@ -9843,7 +10039,7 @@
   "tractor supply|eddie bauer men's corry slip on": {
     "item": "Eddie Bauer Men's Corry Slip on",
     "last_price": 19.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 19.99,
     "meta": {
       "category": "tools",
@@ -9870,7 +10066,7 @@
   "tractor supply|fi-shock 4 ft. step-in fence post for fence wire and polytape up to 2 in. w, black": {
     "item": "Fi-Shock 4 ft. Step-In Fence Post for Fence Wire and Polytape Up to 2 in. W, Black",
     "last_price": 2.39,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 2.39,
     "meta": {
       "category": "grill_outdoor",
@@ -9897,7 +10093,7 @@
   "tractor supply|western chief women's chicken family slipper": {
     "item": "Western Chief Women's Chicken Family Slipper",
     "last_price": 14.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 14.99,
     "meta": {
       "category": "other",
@@ -9925,7 +10121,7 @@
   "walmart|\"jiffy\" corn muffin mix": {
     "item": "\"JIFFY\" Corn Muffin Mix",
     "last_price": 0.6,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 0.6,
     "meta": {
       "brand": null,
@@ -9971,7 +10167,7 @@
   "walmart|20v workprox cordless impact screwdriver & drill combo w/ accessory set $84.99 + free shipping w/ walmart+ or on $35+": {
     "item": "20V WorkproX Cordless Impact Screwdriver & Drill Combo w/ Accessory Set $84.99 + Free Shipping w/ Walmart+ or on $35+",
     "last_price": 35.0,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 35.0,
     "meta": {
       "category": "tools",
@@ -9998,7 +10194,7 @@
   "walmart|betty crocker sugar cookies, cookie baking mix": {
     "item": "Betty Crocker Sugar Cookies, Cookie Baking Mix",
     "last_price": 2.46,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 2.46,
     "meta": {
       "category": "pantry",
@@ -10026,7 +10222,7 @@
   "walmart|campbell's condensed cheddar cheese soup": {
     "item": "Campbell's Condensed Cheddar Cheese Soup",
     "last_price": 1.0,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 1.0,
     "meta": {
       "brand": null,
@@ -10044,7 +10240,7 @@
   "walmart|de'longhi dedica maestro espresso machine (ec900m) $179 + free shipping at walmart": {
     "item": "De'Longhi Dedica Maestro Espresso Machine (EC900M) $179 + Free Shipping at Walmart",
     "last_price": 179.0,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 179.0,
     "meta": {
       "category": "pantry",
@@ -10071,7 +10267,7 @@
   "walmart|dole pineapple slices in heavy syrup": {
     "item": "Dole Pineapple Slices in Heavy Syrup",
     "last_price": 2.37,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 2.37,
     "meta": {
       "brand": null,
@@ -10089,7 +10285,7 @@
   "walmart|fresh baby-cut carrots": {
     "item": "Fresh Baby-Cut Carrots",
     "last_price": 1.82,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 1.82,
     "meta": {
       "brand": null,
@@ -10107,7 +10303,7 @@
   "walmart|fresh whole russet potatoes": {
     "item": "Fresh Whole Russet Potatoes",
     "last_price": 2.47,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 2.47,
     "meta": {
       "brand": null,
@@ -10125,7 +10321,7 @@
   "walmart|fresh whole sweet potato": {
     "item": "Fresh Whole Sweet Potato",
     "last_price": 0.95,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 0.95,
     "meta": {
       "brand": null,
@@ -10143,7 +10339,7 @@
   "walmart|great value cut green beans": {
     "item": "Great Value Cut Green Beans",
     "last_price": 0.62,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 0.62,
     "meta": {
       "category": "pantry",
@@ -10171,7 +10367,7 @@
   "walmart|great value elbows pasta": {
     "item": "Great Value Elbows Pasta",
     "last_price": 2.24,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 2.24,
     "meta": {
       "brand": "Great Value",
@@ -10189,7 +10385,7 @@
   "walmart|great value mini marshmallows": {
     "item": "Great Value Mini Marshmallows",
     "last_price": 1.0,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 1.0,
     "meta": {
       "brand": "Great Value",
@@ -10225,7 +10421,7 @@
   "walmart|marketside natural juice boneless spiral-cut brown sugar double glazed ham, whole muscle cut, pork, 3 - 4.8 lbs\u2026": {
     "item": "Marketside Natural Juice Boneless Spiral-Cut Brown Sugar Double Glazed Ham, Whole Muscle Cut, Pork, 3 - 4.8 lbs\u2026",
     "last_price": 2.5125,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 2.5125,
     "meta": {
       "category": "meat",
@@ -10238,11 +10434,12 @@
       "regular_price": null,
       "score": 0,
       "tags": [
+        "ATL",
         "circular",
         "loss-leader",
         "per-lb"
       ],
-      "title": "Marketside Natural Juice Boneless Spiral-Cut Brown Sugar Double Glazed Ham, Whole Muscle Cut, Pork, 3 - 4.8 lbs\u2026",
+      "title": "[ATL] Marketside Natural Juice Boneless Spiral-Cut Brown Sugar Double Glazed Ham, Whole Muscle Cut, Pork, 3 - 4.8 lbs\u2026",
       "unit_price": 2.5125,
       "url": "https://www.walmart.com/search?q=Marketside+Natural+Juice+Boneless+Spiral-Cut+Brown+Sugar+Double+Glazed"
     },
@@ -10253,7 +10450,7 @@
   "walmart|mccormick brown gravy mix": {
     "item": "McCormick Brown Gravy Mix",
     "last_price": 0.97,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 0.97,
     "meta": {
       "brand": null,
@@ -10271,7 +10468,7 @@
   "walmart|pcket hose copper head 50 ft 360 swivel hose $19.99": {
     "item": "Pcket Hose Copper Head 50 Ft 360 swivel hose $19.99",
     "last_price": 19.99,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 19.99,
     "meta": {
       "category": "grill_outdoor",
@@ -10299,7 +10496,7 @@
   "walmart|wonder nation baby boys' striped polo shirt & pants 2-piece set (brilliant red or light grey heather, 0-24m) from $7.08 + free shipping w/ w": {
     "item": "Wonder Nation Baby Boys' Striped Polo Shirt & Pants 2-Piece Set (Brilliant Red or Light Grey Heather, 0-24M) from $7.08 + Free Shipping w/ W",
     "last_price": 7.08,
-    "last_seen": "2026-12-18T05:24:32.925750+00:00",
+    "last_seen": "2026-12-18T05:47:26.938836+00:00",
     "lowest_price": 7.08,
     "meta": {
       "category": "other",
