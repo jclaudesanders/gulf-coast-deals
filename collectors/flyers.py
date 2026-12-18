@@ -17,6 +17,7 @@ Covers:
 
 from __future__ import annotations
 
+import base64
 import hashlib
 import io
 import json
@@ -819,6 +820,200 @@ def extract_structured_ocr_items_with_gemini(
     )
 
 
+def _validate_structured_ocr_records(
+    parsed_list: Any,
+    *,
+    store: str,
+) -> List[Dict[str, Any]]:
+    if isinstance(parsed_list, dict) and isinstance(parsed_list.get("items"), list):
+        parsed_list = parsed_list["items"]
+    if not isinstance(parsed_list, list):
+        return []
+    valid_records: List[Dict[str, Any]] = []
+    for rec in parsed_list:
+        if not isinstance(rec, dict):
+            continue
+        name = clean_description(str(rec.get("item") or rec.get("name") or ""), store=store, max_len=90)
+        if len(name) < 3:
+            continue
+        try:
+            price = round(float(str(rec.get("price") or "").replace("$", "").strip()), 2)
+        except ValueError:
+            continue
+        if not (0.25 <= price <= 150.0):
+            continue
+        unit = str(rec.get("unit") or "ea").strip().lower().lstrip("/").rstrip(".")
+        if unit not in ("lb", "oz", "ea", "pkg"):
+            unit = "ea"
+        dept = str(rec.get("department") or "other").strip().lower()
+        if dept not in ("meat", "pantry", "dairy_produce", "household", "other"):
+            dept = "other"
+        valid_records.append({"item": name, "price": price, "unit": unit, "department": dept})
+    return valid_records
+
+
+def render_ad_to_inline_parts(
+    file_bytes: bytes,
+    *,
+    ext: str = ".pdf",
+    max_pages: int = 4,
+) -> List[Dict[str, Any]]:
+    """Convert PDF pages to inline PNG image parts (via pdftoppm) or inline PDF/image parts for Gemini."""
+    if not file_bytes:
+        return []
+    suffix = (ext if ext.startswith(".") else f".{ext}").lower()
+    if suffix == ".pdf":
+        if shutil.which("pdftoppm"):
+            try:
+                with tempfile.TemporaryDirectory() as tmpdir:
+                    tmp_path = Path(tmpdir)
+                    in_pdf = tmp_path / "ad.pdf"
+                    in_pdf.write_bytes(file_bytes)
+                    prefix = tmp_path / "page"
+                    proc = subprocess.run(
+                        ["pdftoppm", "-png", "-r", "180", "-f", "1", "-l", str(max_pages), str(in_pdf), str(prefix)],
+                        capture_output=True,
+                        timeout=45,
+                        check=False,
+                    )
+                    if proc.returncode == 0:
+                        pngs = sorted(tmp_path.glob("page-*.png"))[:max_pages]
+                        if pngs:
+                            return [
+                                {
+                                    "inline_data": {
+                                        "mime_type": "image/png",
+                                        "data": base64.b64encode(p.read_bytes()).decode("ascii"),
+                                    }
+                                }
+                                for p in pngs
+                            ]
+            except (OSError, subprocess.SubprocessError) as exc:
+                logger.warning("pdftoppm render failed; falling back to inline PDF: %s", exc)
+        # Gemini 2.5 Flash natively supports inline application/pdf when pdftoppm is absent
+        return [
+            {
+                "inline_data": {
+                    "mime_type": "application/pdf",
+                    "data": base64.b64encode(file_bytes).decode("ascii"),
+                }
+            }
+        ]
+
+    mime_map = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp"}
+    mime = mime_map.get(suffix, "image/jpeg")
+    return [
+        {
+            "inline_data": {
+                "mime_type": mime,
+                "data": base64.b64encode(file_bytes).decode("ascii"),
+            }
+        }
+    ]
+
+
+def extract_structured_ad_with_gemini_multimodal(
+    file_bytes: bytes,
+    *,
+    ext: str = ".pdf",
+    store: str,
+    source_url: str,
+    config: Optional[Dict[str, Any]] = None,
+    loss_leader_keywords: Optional[List[str]] = None,
+    cache_json_path: Optional[Path] = None,
+    max_pages: int = 4,
+    timeout_seconds: int = 45,
+) -> Tuple[List[FlyerItem], str]:
+    """Send multi-column weekly ad page image(s) directly to Gemini 2.5 Flash multimodal.
+
+    Reads each product box spatially so adjacent columns never merge, caches
+    the structured JSON list by SHA-256 in data/ocr_cache.json (zero repeat calls),
+    and returns ([], 'fallback_ocr') if GEMINI_API_KEY is unset or the API fails.
+    """
+    if not file_bytes:
+        return [], "empty_input"
+
+    file_hash = hashlib.sha256(file_bytes).hexdigest()[:24]
+    cache = load_ocr_cache(cache_json_path)
+    existing = cache.get(file_hash)
+    if existing and isinstance(existing.get("structured_items"), list) and existing["structured_items"]:
+        return (
+            _structured_dicts_to_flyer_items(
+                existing["structured_items"],
+                store=store,
+                source_url=source_url,
+                loss_leader_keywords=loss_leader_keywords,
+            ),
+            "gemini_vision_cache",
+        )
+
+    from classifier import DEFAULT_GEMINI_MODEL, GEMINI_ENDPOINT_TEMPLATE, resolve_gemini_api_key
+    import requests as _requests
+
+    api_key = resolve_gemini_api_key(config)
+    if not api_key:
+        return [], "fallback_ocr"
+
+    inline_parts = render_ad_to_inline_parts(file_bytes, ext=ext, max_pages=max_pages)
+    if not inline_parts:
+        return [], "fallback_ocr"
+
+    model = str((config or {}).get("classifier", {}).get("model") or DEFAULT_GEMINI_MODEL)
+    url = GEMINI_ENDPOINT_TEMPLATE.format(model=model)
+    prompt = (
+        f"You are reading a multi-column scanned {store} weekly grocery ad.\n"
+        "Inspect each individual product box SPATIALLY so items from separate columns or adjacent boxes "
+        "are NEVER merged together. Pair each product ONLY with the exact price inside its own box.\n"
+        "Convert multi-buy prices like '2/$5' to per-item price (2.50) and superscript newspaper cents like '$519' to 5.19.\n"
+        "Ignore store hours, addresses, logos, and disclaimers.\n"
+        'Return ONLY a JSON array of objects with exact keys: "item" (clean product name), '
+        '"price" (number), "unit" ("lb", "oz", "ea", or "pkg"), and "department" '
+        '("meat", "pantry", "dairy_produce", "household", or "other").'
+    )
+
+    try:
+        resp = _requests.post(
+            url,
+            headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
+            json={
+                "contents": [{"parts": [{"text": prompt}, *inline_parts]}],
+                "generationConfig": {"responseMimeType": "application/json", "temperature": 0.0},
+            },
+            timeout=timeout_seconds,
+        )
+        if not (200 <= resp.status_code < 300):
+            logger.warning("Gemini multimodal ad OCR HTTP %d for %s; falling back to local OCR", resp.status_code, store)
+            return [], "fallback_ocr"
+        payload = resp.json()
+        parts = (payload.get("candidates", [{}])[0].get("content") or {}).get("parts") or []
+        raw_json = "".join(str(p.get("text") or "") for p in parts if isinstance(p, dict)).strip()
+        fence_m = re.search(r"```(?:json)?\s*(\[.*\])\s*```", raw_json, flags=re.DOTALL | re.IGNORECASE)
+        if fence_m:
+            raw_json = fence_m.group(1).strip()
+        parsed_list = json.loads(raw_json)
+    except Exception as exc:
+        logger.warning("Gemini multimodal ad OCR failed for %s (%s); falling back to local OCR", store, exc)
+        return [], "fallback_ocr"
+
+    valid_records = _validate_structured_ocr_records(parsed_list, store=store)
+    if not valid_records:
+        return [], "fallback_ocr"
+
+    entry = dict(cache.get(file_hash) or {"text": "", "method": "gemini_vision", "cached_at": utc_now_iso()})
+    entry["method"] = "gemini_vision"
+    entry["structured_items"] = valid_records
+    entry["cached_at"] = utc_now_iso()
+    cache[file_hash] = entry
+    save_ocr_cache(cache, cache_json_path)
+
+    return (
+        _structured_dicts_to_flyer_items(
+            valid_records, store=store, source_url=source_url, loss_leader_keywords=loss_leader_keywords
+        ),
+        "gemini_vision",
+    )
+
+
 def run_tesseract_ocr(
     file_bytes: bytes,
     *,
@@ -862,7 +1057,7 @@ def run_tesseract_ocr(
             page_texts: List[str] = []
             for img_path in image_paths[:max_pages]:
                 proc_ocr = subprocess.run(
-                    ["tesseract", str(img_path), "stdout", "--psm", "6"],
+                    ["tesseract", str(img_path), "stdout", "--psm", "11"],
                     capture_output=True,
                     timeout=30,
                     check=False,
@@ -1247,6 +1442,22 @@ def collect_froogles_flyer(
         if not res_pdf.ok:
             errors.append(f"Froogle's PDF({pdf_url}): {res_pdf.error}")
             continue
+        # 1. Prefer Gemini 2.5 Flash multimodal spatial page extraction (never flattens columns!)
+        parsed, vis_method = extract_structured_ad_with_gemini_multimodal(
+            res_pdf.content,
+            ext=".pdf",
+            store="Froogle's",
+            source_url=pdf_url,
+            config=config,
+            loss_leader_keywords=ll_kws,
+            max_pages=max_pages,
+        )
+        if parsed:
+            logger.info("Extracted %d Froogle's items from %s via %s", len(parsed), pdf_url, vis_method)
+            items.extend(parsed)
+            continue
+
+        # 2. Fallback: local OCR (Tesseract --psm 11 / macOS Vision) -> regex parser
         text, method = extract_pdf_text(
             res_pdf.content, use_vision_ocr=True, cache_dir=cache_dir, max_pages=max_pages
         )
@@ -1255,15 +1466,8 @@ def collect_froogles_flyer(
             logger.warning(msg)
             errors.append(msg)
             continue
-        digest = hashlib.sha256(res_pdf.content).hexdigest()[:24]
-        parsed, gem_method = extract_structured_ocr_items_with_gemini(
-            text, file_hash=digest, store="Froogle's", source_url=pdf_url, config=config, loss_leader_keywords=ll_kws
-        )
-        if parsed:
-            logger.info("Extracted %d Froogle's items from %s via %s+%s", len(parsed), pdf_url, method, gem_method)
-        else:
-            parsed = parse_froogles_ad_text(text, source_url=pdf_url, loss_leader_keywords=ll_kws)
-            logger.info("Extracted %d Froogle's items from %s via %s", len(parsed), pdf_url, method)
+        parsed = parse_froogles_ad_text(text, source_url=pdf_url, loss_leader_keywords=ll_kws)
+        logger.info("Extracted %d Froogle's items from %s via %s", len(parsed), pdf_url, method)
         items.extend(parsed)
 
     for img_url in img_urls[:2]:
@@ -1272,15 +1476,23 @@ def collect_froogles_flyer(
             errors.append(f"Froogle's image({img_url}): {res_img.error}")
             continue
         ext = Path(img_url.split("?")[0]).suffix or ".jpg"
+        parsed, vis_method = extract_structured_ad_with_gemini_multimodal(
+            res_img.content,
+            ext=ext,
+            store="Froogle's",
+            source_url=img_url,
+            config=config,
+            loss_leader_keywords=ll_kws,
+            max_pages=1,
+        )
+        if parsed:
+            logger.info("Extracted %d Froogle's items from image %s via %s", len(parsed), img_url, vis_method)
+            items.extend(parsed)
+            continue
         text, method = run_macos_vision_ocr(res_img.content, ext=ext, cache_dir=cache_dir)
         if text:
-            digest = hashlib.sha256(res_img.content).hexdigest()[:24]
-            parsed, gem_method = extract_structured_ocr_items_with_gemini(
-                text, file_hash=digest, store="Froogle's", source_url=img_url, config=config, loss_leader_keywords=ll_kws
-            )
-            if not parsed:
-                parsed = parse_froogles_ad_text(text, source_url=img_url, loss_leader_keywords=ll_kws)
-            logger.info("Extracted %d Froogle's items from image %s via %s/%s", len(parsed), img_url, method, gem_method)
+            parsed = parse_froogles_ad_text(text, source_url=img_url, loss_leader_keywords=ll_kws)
+            logger.info("Extracted %d Froogle's items from image %s via %s", len(parsed), img_url, method)
             items.extend(parsed)
 
     if not items and not pdf_urls and not img_urls and not errors:
@@ -1327,6 +1539,22 @@ def collect_necos_flyer(
         if not res_pdf.ok:
             errors.append(f"Neco's PDF({pdf_url}): {res_pdf.error}")
             continue
+        # 1. Prefer Gemini 2.5 Flash multimodal spatial page extraction (never flattens columns!)
+        parsed, vis_method = extract_structured_ad_with_gemini_multimodal(
+            res_pdf.content,
+            ext=".pdf",
+            store="Neco's Family Market",
+            source_url=pdf_url,
+            config=config,
+            loss_leader_keywords=ll_kws,
+            max_pages=max_pages,
+        )
+        if parsed:
+            logger.info("Extracted %d Neco's items from %s via %s", len(parsed), pdf_url, vis_method)
+            items.extend(parsed)
+            continue
+
+        # 2. Fallback: local OCR (Tesseract --psm 11 / macOS Vision) -> regex parser
         text, method = extract_pdf_text(
             res_pdf.content, use_vision_ocr=True, cache_dir=cache_dir, max_pages=max_pages
         )
@@ -1335,15 +1563,8 @@ def collect_necos_flyer(
             logger.warning(msg)
             errors.append(msg)
             continue
-        digest = hashlib.sha256(res_pdf.content).hexdigest()[:24]
-        parsed, gem_method = extract_structured_ocr_items_with_gemini(
-            text, file_hash=digest, store="Neco's Family Market", source_url=pdf_url, config=config, loss_leader_keywords=ll_kws
-        )
-        if parsed:
-            logger.info("Extracted %d Neco's items from %s via %s+%s", len(parsed), pdf_url, method, gem_method)
-        else:
-            parsed = parse_necos_ad_text(text, source_url=pdf_url, loss_leader_keywords=ll_kws)
-            logger.info("Extracted %d Neco's items from %s via %s", len(parsed), pdf_url, method)
+        parsed = parse_necos_ad_text(text, source_url=pdf_url, loss_leader_keywords=ll_kws)
+        logger.info("Extracted %d Neco's items from %s via %s", len(parsed), pdf_url, method)
         items.extend(parsed)
 
     return dedupe_regional_flyers(items), errors

@@ -341,15 +341,18 @@ def fetch_py_gasbuddy_quotes(
     max_age_days: int = 3,
     timeout_seconds: int = 12,
 ) -> Tuple[List[GasStationQuote], Optional[float], List[str]]:
-    """Fetch live station quotes using py-gasbuddy, catching APIError/LibraryError cleanly."""
+    """Fetch live station quotes using py-gasbuddy, logging exact failure diagnostics cleanly."""
     errors: List[str] = []
     quotes: List[GasStationQuote] = []
     trend_avg: Optional[float] = None
 
     try:
-        from py_gasbuddy.exceptions import APIError, LibraryError, MissingSearchData  # type: ignore
+        from py_gasbuddy.exceptions import APIError, CSRFTokenMissing, LibraryError, MissingSearchData  # type: ignore
     except ImportError as exc:
-        errors.append(f"py-gasbuddy unavailable: {exc}")
+        msg = f"py-gasbuddy unavailable (ImportError): {exc}"
+        logger.warning(msg)
+        print(f"  [gas:py-gasbuddy] {msg}")
+        errors.append(msg)
         return quotes, trend_avg, errors
 
     for z in zip_codes:
@@ -368,20 +371,33 @@ def fetch_py_gasbuddy_quotes(
                 quotes.extend(parsed)
                 if trend_avg is None and z_avg is not None:
                     trend_avg = z_avg
-        except (APIError, LibraryError, MissingSearchData) as exc:
-            msg = f"py-gasbuddy({z}) blocked/rate-limited ({type(exc).__name__}): {exc}"
+                print(
+                    f"  [gas:py-gasbuddy] zip={z} ok: parsed={len(parsed)} fresh quotes "
+                    f"(stations_dir={len(station_dir)}, trend_avg={z_avg})"
+                )
+            else:
+                msg = f"py-gasbuddy({z}) returned empty payload"
+                logger.warning(msg)
+                print(f"  [gas:py-gasbuddy] {msg}")
+                errors.append(msg)
+        except (CSRFTokenMissing, APIError, LibraryError, MissingSearchData) as exc:
+            detail = str(exc).strip() or repr(exc)
+            hint = " (likely Cloudflare/WAF block or CSRF token challenge on runner IP)" if isinstance(exc, (CSRFTokenMissing, LibraryError)) else ""
+            msg = f"py-gasbuddy({z}) failed [{type(exc).__name__}]: {detail}{hint}"
             logger.warning(msg)
+            print(f"  [gas:py-gasbuddy] {msg}")
             errors.append(msg)
-            # Stop immediately on rate-limit / Cloudflare block instead of hammering additional ZIPs
             break
         except (asyncio.TimeoutError, TimeoutError) as exc:
-            msg = f"py-gasbuddy({z}) timeout: {exc}"
+            msg = f"py-gasbuddy({z}) timeout after {timeout_seconds}s: {exc!r}"
             logger.warning(msg)
+            print(f"  [gas:py-gasbuddy] {msg}")
             errors.append(msg)
             break
         except Exception as exc:
-            msg = f"py-gasbuddy({z}) error ({type(exc).__name__}): {exc}"
+            msg = f"py-gasbuddy({z}) unexpected error [{type(exc).__name__}]: {exc!r}"
             logger.warning(msg)
+            print(f"  [gas:py-gasbuddy] {msg}")
             errors.append(msg)
             break
 

@@ -1,5 +1,5 @@
 {
-  "updated_at_cst": "2026-12-17 11:36 PM CST",
+  "updated_at_cst": "2026-12-17 11:45 PM CST",
   "gas": {
     "regular": {
       "net_price": 2.937,
@@ -42,5 +42,5 @@
     }
   ],
   "azure_cutoff": "2026-12-23",
-  "total_deals": 196
+  "total_deals": 189
 }

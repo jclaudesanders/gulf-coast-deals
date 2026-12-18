@@ -65,13 +65,22 @@ def _parse_iso(ts: Optional[str]) -> Optional[datetime]:
             return None
 
 
+def _is_aaa_fallback_entry(store: str, meta: Optional[Dict[str, Any]] = None) -> bool:
+    st_low = str(store or "").strip().lower()
+    if st_low.startswith("aaa ") or "aaa gulfport" in st_low or "aaa ms " in st_low:
+        return True
+    if isinstance(meta, dict) and meta.get("is_fallback_avg"):
+        return True
+    return False
+
+
 def prune_atl_cache(
     ledger: Dict[str, Dict[str, Any]],
     *,
     max_age_days: int = 45,
     as_of: Optional[datetime] = None,
 ) -> Dict[str, Dict[str, Any]]:
-    """Return a copy of ledger with entries older than max_age_days removed."""
+    """Return a copy of ledger with stale (>max_age_days) and AAA average fallback entries removed."""
     ref = as_of or datetime.now(timezone.utc)
     cutoff = ref - timedelta(days=max_age_days)
     cleaned: Dict[str, Dict[str, Any]] = {}
@@ -82,6 +91,11 @@ def prune_atl_cache(
         if last_seen is not None and last_seen < cutoff:
             continue
         if entry.get("lowest_price") is None or entry.get("last_price") is None:
+            continue
+        # Never persist AAA metro/state averages in atl_cache.json as if they were station quotes
+        if str(entry.get("source") or "") == "gas" and _is_aaa_fallback_entry(
+            str(entry.get("store") or ""), entry.get("meta")
+        ):
             continue
         # Enforce strict official retailer domain allowlist on loaded/saved cached deal URLs
         meta = entry.get("meta")
@@ -145,6 +159,8 @@ def get_cached_gas_entries(
     results: List[Dict[str, Any]] = []
     for entry in ledger.values():
         if str(entry.get("source") or "") != "gas":
+            continue
+        if _is_aaa_fallback_entry(str(entry.get("store") or ""), entry.get("meta")):
             continue
         dt = _parse_iso(entry.get("last_seen"))
         if dt is not None and dt < cutoff:
@@ -434,6 +450,9 @@ def update_atl_cache_from_db(
         if meta.get("is_cached_fallback"):
             continue
         if src == "gas":
+            # Never store AAA metro/state fallback averages in atl_cache.json as station prices
+            if _is_aaa_fallback_entry(str(r["store"]), meta):
+                continue
             ft = str(meta.get("fuel_type") or r["brand"] or "regular").lower()
             _upsert_entry(
                 store=str(r["store"]),

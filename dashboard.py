@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 from urllib.parse import urlparse
 
-from classifier import ALLOWED_CATEGORY_SET, load_category_cache, make_category_key
+from classifier import ALLOWED_CATEGORY_SET, heuristic_classify_item, load_category_cache, make_category_key
 from collectors.azure import get_azure_drop_fee_pct
 from collectors.common import (
     CST_TZ,
@@ -262,10 +262,10 @@ def classify_deal_quick_categories(
     *,
     llm_category: Optional[str] = None,
 ) -> List[str]:
-    """Return quick-filter category slugs (meat, penny, tools, auto, today) for a deal.
+    """Return quick-filter category slugs across all semantic categories plus penny/today overlays.
 
     Prefers the dynamic LLM/cached category (`llm_category`) when available,
-    falling back seamlessly to the local heuristic rules.
+    falling back seamlessly to `heuristic_classify_item()`.
     """
     cats: List[str] = []
     tags_low = {str(t).lower() for t in tags}
@@ -273,27 +273,21 @@ def classify_deal_quick_categories(
 
     resolved_llm = str(llm_category or "").strip().lower()
     if resolved_llm in ALLOWED_CATEGORY_SET:
-        if resolved_llm == "meat":
-            cats.append("meat")
-        elif resolved_llm == "tools":
-            cats.append("tools")
-        elif resolved_llm == "auto":
-            cats.append("auto")
+        primary = resolved_llm
     else:
-        if is_meat_deal(store, category, title, tags):
-            cats.append("meat")
-        if (
-            store == "Harbor Freight"
-            or category.lower() == "tools"
-            or _TOOLS_RE.search(combined)
-        ):
-            cats.append("tools")
-        if (
-            category.lower() == "auto"
-            or store in ("AutoZone", "O'Reilly Auto Parts", "Advance Auto Parts")
-            or _AUTO_RE.search(combined)
-        ):
-            cats.append("auto")
+        primary = heuristic_classify_item(store, title, existing_category=category, tags=tags)
+
+    if primary in (
+        "meat",
+        "pantry",
+        "dairy_produce",
+        "household",
+        "tools",
+        "auto",
+        "grill_outdoor",
+        "gas",
+    ):
+        cats.append(primary)
 
     if (
         any(
@@ -825,10 +819,10 @@ def render_dashboard_html(
   .watch-chip button {{
     border: none; background: transparent; color: inherit; font-weight: 700; cursor: pointer; padding: 0; font-size: 0.85rem;
   }}
-  .chips {{ display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; margin-bottom: 4px; }}
+  .chips {{ display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; margin-bottom: 4px; }}
   .chip {{
     border: 1px solid var(--border); background: var(--chip); color: var(--text);
-    padding: 6px 11px; border-radius: 999px; font-size: 0.8rem; white-space: nowrap; cursor: pointer;
+    padding: 6px 11px; border-radius: 999px; font-size: 0.8rem; white-space: nowrap; flex-shrink: 0; cursor: pointer;
   }}
   .chip.active {{ background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }}
   .chip.cat-active {{ background: var(--hot); color: #fff; border-color: var(--hot); font-weight: 600; }}
@@ -941,9 +935,14 @@ def render_dashboard_html(
     <div class="chips" id="catChips">
       <button type="button" class="chip cat-active" data-cat="ALL" onclick="selectCategory(this)">All Categories</button>
       <button type="button" class="chip" data-cat="meat" onclick="selectCategory(this)">🥩 Meat</button>
-      <button type="button" class="chip" data-cat="penny" onclick="selectCategory(this)">🏷️ Penny/.03</button>
+      <button type="button" class="chip" data-cat="pantry" onclick="selectCategory(this)">🛒 Pantry</button>
+      <button type="button" class="chip" data-cat="dairy_produce" onclick="selectCategory(this)">🥛 Dairy &amp; Produce</button>
+      <button type="button" class="chip" data-cat="household" onclick="selectCategory(this)">🧹 Household</button>
       <button type="button" class="chip" data-cat="tools" onclick="selectCategory(this)">🔧 Tools</button>
       <button type="button" class="chip" data-cat="auto" onclick="selectCategory(this)">🚗 Auto</button>
+      <button type="button" class="chip" data-cat="grill_outdoor" onclick="selectCategory(this)">🔥 Grill &amp; Outdoor</button>
+      <button type="button" class="chip" data-cat="gas" onclick="selectCategory(this)">⛽ Gas</button>
+      <button type="button" class="chip" data-cat="penny" onclick="selectCategory(this)">🏷️ Penny/.03</button>
       <button type="button" class="chip" data-cat="today" onclick="selectCategory(this)">🔥 Today Only</button>
     </div>
 
