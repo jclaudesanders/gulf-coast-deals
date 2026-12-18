@@ -183,7 +183,7 @@ def classify_deal_quick_categories(
     ):
         cats.append("penny")
     if (
-        store in ("Harbor Freight", "Ace Hardware")
+        store == "Harbor Freight"
         or category.lower() == "tools"
         or _TOOLS_RE.search(combined)
     ):
@@ -284,10 +284,20 @@ def render_dashboard_html(
         FROM deals_found
         WHERE tags_json NOT LIKE '%suppressed-fake-discount%'
         ORDER BY COALESCE(discount_pct, 0) DESC, score DESC, found_at DESC
-        LIMIT 250
+        LIMIT 400
         """
     ).fetchall()
-    deal_rows = [r for r in raw_deal_rows if not is_expired_url(r["url"])]
+    deal_rows: List[Any] = []
+    seen_deal_keys = set()
+    for r in raw_deal_rows:
+        if is_expired_url(r["url"]):
+            continue
+        clean_t = re.sub(r"^(?:\[(?:atl|today only)\]\s*)+", "", str(r["title"] or ""), flags=re.IGNORECASE)
+        dkey = (str(r["store"]).strip().lower(), " ".join(clean_t.lower().split()))
+        if dkey in seen_deal_keys:
+            continue
+        seen_deal_keys.add(dkey)
+        deal_rows.append(r)
 
     # 5. Staple Baselines (strictly private — omitted from public GitHub Pages HTML)
     staple_rows = (

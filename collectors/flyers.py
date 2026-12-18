@@ -183,7 +183,7 @@ def normalize_flyer_store(merchant: str) -> Optional[str]:
         return "Dick's Sporting Goods"
     if "office depot" in low or "officemax" in low or "office max" in low:
         return "Office Depot / OfficeMax"
-    if "ace hardware" in low:
+    if "ace hardware" in low or low == "ace" or re.search(r"\bace\s+(?:hardware|home|store|deals?)\b", low):
         return "Ace Hardware"
     return None
 

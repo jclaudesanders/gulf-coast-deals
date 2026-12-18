@@ -33,8 +33,8 @@ logger = logging.getLogger("gulf_coast_deals.atl_cache")
 
 DEFAULT_ATL_CACHE_PATH = PROJECT_ROOT / "data" / "atl_cache.json"
 
-PUBLIC_PRICE_SOURCES = ("gas", "flyer", "azure", "harbor_freight")
-PUBLIC_DEAL_SOURCES = ("flyer", "harbor_freight", "rss_deals")
+PUBLIC_PRICE_SOURCES = ("gas", "flyer", "azure", "harbor_freight", "ace_hardware")
+PUBLIC_DEAL_SOURCES = ("flyer", "harbor_freight", "ace_hardware", "rss_deals")
 
 
 def make_ledger_key(store: str, item: str) -> str:
@@ -218,7 +218,7 @@ def restore_missing_sections_from_cache(
     restored_per_store: Dict[str, int] = {}
     for entry in prior_ledger.values():
         src = str(entry.get("source") or "")
-        if src not in ("flyer", "harbor_freight", "rss_deals"):
+        if src not in ("flyer", "harbor_freight", "ace_hardware", "rss_deals"):
             continue
         dt = _parse_iso(entry.get("last_seen"))
         if dt is not None and dt < cutoff:
@@ -413,7 +413,7 @@ def update_atl_cache_from_db(
         SELECT source, store, brand, category, item_name, raw_price, effective_price,
                pack_size, pack_unit, normalized_unit, unit_price, url, metadata_json
         FROM price_history
-        WHERE source IN ('gas', 'flyer', 'azure', 'harbor_freight')
+        WHERE source IN ('gas', 'flyer', 'azure', 'harbor_freight', 'ace_hardware')
         ORDER BY observed_at ASC
         """
     ).fetchall()
@@ -470,7 +470,7 @@ def update_atl_cache_from_db(
                discount_pct, unit_price, unit, coupon_code, expires_at,
                is_big_deal, is_watchlist, score, tags_json, url, raw_json
         FROM deals_found
-        WHERE source IN ('flyer', 'harbor_freight', 'rss_deals')
+        WHERE source IN ('flyer', 'harbor_freight', 'ace_hardware', 'rss_deals')
           AND staple_id IS NULL
           AND tags_json NOT LIKE '%suppressed-fake-discount%'
         """

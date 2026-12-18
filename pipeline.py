@@ -16,6 +16,7 @@ from atl_cache import (
     restore_missing_sections_from_cache,
     update_atl_cache_from_db,
 )
+from collectors.ace_hardware import collect_ace_hardware
 from collectors.azure import collect_azure_prices, get_azure_drop_fee_pct
 from collectors.common import setup_logging
 from collectors.coupons import collect_coupons
@@ -47,6 +48,7 @@ COLLECTOR_REGISTRY = {
     "flyers": collect_flyers,
     "azure": collect_azure_prices,
     "harbor_freight": collect_harbor_freight,
+    "ace_hardware": collect_ace_hardware,
     "rss_deals": collect_rss_deals,
     "coupons": collect_coupons,
 }
@@ -88,7 +90,7 @@ def run_pipeline(
         for name in selected:
             fn = COLLECTOR_REGISTRY[name]
             try:
-                if name == "gas":
+                if name in ("gas", "ace_hardware"):
                     res = fn(db, config, fixtures_dir=fixtures_dir, atl_cache=prior_atl_cache)
                 else:
                     res = fn(db, config, fixtures_dir=fixtures_dir)
@@ -400,7 +402,7 @@ def generate_report(
         SELECT source, store, category, title, price, discount_pct, score, tags_json, is_itc, is_watchlist
         FROM deals_found
         WHERE category != 'restaurant'
-          AND (source IN ('rss_deals', 'harbor_freight', 'flyer') OR (source = 'matcher' AND category = 'auto'))
+          AND (source IN ('rss_deals', 'harbor_freight', 'flyer', 'ace_hardware') OR (source = 'matcher' AND category = 'auto'))
           AND (is_big_deal = 1 OR is_watchlist = 1)
           AND tags_json NOT LIKE '%suppressed-fake-discount%'
         ORDER BY score DESC, COALESCE(discount_pct, 0) DESC, found_at DESC

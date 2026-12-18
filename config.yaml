@@ -245,6 +245,7 @@ collectors:
       - "Dick's Sporting Goods"
       - "Office Depot / OfficeMax"
       - "Ace Hardware"
+      - "Ace"
       - "Ollie's Bargain Outlet"
       - "Tractor Supply"
     ocr_cache_dir: "data/ocr_cache"
@@ -355,6 +356,19 @@ collectors:
       - sku: "58154"
         name: "Quinn 66-Piece Master Bit Socket Set"
         target_price: 59.99
+
+  ace_hardware:
+    enabled: true
+    zip_code: "39560"
+    max_items: 25
+    apify_actor: "moggedhq~ace-hardware-scraper"
+    urls:
+      red_hot_buys: "https://www.acehardware.com/red-hot-buys"
+      sale: "https://www.acehardware.com/departments/deals"
+      local_ad: "https://www.acehardware.com/local-ad"
+      flipp_flyers: "https://backflipp.wishabi.com/flipp/flyers"
+      flipp_flyer_items: "https://backflipp.wishabi.com/flipp/flyers/{flyer_id}"
+      flipp_search: "https://backflipp.wishabi.com/flipp/items/search"
 
   rss_deals:
     enabled: true
