@@ -355,7 +355,7 @@ def render_dashboard_html(
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gulf Coast Deals — { _esc(home_zip) }</title>
+<title>Gulf Coast Deals</title>
 <style>
   :root {{
     --bg: #0f172a; --card: #1e293b; --card-alt: #162033; --border: #334155;
@@ -459,7 +459,7 @@ def render_dashboard_html(
 </head>
 <body>
   <header>
-    <h1>Gulf Coast Deals · {_esc(home_zip)}</h1>
+    <h1>Gulf Coast Deals</h1>
     <div class="sub">{header_sub}</div>
   </header>
 
