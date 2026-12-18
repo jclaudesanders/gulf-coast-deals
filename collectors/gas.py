@@ -782,7 +782,12 @@ def collect_gas_prices(
                 max_age_days=max_age_days,
             )
             if apify_err:
+                print(f"  [gas:apify] zip={home_zip} failed: {apify_err}")
                 errors.append(apify_err)
+            elif apify_quotes:
+                print(f"  [gas:apify] zip={home_zip} ok: parsed={len(apify_quotes)} fresh station quotes")
+            elif _resolve_apify_token(config):
+                print(f"  [gas:apify] zip={home_zip} returned 0 fresh station quotes")
             for q in apify_quotes:
                 quotes_by_fuel.setdefault(q.fuel_type, []).append(q)
 
