@@ -33,7 +33,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 from urllib.parse import urljoin
 
-from collectors.common import fetch_urls_parallel, fetch_with_retry, load_fixture_file, strip_html
+from collectors.common import clean_description, fetch_urls_parallel, fetch_with_retry, load_fixture_file, strip_html
 from db import DealsDB, PROJECT_ROOT, utc_now_iso
 from importer import detect_brand, match_existing_staple
 from units import calculate_unit_price, parse_flyer_price_expression, parse_pack_size
@@ -299,7 +299,8 @@ def parse_flipp_response(
         if not store:
             continue
 
-        name = str(entry.get("name") or entry.get("item_name") or "").strip()
+        raw_name = str(entry.get("name") or entry.get("item_name") or "").strip()
+        name = clean_description(raw_name, store=store)
         if not name:
             continue
 
@@ -897,7 +898,7 @@ def parse_independent_ad_text(
         # Clean item name (strip embedded price tokens)
         clean_name = _OCR_PRICE_TOKEN_RE.sub(" ", seg)
         clean_name = re.sub(r"[^A-Za-z0-9\s'&./-]", " ", clean_name)
-        clean_name = re.sub(r"\s+", " ", clean_name).strip(" -:|.,")
+        clean_name = clean_description(clean_name, store=store, max_len=85)
         if len(clean_name) < 3:
             clean_name = matched_kw.title()
         # Infer per-lb unit for butcher/meat cuts when no pack size appears

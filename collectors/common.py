@@ -212,6 +212,205 @@ def strip_html(raw: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+_PRESERVE_UPPER = {
+    "LED", "HDX", "DEWALT", "RYOBI", "CRAFTSMAN", "SAE", "USB", "HDMI", "HE", "HP",
+    "V20", "20V", "18V", "12V", "4V", "M18", "M12", "AA", "AAA", "PLA", "2K", "2K+",
+    "PEAK", "YETI", "NEBO", "DSG", "BIC", "OFF!", "USA", "USDA", "DIY", "BBQ", "AGM",
+    "MAX", "PRO", "II", "III", "IV", "XL", "XXL", "LG", "TV", "SSD", "NVME", "WIFI",
+    "LEGO", "NERF", "ACE", "ITC", "OEM", "DEF", "SUV", "RV", "AT", "RTX", "DPI",
+}
+
+_STORE_CLEAN_ALIASES: Dict[str, tuple[str, ...]] = {
+    "home depot": ("the home depot", "home depot", "hd"),
+    "lowe's": ("lowe's", "lowes"),
+    "best buy": ("best buy", "bestbuy"),
+    "autozone": ("autozone", "auto zone"),
+    "o'reilly auto parts": ("o'reilly auto parts", "oreilly auto parts", "o'reilly", "oreilly"),
+    "advance auto parts": ("advance auto parts", "advance auto"),
+    "dick's sporting goods": ("dick's sporting goods", "dicks sporting goods", "dick's"),
+    "office depot / officemax": ("office depot / officemax", "office depot", "officemax", "office max"),
+    "sam's club": ("sam's club", "sams club"),
+    "ace hardware": ("ace hardware", "ace"),
+    "dollar general": ("dollar general", "dg"),
+    "harbor freight": ("harbor freight", "hf"),
+    "tractor supply": ("tractor supply co", "tractor supply", "tsc"),
+    "rouses markets": ("rouses markets", "rouses"),
+    "greer's cashsaver": ("greer's cashsaver", "greers cashsaver", "greer's"),
+    "ollie's bargain outlet": ("ollie's bargain outlet", "ollies bargain outlet", "ollie's"),
+    "neco's family market": ("neco's family market", "necos family market", "neco's"),
+    "azure standard": ("azure standard",),
+    "walmart": ("walmart",),
+    "target": ("target",),
+    "michaels": ("michaels",),
+    "academy sports": ("academy sports + outdoors", "academy sports", "academy"),
+    "jcpenney": ("jcpenney", "jc penney", "jcp"),
+    "belk": ("belk",),
+    "winn-dixie": ("winn-dixie", "winn dixie"),
+    "aldi": ("aldi",),
+    "save a lot": ("save a lot", "save-a-lot"),
+}
+
+_LEADING_NOISE_PATTERNS = (
+    # Bracketed / parenthesized tags like [ATL], [TODAY ONLY], (YMMV)
+    re.compile(r"^(?:\[(?:atl|today\s+only|ymmv|clearance|hot|deal|ad|flyer|sale)\]\s*)+", re.IGNORECASE),
+    re.compile(r"^(?:\((?:ymmv|b&m|in-?store|clearance|online|local)\)\s*)+", re.IGNORECASE),
+    # Leading YMMV / B&M / clearance / flyer labels
+    re.compile(
+        r"^(?:ymmv|b&m|weekly\s+ad|red\s+hot\s+buys?|daily\s+deals?|deal\s+of\s+the\s+day|"
+        r"special\s+buy\s+of\s+the\s+day|in-?store\s+clearance|hidden\s+clearance|clearance(?:\s+deal)?)"
+        r"\s*(?:[:\-–—|/]+\s*|\s+)",
+        re.IGNORECASE,
+    ),
+    # Leading catalog/list bullets like "A. ", "B) ", "1. ", "• ", "* "
+    re.compile(r"^(?:[A-Z]\.\s+|[A-Z]\)\s+|\d{1,2}\)\s+|[•▪◆*#\-–—:|/]+\s+)"),
+    # Leading price-colon prefix like "$71.96: "
+    re.compile(r"^\$\d+(?:\.\d{2})?\s*[:\-–—]\s+"),
+    # Raw flyer filler lead-ins ("Select Jif peanut butter" -> "Jif peanut butter")
+    re.compile(r"^(?:select|assorted|save\s+on|shop)\s+", re.IGNORECASE),
+)
+
+_SKU_MODEL_INLINE_RE = re.compile(
+    r"\s*(?:[,(\-–—|]\s*)?\b(?:model|sku|item|part)\s*(?:#|no\.?|num\.?)?\s*[:#]?\s*[A-Z0-9][A-Z0-9\-]{3,16}\b\)?",
+    re.IGNORECASE,
+)
+_TRAILING_SKU_CODE_RE = re.compile(
+    r"(?:,\s*(?:[A-Z]{1,4}\d[A-Z0-9]{4,12}|\d{5,9})|\s+-\s+\d{5,8})\s*$"
+)
+_TRAILING_SHIPPING_RE = re.compile(
+    r"\s*\+\s*(?:free\s+(?:shipping|store\s+pickup|pickup|delivery|s/h)(?:\s+(?:w/|with|on|at)\b[^|]*)?|"
+    r"f/s\b[^|]*)(?=$|\s*[@|])",
+    re.IGNORECASE,
+)
+_TRAILING_NOISE_RE = re.compile(
+    r"(?:\s*,\s*priced\s+per\s+pound|\s+\bon\s+clearance\b.*$|\s+\b(?:ymmv|b&m)\b\.?$)",
+    re.IGNORECASE,
+)
+
+
+def _smart_title_word(word: str) -> str:
+    bare = word.strip("()\"',.-/")
+    if not bare:
+        return word
+    if bare.upper() in _PRESERVE_UPPER or re.search(r"\d", bare):
+        return word
+    if len(bare) <= 2 and bare.lower() in ("of", "in", "on", "to", "or", "at", "by", "w/", "a", "an", "x"):
+        return word.lower()
+    if "'" in word:
+        parts = word.split("'")
+        return parts[0].capitalize() + "'" + parts[1].lower()
+    if "-" in word:
+        return "-".join(p.capitalize() if p.upper() not in _PRESERVE_UPPER else p.upper() for p in word.split("-"))
+    return word.capitalize()
+
+
+def clean_description(
+    text: str,
+    store: Optional[str] = None,
+    *,
+    max_len: int = 115,
+) -> str:
+    """Normalize a product title/description into a crisp, readable display string.
+
+    Strips:
+      - HTML entities, trademark symbols (®, ™, ©), stray OCR symbols & broken dashes
+      - Leading badge/YMMV/clearance/catalog-bullet/price-colon/flyer filler prefixes
+      - Redundant store names (leading or trailing) and (Store / Brand) echoes
+      - Model/SKU tokens (Model #..., SKU ..., trailing 5-9 digit catalog codes)
+      - Boilerplate shipping suffixes and ALL-CAPS shouting
+    """
+    if not text:
+        return ""
+
+    orig = html.unescape(str(text)).strip()
+    s = orig
+    # Remove trademark noise and control/OCR garbage characters
+    s = re.sub(r"[®™©\u200b\ufeff]", "", s)
+    s = re.sub(r"[\r\n\t]+", " ", s)
+    s = re.sub(r"[~^_`|•▪◆]{1,}", " ", s)
+    s = re.sub(r"\s+", " ", s).strip()
+
+    # Build store alias regexes if store is known
+    store_aliases: tuple[str, ...] = ()
+    if store and store.strip():
+        st_low = store.strip().lower()
+        store_aliases = _STORE_CLEAN_ALIASES.get(st_low, (st_low,))
+
+    # Iteratively strip leading noise, YMMV, catalog bullets, and repeated store prefixes
+    for _ in range(5):
+        before = s
+        for pat in _LEADING_NOISE_PATTERNS:
+            s = pat.sub("", s).strip()
+        if store_aliases:
+            for alias in sorted(store_aliases, key=len, reverse=True):
+                esc = re.escape(alias).replace(r"\'", r"'?")
+                # Only strip store name when followed by punctuation, "clearance", "deal", or "daily"
+                # (preserves product names like "Ace Mini Tote Bag" or "Lowe's Essentials Batteries")
+                s = re.sub(
+                    rf"^(?:{esc})\s*(?:[:\-–—|]+\s+|(?:clearance|b&m|ymmv|deals?|daily\s+deals?)\s+)",
+                    "",
+                    s,
+                    flags=re.IGNORECASE,
+                ).strip()
+        s = s.lstrip(" -–—:|.,•*").strip()
+        if s == before:
+            break
+
+    # Remove redundant "(Store / Brand)" parenthetical from matcher titles
+    if store_aliases:
+        for alias in sorted(store_aliases, key=len, reverse=True):
+            esc = re.escape(alias).replace(r"\'", r"'?")
+            s = re.sub(rf"\(\s*{esc}\s*/[^)]{{1,45}}\)", "", s, flags=re.IGNORECASE)
+            # Remove trailing "@ Store", "at Store", "Store Clearance", "Store B&M", "Store YMMV"
+            s = re.sub(
+                rf"\s*(?:@|at|from)\s+{esc}\b(?:\s+(?:clearance|ymmv|b&m))?\.?\s*$",
+                "",
+                s,
+                flags=re.IGNORECASE,
+            )
+            s = re.sub(
+                rf"\s+{esc}\s+(?:clearance|b&m|ymmv)(?:\s+\$\d+(?:\.\d{{2}})?)?(?:\s+ymmv)?\s*$",
+                "",
+                s,
+                flags=re.IGNORECASE,
+            )
+            if alias == "hd":
+                s = re.sub(r"\s+HD\s*$", "", s)
+
+    # Remove inline Model # / SKU # tokens and trailing catalog/SKU numbers
+    s = _SKU_MODEL_INLINE_RE.sub("", s)
+    s = _TRAILING_SHIPPING_RE.sub("", s)
+    s = _TRAILING_NOISE_RE.sub("", s)
+    s = _TRAILING_SKU_CODE_RE.sub("", s)
+
+    # Second pass for any trailing store tag exposed after stripping shipping/YMMV
+    if store_aliases:
+        for alias in sorted(store_aliases, key=len, reverse=True):
+            esc = re.escape(alias).replace(r"\'", r"'?")
+            s = re.sub(rf"\s*(?:@|at)\s+{esc}\b\.?\s*$", "", s, flags=re.IGNORECASE)
+            s = re.sub(rf"\s+{esc}\s*$", "", s, flags=re.IGNORECASE)
+
+    # Clean broken OCR dashes & punctuation spacing
+    s = re.sub(r"([A-Za-z0-9])-\s+", r"\1 ", s)
+    s = re.sub(r"\s+([,.;:])", r"\1", s)
+    s = re.sub(r"\s{2,}", " ", s).strip(" -–—:|.,•*")
+
+    # Normalize ALL-CAPS shouting (e.g., Ollie's "ADULT SUEDE FUR-LINED COZY CLOGS")
+    letters = [ch for ch in s if ch.isalpha()]
+    if len(letters) >= 12 and (sum(1 for ch in letters if ch.isupper()) / len(letters)) >= 0.78:
+        s = " ".join(_smart_title_word(w) for w in s.split())
+
+    # Safety fallback if aggressive cleaning emptied the string
+    if len(s) < 3:
+        s = re.sub(r"[®™©]", "", orig)
+        s = re.sub(r"\s+", " ", s).strip()
+
+    if max_len and len(s) > max_len:
+        cut = s[: max_len - 1].rsplit(" ", 1)[0].rstrip(" ,;:-–—/")
+        s = (cut if len(cut) >= 15 else s[: max_len - 1].rstrip()) + "…"
+
+    return s
+
+
 def load_fixture_file(fixtures_dir: Optional[Path], filename: str) -> Optional[str]:
     if not fixtures_dir:
         return None

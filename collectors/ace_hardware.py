@@ -25,7 +25,7 @@ from typing import Any, Dict, List, Optional, Tuple
 import requests
 
 from atl_cache import DEFAULT_ATL_CACHE_PATH, load_atl_cache
-from collectors.common import fetch_urls_parallel, fetch_with_retry, load_fixture_file, strip_html
+from collectors.common import clean_description, fetch_urls_parallel, fetch_with_retry, load_fixture_file, strip_html
 from collectors.flyers import normalize_flyer_store, parse_flipp_response
 from db import DealsDB, PROJECT_ROOT, utc_now_iso
 
@@ -535,8 +535,9 @@ def collect_ace_hardware(
         if d.is_red_hot_buy:
             base_score += 10
 
+        clean_title = clean_description(d.title, store="Ace Hardware")
         db.record_price(
-            item_name=d.title,
+            item_name=clean_title,
             store="Ace Hardware",
             brand="Ace Hardware",
             category=cat,
@@ -560,8 +561,8 @@ def collect_ace_hardware(
             source="ace_hardware",
             store="Ace Hardware",
             category=cat,
-            title=d.title,
-            item_name=d.title,
+            title=clean_title,
+            item_name=clean_title,
             price=d.price,
             regular_price=d.regular_price,
             discount_pct=d.discount_pct,

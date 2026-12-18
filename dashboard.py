@@ -18,6 +18,7 @@ from typing import Any, Dict, List, Optional
 from urllib.parse import urlparse
 
 from collectors.azure import get_azure_drop_fee_pct
+from collectors.common import clean_description
 from db import DealsDB, PROJECT_ROOT
 
 logger = logging.getLogger("gulf_coast_deals.dashboard")
@@ -292,7 +293,7 @@ def render_dashboard_html(
     for r in raw_deal_rows:
         if is_expired_url(r["url"]):
             continue
-        clean_t = re.sub(r"^(?:\[(?:atl|today only)\]\s*)+", "", str(r["title"] or ""), flags=re.IGNORECASE)
+        clean_t = clean_description(str(r["title"] or ""), store=str(r["store"] or ""))
         dkey = (str(r["store"]).strip().lower(), " ".join(clean_t.lower().split()))
         if dkey in seen_deal_keys:
             continue
@@ -403,7 +404,7 @@ def render_dashboard_html(
     deal_items_html: List[str] = []
     for r in deal_rows:
         store = str(r["store"])
-        title = str(r["title"])
+        raw_title = str(r["title"])
         category = str(r["category"] or "")
         price = float(r["price"]) if r["price"] is not None else -1.0
         disc = float(r["discount_pct"]) if r["discount_pct"] is not None else 0.0
@@ -412,7 +413,17 @@ def render_dashboard_html(
         unit_name = str(r["unit"] or "").strip()
         tags = json.loads(r["tags_json"] or "[]")
         clean_url = sanitize_url(r["url"])
-        quick_cats = classify_deal_quick_categories(store, category, title, tags)
+        quick_cats = classify_deal_quick_categories(store, category, raw_title, tags)
+
+        display_title = clean_description(raw_title, store=store)
+        if public:
+            # Strip personal receipt baseline comparisons from public card titles
+            display_title = re.sub(
+                r"\s+\$\d+(?:\.\d{2})?/[a-z_]+\s+vs\s+\$\d+(?:\.\d{2})?/[a-z_]+\s+.*baseline\s*$",
+                "",
+                display_title,
+                flags=re.IGNORECASE,
+            ).strip() or display_title
 
         price_disp = f"${price:.2f}" if price >= 0 else "Promo"
         unit_disp = (
@@ -430,18 +441,32 @@ def render_dashboard_html(
             if disc >= 50
             else (f'<span class="badge badge-disc">-{disc:.0f}%</span>' if disc > 0 else "")
         )
+        tags_low = {str(t).lower() for t in tags}
+        today_badge = (
+            '<span class="badge badge-hot">TODAY ONLY</span>'
+            if ("today-only" in tags_low or "[today only]" in raw_title.lower())
+            else ""
+        )
+        atl_badge = (
+            '<span class="badge badge-atl">ATL</span>'
+            if ("atl" in tags_low or "[atl]" in raw_title.lower())
+            else ""
+        )
         drop_tags = [str(t) for t in tags if str(t).startswith("Dropped $")]
         drop_badge = (
             f'<span class="badge badge-drop">↓ {_esc(drop_tags[0])}</span>'
             if drop_tags
             else ""
         )
-        display_tags = [t for t in tags if not str(t).startswith("Dropped $")][:4]
+        display_tags = [
+            t for t in tags
+            if not str(t).startswith("Dropped $") and str(t).lower() not in ("atl", "today-only")
+        ][:4]
         tag_pills = "".join(f'<span class="tag">{_esc(t)}</span>' for t in display_tags)
         link_html = (
-            f'<a class="deal-link" href="{html.escape(clean_url, quote=True)}" target="_blank" rel="noopener noreferrer">{_esc(title)}</a>'
+            f'<a class="deal-link" href="{html.escape(clean_url, quote=True)}" target="_blank" rel="noopener noreferrer">{_esc(display_title)}</a>'
             if clean_url
-            else _esc(title)
+            else _esc(display_title)
         )
         code_btn = (
             f'<button type="button" class="copy-btn sm" data-code="{_esc(r["coupon_code"])}" onclick="copyCode(this)">{_esc(r["coupon_code"])} ⧉</button>'
@@ -454,9 +479,9 @@ def render_dashboard_html(
             f'data-cats="{_esc(",".join(quick_cats))}" '
             f'data-disc="{disc:.2f}" data-price="{price if price >= 0 else 999999:.2f}" '
             f'data-perlb="{per_lb_sort:.4f}" data-score="{score}" '
-            f'data-text="{_esc((store + " " + title + " " + " ".join(tags) + " " + category).lower())}">'
+            f'data-text="{_esc((store + " " + display_title + " " + " ".join(tags) + " " + category).lower())}">'
             f'<div class="row-top"><span class="store-pill">{_esc(store)}</span>'
-            f'<div class="badge-row">{drop_badge} {disc_badge} {code_btn}</div></div>'
+            f'<div class="badge-row">{today_badge} {atl_badge} {drop_badge} {disc_badge} {code_btn}</div></div>'
             f'<div class="item-title">{link_html}</div>'
             f'<div class="price-line"><strong>{price_disp}</strong>{unit_disp} {reg_disp}</div>'
             f'<div class="tags">{tag_pills}</div>'
@@ -548,21 +573,33 @@ def render_dashboard_html(
     position: sticky; top: 0; z-index: 20; background: var(--bg);
     padding: 8px 0 10px; border-bottom: 1px solid var(--border); margin-bottom: 12px;
   }}
-  .search-row {{ display: flex; gap: 8px; margin-bottom: 8px; }}
-  #searchInput, #watchInput {{
-    flex: 1; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border);
-    background: var(--card); color: var(--text); font-size: 0.95rem;
+  .search-row {{ display: flex; gap: 8px; margin-bottom: 8px; width: 100%; }}
+  #searchInput {{
+    flex: 1; min-width: 0; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text); font-size: 0.95rem; box-sizing: border-box;
+  }}
+  #watchInput {{
+    display: block; width: 100%; max-width: 100%; min-width: 0; padding: 9px 12px;
+    border-radius: 10px; border: 1px solid var(--border); background: var(--card);
+    color: var(--text); font-size: 0.95rem; box-sizing: border-box;
   }}
   .sort-btn, .watch-btn {{
     padding: 0 12px; border-radius: 10px; border: 1px solid var(--border);
     background: var(--card); color: var(--accent); font-weight: 600; font-size: 0.82rem; white-space: nowrap; cursor: pointer;
+    box-sizing: border-box;
+  }}
+  .watch-btn {{
+    width: 100%; min-width: 0; padding: 8px 10px; min-height: 36px;
+    overflow: hidden; text-overflow: ellipsis; text-align: center;
   }}
   .watch-btn.active {{ background: var(--warn); color: #0f172a; border-color: var(--warn); }}
   .watchlist-bar {{
+    width: 100%; max-width: 100%; overflow: hidden; box-sizing: border-box;
     background: var(--card-alt); border: 1px solid var(--border); border-radius: 10px;
     padding: 8px 10px; margin-bottom: 8px;
   }}
-  .watch-row {{ display: flex; gap: 6px; align-items: center; }}
+  .watch-stack {{ display: flex; flex-direction: column; gap: 6px; width: 100%; }}
+  .watch-actions {{ display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }}
   .watch-chips {{ display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }}
   .watch-chip {{
     display: inline-flex; align-items: center; gap: 5px; font-size: 0.76rem; font-weight: 600;
@@ -620,6 +657,7 @@ def render_dashboard_html(
   .muted {{ color: var(--muted); font-size: 0.8rem; }}
   .badge {{ font-size: 0.74rem; font-weight: 700; padding: 2px 7px; border-radius: 6px; color: #fff; }}
   .badge-win {{ background: var(--win); }}
+  .badge-atl {{ background: #7c3aed; }}
   .badge-drop {{ background: #15803d; }}
   .badge-local {{ background: #64748b; }}
   .badge-hot {{ background: var(--hot); }}
@@ -660,10 +698,12 @@ def render_dashboard_html(
     </div>
 
     <div class="watchlist-bar">
-      <div class="watch-row">
-        <input id="watchInput" type="text" placeholder="My Watchlist (device-only, e.g. ground beef, shrimp, 5w-30)..." onkeydown="if(event.key==='Enter'){{event.preventDefault();addWatchTerm();}}">
-        <button type="button" class="watch-btn" onclick="addWatchTerm()">+ Add</button>
-        <button id="watchOnlyBtn" type="button" class="watch-btn" onclick="toggleWatchOnly()">★ Watchlist (<span id="watchHitCount">0</span>)</button>
+      <div class="watch-stack">
+        <input id="watchInput" type="text" placeholder="My Watchlist (saved on this device)" onkeydown="if(event.key==='Enter'){{event.preventDefault();addWatchTerm();}}">
+        <div class="watch-actions">
+          <button type="button" class="watch-btn" onclick="addWatchTerm()">+ Add</button>
+          <button id="watchOnlyBtn" type="button" class="watch-btn" onclick="toggleWatchOnly()">★ Watchlist (<span id="watchHitCount">0</span>)</button>
+        </div>
       </div>
       <div class="watch-chips" id="watchChips"></div>
     </div>
