@@ -24,6 +24,7 @@ from typing import Any, Dict, List, Optional
 
 import requests
 
+from collectors.common import is_date_expired_cst, is_expired_text_or_url, resolve_deal_url
 from dashboard import is_expired_url, sanitize_url
 from db import DealsDB, PROJECT_ROOT, utc_now_iso
 
@@ -339,7 +340,7 @@ def check_and_push_ntfy_alerts(
             db.mark_deal_alerted(int(deal["id"]), alerted_at=persisted[deal_hash])
             skipped_persisted += 1
             continue
-        if is_expired_url(deal.get("url")):
+        if is_expired_url(deal.get("url")) or is_date_expired_cst(deal.get("expires_at")) or is_expired_text_or_url(deal.get("title"), deal.get("url")):
             continue
         if not is_urgent_steal(deal, config):
             continue
@@ -348,7 +349,11 @@ def check_and_push_ntfy_alerts(
             break
 
         title, body, priority = format_ntfy_deal_payload(deal)
-        click_target = sanitize_url(deal.get("url")) or fallback_click_url
+        click_target = (
+            sanitize_url(deal.get("url"))
+            or resolve_deal_url(str(deal.get("store") or ""), str(deal.get("title") or ""), deal.get("url"))
+            or fallback_click_url
+        )
         ok, _ = send_ntfy_push(
             title,
             body,

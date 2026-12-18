@@ -27,6 +27,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
+from collectors.common import resolve_deal_url
 from db import DealsDB, PROJECT_ROOT, utc_now_iso
 
 logger = logging.getLogger("gulf_coast_deals.atl_cache")
@@ -459,7 +460,7 @@ def update_atl_cache_from_db(
                     "effective_price": float(r["effective_price"]),
                     "pack_size": float(r["pack_size"] or 1.0),
                     "pack_unit": r["pack_unit"],
-                    "url": r["url"] or "",
+                    "url": resolve_deal_url(str(r["store"]), str(r["item_name"]), r["url"]),
                 },
             )
 
@@ -502,7 +503,7 @@ def update_atl_cache_from_db(
                 "is_watchlist": bool(r["is_watchlist"]),
                 "score": int(r["score"] or 0),
                 "tags": tags,
-                "url": r["url"] or "",
+                "url": resolve_deal_url(str(r["store"]), str(r["item_name"] or r["title"]), r["url"]),
             },
         )
 

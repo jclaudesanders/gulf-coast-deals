@@ -9,13 +9,17 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
+from datetime import date, datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence
-from urllib.parse import urlparse
+from urllib.parse import quote, quote_plus, urlparse
+from zoneinfo import ZoneInfo
 
 import requests
 
 from db import PROJECT_ROOT
+
+CST_TZ = ZoneInfo("America/Chicago")
 
 _DOMAIN_LOCKS_GUARD = threading.Lock()
 _DOMAIN_LOCKS: Dict[str, threading.Lock] = {}
@@ -409,6 +413,159 @@ def clean_description(
         s = (cut if len(cut) >= 15 else s[: max_len - 1].rstrip()) + "…"
 
     return s
+
+
+# ---------------- Direct Store URL Resolution & Expiration Helpers ----------------
+
+STORE_SEARCH_URLS: Dict[str, str] = {
+    "tractor supply": "https://www.tractorsupply.com/tsc/search/{query_plus}",
+    "home depot": "https://www.homedepot.com/s/{query_path}",
+    "lowe's": "https://www.lowes.com/search?searchTerm={query_plus}",
+    "walmart": "https://www.walmart.com/search?q={query_plus}",
+    "sam's club": "https://www.samsclub.com/s/{query_path}",
+    "harbor freight": "https://www.harborfreight.com/search?q={query_plus}",
+    "ace hardware": "https://www.acehardware.com/search?query={query_plus}",
+    "rouses markets": "https://www.rouses.com/search/?q={query_plus}",
+    "dollar general": "https://www.dollargeneral.com/product-search.html?q={query_plus}",
+    "aldi": "https://www.aldi.us/results?q={query_plus}",
+    "winn-dixie": "https://www.winndixie.com/search?q={query_plus}",
+    "target": "https://www.target.com/s?searchTerm={query_plus}",
+    "best buy": "https://www.bestbuy.com/site/searchpage.jsp?st={query_plus}",
+    "academy sports": "https://www.academy.com/search?searchTerm={query_plus}",
+    "michaels": "https://www.michaels.com/search?q={query_plus}",
+    "autozone": "https://www.autozone.com/searchresult?searchText={query_plus}",
+    "o'reilly auto parts": "https://www.oreillyauto.com/search?q={query_plus}",
+    "advance auto parts": "https://shop.advanceautoparts.com/web/PartSearchCmd?searchTerm={query_plus}",
+    "jcpenney": "https://www.jcpenney.com/s?searchTerm={query_plus}",
+    "belk": "https://www.belk.com/search/?q={query_plus}",
+    "dick's sporting goods": "https://www.dickssportinggoods.com/search/SearchDisplay?searchTerm={query_plus}",
+    "office depot / officemax": "https://www.officedepot.com/catalog/search.do?Ntt={query_plus}",
+    "save a lot": "https://savealot.com/grocery-stores/search/?q={query_plus}",
+    "greer's cashsaver": "https://www.greers.com/weekly-ad",
+    "ollie's bargain outlet": "https://www.ollies.us/currentflyer/",
+    "neco's family market": "https://necosfamilymarket.com/",
+    "froogle's": "https://www.froogels.com/",
+    "azure standard": "https://www.azurestandard.com/shop/search/{query_plus}",
+}
+
+_EXPIRED_TEXT_RE = re.compile(
+    r"(?:/expired/|\bexpired\b|\bno\s+longer\s+available\b|\b(?:deal|offer|sale|promo|flyer|ad)\s+ended\b|\bended\b)",
+    re.IGNORECASE,
+)
+
+
+def is_flipp_or_wishabi_url(url: Any) -> bool:
+    """Return True if a URL points to flipp.com or wishabi.com."""
+    if not url:
+        return False
+    low = str(url).strip().lower()
+    if "flipp.com" in low or "wishabi.com" in low:
+        return True
+    host = (urlparse(low).netloc or "").lower()
+    return host.endswith("flipp.com") or host.endswith("wishabi.com")
+
+
+def is_expired_text_or_url(text: Any = "", url: Any = "") -> bool:
+    """Return True if item text or URL indicates an expired/ended/unavailable offer."""
+    combined = f"{text or ''} {url or ''}".strip()
+    if not combined:
+        return False
+    return bool(_EXPIRED_TEXT_RE.search(combined))
+
+
+def parse_cst_date(raw: Any) -> Optional[date]:
+    """Parse an ISO timestamp or date string into a local America/Chicago date."""
+    if not raw:
+        return None
+    s = str(raw).strip()
+    if not s:
+        return None
+    # ISO timestamp with optional timezone offset
+    if "T" in s or " " in s:
+        iso = s[:-1] + "+00:00" if s.endswith("Z") else s
+        try:
+            dt = datetime.fromisoformat(iso)
+            if dt.tzinfo is not None:
+                return dt.astimezone(CST_TZ).date()
+            return dt.date()
+        except ValueError:
+            pass
+    for fmt in ("%Y-%m-%d", "%m/%d/%Y", "%m/%d/%y", "%m-%d-%Y"):
+        try:
+            return datetime.strptime(s[:10], fmt).date()
+        except ValueError:
+            continue
+    return None
+
+
+def is_date_expired_cst(raw_date: Any, *, as_of_cst: Optional[datetime] = None) -> bool:
+    """Return True if raw_date is strictly before today's date in America/Chicago (CST/CDT)."""
+    parsed = parse_cst_date(raw_date)
+    if parsed is None:
+        return False
+    now_cst = (as_of_cst.astimezone(CST_TZ) if (as_of_cst and as_of_cst.tzinfo) else (as_of_cst or datetime.now(CST_TZ)))
+    return parsed < now_cst.date()
+
+
+def build_store_search_url(store: str, item_name: str) -> str:
+    """Build a direct search URL on the retailer's own website for a cleaned product name."""
+    if not store:
+        return ""
+    tpl = STORE_SEARCH_URLS.get(store.strip().lower())
+    if not tpl:
+        return ""
+    if "{query_plus}" not in tpl and "{query_path}" not in tpl:
+        return tpl
+
+    cleaned = clean_description(item_name or "", store=store, max_len=72)
+    # Strip trailing prices/ellipses so store search queries return exact product hits
+    cleaned = re.sub(r"\s*\$\d+(?:\.\d{2})?(?:/[a-z]+)?\b", "", cleaned, flags=re.IGNORECASE)
+    cleaned = cleaned.rstrip(" ….,;:-/")
+    if not cleaned:
+        cleaned = store.strip()
+
+    return tpl.format(
+        query_plus=quote_plus(cleaned),
+        query_path=quote(cleaned, safe=""),
+    )
+
+
+def _extract_clean_http_url(raw: Any) -> str:
+    if not raw:
+        return ""
+    text = str(raw).strip().replace(r"\/", "/").strip('"').strip("'")
+    if not text.lower().startswith(("http://", "https://")):
+        return ""
+    if is_expired_text_or_url(url=text) or is_flipp_or_wishabi_url(text):
+        return ""
+    parsed = urlparse(text)
+    if parsed.scheme.lower() not in ("http", "https") or not parsed.netloc or "." not in parsed.netloc:
+        return ""
+    if any(ch.isspace() for ch in text):
+        return ""
+    return text
+
+
+def resolve_deal_url(
+    store: str,
+    item_name: str,
+    raw_url: Any = None,
+    *,
+    extra_candidates: Optional[Sequence[Any]] = None,
+) -> str:
+    """Resolve a direct retailer URL, NEVER returning flipp.com or wishabi.com.
+
+    1. Prefer any clean non-Flipp/non-Wishabi/non-expired URL from extra_candidates or raw_url.
+    2. Otherwise, generate a clean direct search URL on the retailer's website.
+    """
+    candidates: List[Any] = list(extra_candidates or [])
+    if raw_url is not None:
+        candidates.append(raw_url)
+    for cand in candidates:
+        clean = _extract_clean_http_url(cand)
+        if clean:
+            return clean
+    return build_store_search_url(store, item_name)
 
 
 def load_fixture_file(fixtures_dir: Optional[Path], filename: str) -> Optional[str]:

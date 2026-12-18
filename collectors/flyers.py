@@ -33,7 +33,16 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 from urllib.parse import urljoin
 
-from collectors.common import clean_description, fetch_urls_parallel, fetch_with_retry, load_fixture_file, strip_html
+from collectors.common import (
+    clean_description,
+    fetch_urls_parallel,
+    fetch_with_retry,
+    is_date_expired_cst,
+    is_expired_text_or_url,
+    load_fixture_file,
+    resolve_deal_url,
+    strip_html,
+)
 from db import DealsDB, PROJECT_ROOT, utc_now_iso
 from importer import detect_brand, match_existing_staple
 from units import calculate_unit_price, parse_flyer_price_expression, parse_pack_size
@@ -281,13 +290,30 @@ def parse_flipp_response(
     default_zip: str = "39560",
     store_override: Optional[str] = None,
     flyer_url: str = "",
+    *,
+    as_of_cst: Optional[datetime] = None,
 ) -> List[FlyerItem]:
-    """Parse Flipp JSON payload (both /flipp/items/search and /flipp/flyers/{id})."""
+    """Parse Flipp JSON payload (both /flipp/items/search and /flipp/flyers/{id}).
+
+    Drops expired flyers/items (valid_to in past CST or expired/ended text/URL)
+    and resolves every item to a direct retailer URL (never flipp.com/wishabi.com).
+    """
     items: List[FlyerItem] = []
     try:
         data = json.loads(raw_text)
     except ValueError:
         return items
+
+    # Skip whole flyer if top-level flyer metadata is already expired in CST
+    if isinstance(data, dict):
+        top_valid_to = data.get("valid_to") or data.get("expires_at") or data.get("end_date")
+        if is_date_expired_cst(top_valid_to, as_of_cst=as_of_cst):
+            return items
+        if is_expired_text_or_url(
+            text=f"{data.get('name') or ''} {data.get('description') or ''}",
+            url=str(data.get("url") or ""),
+        ):
+            return items
 
     raw_items = data.get("items", []) if isinstance(data, dict) else data
     if not isinstance(raw_items, list):
@@ -299,7 +325,29 @@ def parse_flipp_response(
         if not store:
             continue
 
+        # Drop expired items based on valid_to / expires_at / end_date (CST) or stale post_date
+        raw_valid_to = entry.get("valid_to") or entry.get("expires_at") or entry.get("end_date")
+        if is_date_expired_cst(raw_valid_to, as_of_cst=as_of_cst):
+            continue
+        post_date = entry.get("post_date")
+        if not raw_valid_to and post_date:
+            # Skip items whose post_date itself is older than 21 days with no valid_to
+            from collectors.common import CST_TZ, parse_cst_date
+            pd = parse_cst_date(post_date)
+            ref_d = (as_of_cst.astimezone(CST_TZ) if (as_of_cst and as_of_cst.tzinfo) else (as_of_cst or datetime.now(CST_TZ))).date()
+            if pd is not None and (ref_d - pd).days > 21:
+                continue
+
         raw_name = str(entry.get("name") or entry.get("item_name") or "").strip()
+        raw_desc = str(entry.get("description") or "")
+        raw_story = str(entry.get("sale_story") or "")
+        raw_urls_concat = " ".join(
+            str(entry.get(k) or "")
+            for k in ("external_url", "merchant_url", "product_url", "deep_link", "url")
+        )
+        if is_expired_text_or_url(text=f"{raw_name} {raw_desc} {raw_story}", url=raw_urls_concat):
+            continue
+
         name = clean_description(raw_name, store=store)
         if not name:
             continue
@@ -326,9 +374,20 @@ def parse_flipp_response(
         if disc_pct is None and reg_price and reg_price > price:
             disc_pct = round(((reg_price - price) / reg_price) * 100.0, 1)
 
-        valid_to = str(entry.get("valid_to") or entry.get("expires_at") or "")[:10] or None
-        url = str(entry.get("url") or entry.get("clipping_image_url") or flyer_url)
-        desc = str(entry.get("description") or "")
+        valid_to = str(raw_valid_to or "")[:10] or None
+        url = resolve_deal_url(
+            store,
+            name,
+            raw_url=entry.get("url"),
+            extra_candidates=(
+                entry.get("external_url"),
+                entry.get("merchant_url"),
+                entry.get("product_url"),
+                entry.get("deep_link"),
+                flyer_url,
+            ),
+        )
+        desc = raw_desc
         if promo_note and promo_note.lower() not in desc.lower():
             desc = f"{promo_note} · {desc}".strip(" ·")
         if promo_note and "bogo" in promo_note.lower() and disc_pct is None:
@@ -372,14 +431,25 @@ def parse_flipp_response(
 def select_primary_flyers_by_store(
     flyer_metas: List[Dict[str, Any]],
     allowed_stores: Optional[set[str]] = None,
+    *,
+    as_of_cst: Optional[datetime] = None,
 ) -> List[Dict[str, Any]]:
-    """Pick the best 1 primary weekly/current circular per target merchant, deduplicated by flyer ID."""
+    """Pick the best 1 non-expired primary weekly/current circular per target merchant, deduplicated by flyer ID."""
     by_store: Dict[str, List[Dict[str, Any]]] = {}
     seen_ids: Dict[int, Dict[str, Any]] = {}
 
     for fm in flyer_metas:
         fid = fm.get("id")
         if fid is None:
+            continue
+        # Drop expired flyers before fetching items
+        f_valid_to = fm.get("valid_to") or fm.get("expires_at") or fm.get("end_date")
+        if is_date_expired_cst(f_valid_to, as_of_cst=as_of_cst):
+            continue
+        if is_expired_text_or_url(
+            text=f"{fm.get('name') or ''} {fm.get('description') or ''}",
+            url=str(fm.get("url") or fm.get("external_url") or ""),
+        ):
             continue
         store = normalize_flyer_store(str(fm.get("merchant") or ""))
         if not store:
@@ -1188,13 +1258,12 @@ def collect_flyers(
             fid = fm["id"]
             store = fm["_store"]
             f_zips = fm.get("_zips", [home_zip])
-            web_flyer_url = f"https://flipp.com/flyer/{fid}"
             if res_it.ok:
                 parsed = parse_flipp_response(
                     res_it.text,
                     default_zip=f_zips[0],
                     store_override=store,
-                    flyer_url=web_flyer_url,
+                    flyer_url="",
                 )
                 for p in parsed:
                     p.zips = sorted(set(f_zips))

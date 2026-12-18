@@ -18,7 +18,13 @@ from typing import Any, Dict, List, Optional
 from urllib.parse import urlparse
 
 from collectors.azure import get_azure_drop_fee_pct
-from collectors.common import clean_description
+from collectors.common import (
+    build_store_search_url,
+    clean_description,
+    is_date_expired_cst,
+    is_expired_text_or_url,
+    is_flipp_or_wishabi_url,
+)
 from db import DealsDB, PROJECT_ROOT
 
 logger = logging.getLogger("gulf_coast_deals.dashboard")
@@ -96,11 +102,10 @@ def is_expired_url(raw_url: Any) -> bool:
 
 
 def sanitize_url(raw_url: Any) -> str:
-    """Return a clean http(s) web URL or '' if invalid/raw-API/expired/non-http.
+    """Return a clean direct http(s) retailer URL or '' if invalid/Flipp/Wishabi/expired/non-http.
 
     - Extracts URLs from dicts, JSON strings, or backslash-escaped strings.
-    - Rewrites Flipp's raw JSON API endpoint (backflipp.wishabi.com/flipp/flyers/<id>)
-      to the human-readable https://flipp.com/flyer/<id> URL.
+    - Rejects flipp.com and wishabi.com URLs (callers resolve direct store search URLs instead).
     - Rejects /expired/ URLs and non-http(s) schemes (javascript:, data:, file:, relative).
     """
     if raw_url is None:
@@ -134,19 +139,13 @@ def sanitize_url(raw_url: Any) -> str:
             return ""
         text = m_http.group(0).rstrip(".,);]}")
 
-    if is_expired_url(text):
+    if is_expired_url(text) or is_flipp_or_wishabi_url(text):
         return ""
-
-    m_flipp = _FLIPP_API_FLYER_RE.match(text)
-    if m_flipp:
-        return f"https://flipp.com/flyer/{m_flipp.group(1)}"
 
     parsed = urlparse(text)
     if parsed.scheme.lower() not in ("http", "https"):
         return ""
     if not parsed.netloc or "." not in parsed.netloc or any(ch.isspace() for ch in text):
-        return ""
-    if parsed.netloc.lower() == "backflipp.wishabi.com":
         return ""
     return text
 
@@ -291,7 +290,7 @@ def render_dashboard_html(
     deal_rows: List[Any] = []
     seen_deal_keys = set()
     for r in raw_deal_rows:
-        if is_expired_url(r["url"]):
+        if is_expired_url(r["url"]) or is_date_expired_cst(r["expires_at"]) or is_expired_text_or_url(r["title"], r["url"]):
             continue
         clean_t = clean_description(str(r["title"] or ""), store=str(r["store"] or ""))
         dkey = (str(r["store"]).strip().lower(), " ".join(clean_t.lower().split()))
@@ -412,7 +411,8 @@ def render_dashboard_html(
         unit_price = float(r["unit_price"]) if r["unit_price"] is not None else None
         unit_name = str(r["unit"] or "").strip()
         tags = json.loads(r["tags_json"] or "[]")
-        clean_url = sanitize_url(r["url"])
+        raw_url_str = str(r["url"] or "").strip()
+        clean_url = sanitize_url(raw_url_str)
         quick_cats = classify_deal_quick_categories(store, category, raw_title, tags)
 
         display_title = clean_description(raw_title, store=store)
@@ -424,6 +424,11 @@ def render_dashboard_html(
                 display_title,
                 flags=re.IGNORECASE,
             ).strip() or display_title
+
+        # Never link to Flipp/Wishabi snippets; resolve direct store search URL unless raw_url is unsafe (e.g. javascript:)
+        is_unsafe_scheme = bool(re.match(r"^(?:javascript|data|vbscript|file):", raw_url_str, re.IGNORECASE))
+        if not clean_url and not is_unsafe_scheme:
+            clean_url = build_store_search_url(store, display_title)
 
         price_disp = f"${price:.2f}" if price >= 0 else "Promo"
         unit_disp = (

@@ -25,7 +25,16 @@ from typing import Any, Dict, List, Optional, Tuple
 import requests
 
 from atl_cache import DEFAULT_ATL_CACHE_PATH, load_atl_cache
-from collectors.common import clean_description, fetch_urls_parallel, fetch_with_retry, load_fixture_file, strip_html
+from collectors.common import (
+    clean_description,
+    fetch_urls_parallel,
+    fetch_with_retry,
+    is_date_expired_cst,
+    is_expired_text_or_url,
+    load_fixture_file,
+    resolve_deal_url,
+    strip_html,
+)
 from collectors.flyers import normalize_flyer_store, parse_flipp_response
 from db import DealsDB, PROJECT_ROOT, utc_now_iso
 
@@ -341,6 +350,10 @@ def fetch_ace_flipp_deals(
     if res_list.ok:
         try:
             for fm in json.loads(res_list.text).get("flyers", []):
+                if is_date_expired_cst(fm.get("valid_to") or fm.get("expires_at") or fm.get("end_date")):
+                    continue
+                if is_expired_text_or_url(text=str(fm.get("name") or ""), url=str(fm.get("url") or "")):
+                    continue
                 if normalize_flyer_store(str(fm.get("merchant") or "")) == "Ace Hardware":
                     fid = fm.get("id")
                     if fid is not None and int(fid) not in ace_flyer_ids:
@@ -356,19 +369,19 @@ def fetch_ace_flipp_deals(
             if not res_it.ok:
                 errors.append(f"Ace Flipp flyer({fid}): {res_it.error}")
                 continue
-            web_url = f"https://flipp.com/flyer/{fid}"
             for it in parse_flipp_response(
-                res_it.text, default_zip=zip_code, store_override="Ace Hardware", flyer_url=web_url
+                res_it.text, default_zip=zip_code, store_override="Ace Hardware", flyer_url=""
             ):
                 if _ACE_LOW_SIGNAL_RE.search(it.item_name):
                     continue
+                direct_url = resolve_deal_url("Ace Hardware", it.item_name, it.url)
                 deals.append(
                     AceDeal(
                         title=it.item_name,
                         price=it.price,
                         regular_price=it.regular_price,
                         discount_pct=it.discount_pct,
-                        url=web_url,
+                        url=direct_url,
                         valid_to=it.valid_to,
                         description=it.description or "Ace Hardware Red Hot Buys / Ad Special",
                         is_red_hot_buy=True,
@@ -429,13 +442,15 @@ def load_cached_ace_deals(
         title = str(meta.get("title") or entry.get("item") or "").strip()
         if not title:
             continue
+        if is_date_expired_cst(meta.get("expires_at")) or is_expired_text_or_url(title, meta.get("url")):
+            continue
         cached.append(
             AceDeal(
                 title=title,
                 price=round(price, 2),
                 regular_price=meta.get("regular_price"),
                 discount_pct=meta.get("discount_pct"),
-                url=str(meta.get("url") or "https://www.acehardware.com/red-hot-buys"),
+                url=resolve_deal_url("Ace Hardware", title, meta.get("url")),
                 valid_to=meta.get("expires_at"),
                 description="Ace Hardware cached fallback",
                 is_red_hot_buy=True,
