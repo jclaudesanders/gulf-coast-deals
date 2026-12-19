@@ -1,1 +1,423 @@
-{}
+{
+  "910121f2ed1ea8886cbb3bf6": {
+    "cached_at": "2026-12-19T16:08:41+00:00",
+    "method": "gemini_vision",
+    "structured_items": [
+      {
+        "department": "meat",
+        "item": "Rump Roast",
+        "price": 5.49,
+        "unit": "lb"
+      },
+      {
+        "department": "meat",
+        "item": "Ham",
+        "price": 2.69,
+        "unit": "lb"
+      },
+      {
+        "department": "meat",
+        "item": "Thighs or Drumsticks",
+        "price": 0.99,
+        "unit": "lb"
+      },
+      {
+        "department": "meat",
+        "item": "Ground Beef",
+        "price": 4.99,
+        "unit": "lb"
+      },
+      {
+        "department": "pantry",
+        "item": "Mayonnaise",
+        "price": 2.99,
+        "unit": "ea"
+      },
+      {
+        "department": "pantry",
+        "item": "Cake Mixes",
+        "price": 0.99,
+        "unit": "ea"
+      },
+      {
+        "department": "pantry",
+        "item": "Cooking Oil",
+        "price": 3.99,
+        "unit": "ea"
+      },
+      {
+        "department": "pantry",
+        "item": "Vegetables",
+        "price": 1.0,
+        "unit": "ea"
+      },
+      {
+        "department": "pantry",
+        "item": "Cooking Stock",
+        "price": 1.99,
+        "unit": "ea"
+      },
+      {
+        "department": "pantry",
+        "item": "Coca-Cola Products",
+        "price": 5.99,
+        "unit": "ea"
+      },
+      {
+        "department": "dairy_produce",
+        "item": "Butter Quarters",
+        "price": 1.59,
+        "unit": "pkg"
+      },
+      {
+        "department": "dairy_produce",
+        "item": "Large Eggs",
+        "price": 3.59,
+        "unit": "ea"
+      },
+      {
+        "department": "pantry",
+        "item": "Tea",
+        "price": 3.59,
+        "unit": "ea"
+      },
+      {
+        "department": "dairy_produce",
+        "item": "Shredded, Crumbles or Chunk Cheese",
+        "price": 2.59,
+        "unit": "pkg"
+      },
+      {
+        "department": "dairy_produce",
+        "item": "Ice Cream",
+        "price": 5.99,
+        "unit": "ea"
+      },
+      {
+        "department": "pantry",
+        "item": "Pies",
+        "price": 3.99,
+        "unit": "pkg"
+      },
+      {
+        "department": "pantry",
+        "item": "Pies",
+        "price": 5.99,
+        "unit": "pkg"
+      },
+      {
+        "department": "dairy_produce",
+        "item": "Pineapples",
+        "price": 1.99,
+        "unit": "ea"
+      },
+      {
+        "department": "dairy_produce",
+        "item": "Red or Gold Potatoes",
+        "price": 3.49,
+        "unit": "pkg"
+      },
+      {
+        "department": "pantry",
+        "item": "Fresh Creole Seasoning Mix",
+        "price": 2.99,
+        "unit": "ea"
+      },
+      {
+        "department": "dairy_produce",
+        "item": "Potatoes",
+        "price": 2.99,
+        "unit": "pkg"
+      },
+      {
+        "department": "pantry",
+        "item": "Salad Dressing",
+        "price": 2.59,
+        "unit": "ea"
+      },
+      {
+        "department": "pantry",
+        "item": "Marinade",
+        "price": 3.99,
+        "unit": "ea"
+      },
+      {
+        "department": "dairy_produce",
+        "item": "Tomatoes",
+        "price": 1.29,
+        "unit": "ea"
+      },
+      {
+        "department": "pantry",
+        "item": "Peas or Baby Carrots",
+        "price": 1.69,
+        "unit": "ea"
+      },
+      {
+        "department": "pantry",
+        "item": "Fried Onions",
+        "price": 3.99,
+        "unit": "ea"
+      },
+      {
+        "department": "pantry",
+        "item": "Sweet Potatoes",
+        "price": 2.59,
+        "unit": "ea"
+      },
+      {
+        "department": "pantry",
+        "item": "Sweet Potatoes",
+        "price": 2.59,
+        "unit": "ea"
+      },
+      {
+        "department": "pantry",
+        "item": "Rice",
+        "price": 2.99,
+        "unit": "pkg"
+      },
+      {
+        "department": "pantry",
+        "item": "Pasta",
+        "price": 1.29,
+        "unit": "pkg"
+      },
+      {
+        "department": "pantry",
+        "item": "Soup",
+        "price": 0.99,
+        "unit": "ea"
+      },
+      {
+        "department": "pantry",
+        "item": "Cheese Dinners",
+        "price": 2.49,
+        "unit": "ea"
+      },
+      {
+        "department": "pantry",
+        "item": "Pineapple",
+        "price": 1.69,
+        "unit": "ea"
+      },
+      {
+        "department": "pantry",
+        "item": "Cranberry Sauce",
+        "price": 2.59,
+        "unit": "ea"
+      },
+      {
+        "department": "pantry",
+        "item": "Crackers",
+        "price": 3.49,
+        "unit": "pkg"
+      },
+      {
+        "department": "pantry",
+        "item": "Crackers",
+        "price": 3.79,
+        "unit": "pkg"
+      },
+      {
+        "department": "pantry",
+        "item": "Crackers",
+        "price": 3.79,
+        "unit": "pkg"
+      },
+      {
+        "department": "pantry",
+        "item": "Chex Cereal",
+        "price": 3.49,
+        "unit": "pkg"
+      },
+      {
+        "department": "dairy_produce",
+        "item": "Evaporated Milk",
+        "price": 1.59,
+        "unit": "ea"
+      },
+      {
+        "department": "pantry",
+        "item": "Sweetened Condensed Milk",
+        "price": 2.59,
+        "unit": "ea"
+      },
+      {
+        "department": "pantry",
+        "item": "Sugar",
+        "price": 3.49,
+        "unit": "pkg"
+      },
+      {
+        "department": "pantry",
+        "item": "Sugar",
+        "price": 1.99,
+        "unit": "pkg"
+      },
+      {
+        "department": "pantry",
+        "item": "Flour",
+        "price": 2.99,
+        "unit": "pkg"
+      },
+      {
+        "department": "pantry",
+        "item": "Morsels",
+        "price": 4.99,
+        "unit": "pkg"
+      },
+      {
+        "department": "pantry",
+        "item": "Marshmallows",
+        "price": 1.59,
+        "unit": "ea"
+      },
+      {
+        "department": "household",
+        "item": "Bath Tissue",
+        "price": 4.99,
+        "unit": "pkg"
+      },
+      {
+        "department": "meat",
+        "item": "Smoked Ham",
+        "price": 5.99,
+        "unit": "lb"
+      },
+      {
+        "department": "pantry",
+        "item": "Rolls",
+        "price": 2.99,
+        "unit": "pkg"
+      },
+      {
+        "department": "meat",
+        "item": "Ribeye Roast",
+        "price": 17.99,
+        "unit": "lb"
+      },
+      {
+        "department": "meat",
+        "item": "Pork Chops",
+        "price": 2.49,
+        "unit": "lb"
+      },
+      {
+        "department": "meat",
+        "item": "Whole Fryer Chickens",
+        "price": 0.99,
+        "unit": "lb"
+      },
+      {
+        "department": "meat",
+        "item": "Smoked Sausage",
+        "price": 8.99,
+        "unit": "ea"
+      },
+      {
+        "department": "meat",
+        "item": "Meatballs",
+        "price": 5.99,
+        "unit": "ea"
+      },
+      {
+        "department": "meat",
+        "item": "Meatballs",
+        "price": 11.99,
+        "unit": "ea"
+      },
+      {
+        "department": "dairy_produce",
+        "item": "Simply Juices",
+        "price": 3.99,
+        "unit": "ea"
+      },
+      {
+        "department": "dairy_produce",
+        "item": "Half & Half or Heavy Whipping Cream",
+        "price": 3.99,
+        "unit": "ea"
+      },
+      {
+        "department": "dairy_produce",
+        "item": "Reddi Wip",
+        "price": 2.99,
+        "unit": "ea"
+      },
+      {
+        "department": "dairy_produce",
+        "item": "Cheese Loaf",
+        "price": 6.99,
+        "unit": "pkg"
+      },
+      {
+        "department": "dairy_produce",
+        "item": "Cream Cheese",
+        "price": 2.59,
+        "unit": "pkg"
+      },
+      {
+        "department": "dairy_produce",
+        "item": "Cool Whip",
+        "price": 1.89,
+        "unit": "ea"
+      },
+      {
+        "department": "dairy_produce",
+        "item": "Vegetables",
+        "price": 2.39,
+        "unit": "pkg"
+      },
+      {
+        "department": "other",
+        "item": "Fresh Oysters",
+        "price": 10.99,
+        "unit": "ea"
+      },
+      {
+        "department": "other",
+        "item": "Crab Claw Meat",
+        "price": 14.99,
+        "unit": "ea"
+      },
+      {
+        "department": "other",
+        "item": "Gumbo Crabs",
+        "price": 5.99,
+        "unit": "ea"
+      },
+      {
+        "department": "other",
+        "item": "Shrimp",
+        "price": 6.99,
+        "unit": "pkg"
+      },
+      {
+        "department": "dairy_produce",
+        "item": "Sweet Potatoes",
+        "price": 0.69,
+        "unit": "lb"
+      },
+      {
+        "department": "dairy_produce",
+        "item": "Yellow Onions",
+        "price": 1.99,
+        "unit": "ea"
+      },
+      {
+        "department": "dairy_produce",
+        "item": "Bell Pepper",
+        "price": 0.79,
+        "unit": "ea"
+      },
+      {
+        "department": "dairy_produce",
+        "item": "Green Onions",
+        "price": 1.49,
+        "unit": "ea"
+      }
+    ],
+    "text": ""
+  }
+}

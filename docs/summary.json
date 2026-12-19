@@ -1,46 +1,46 @@
 {
-  "updated_at_cst": "2026-12-19 09:58 AM CST",
+  "updated_at_cst": "2026-12-19 10:09 AM CST",
   "gas": {
     "regular": {
-      "net_price": 2.937,
-      "pump_price": 2.937,
-      "station": "AAA Gulfport-Biloxi Avg",
-      "city": "Gulfport-Biloxi",
-      "zip": "39503",
-      "reward_note": "AAA metro avg"
+      "net_price": 2.75,
+      "pump_price": 2.75,
+      "station": "Chevron",
+      "city": "Long Beach",
+      "zip": "39560",
+      "reward_note": ""
     },
     "diesel": {
-      "net_price": 4.518,
-      "pump_price": 4.518,
-      "station": "AAA Gulfport-Biloxi Avg",
-      "city": "Gulfport-Biloxi",
-      "zip": "39503",
-      "reward_note": "AAA metro avg"
+      "net_price": 4.41,
+      "pump_price": 4.41,
+      "station": "Circle K",
+      "city": "Long Beach",
+      "zip": "39560",
+      "reward_note": ""
     }
   },
   "top_deals": [
     {
-      "title": "Azure Market Long Grain White Rice 25 lb",
-      "store": "Azure Standard",
-      "price": 17.9,
-      "discount_pct": 83.1,
-      "url": "https://www.azurestandard.com/shop/search/Azure+Market+Long+Grain+White+Rice+25+lb"
+      "title": "Oil Change Bundle: 7qt Plastic Drain Pan, Long Reach Funnel, 7-Pk Autocraft Shop Towels &\u2026",
+      "store": "Advance Auto Parts",
+      "price": 7.0,
+      "discount_pct": 80.0,
+      "url": "https://shop.advanceautoparts.com/web/PartSearchCmd?searchTerm=Oil+Change+Bundle%3A+7qt+Plastic+Drain+Pan%2C+Long+Reach+Funnel%2C+7-Pk"
     },
     {
-      "title": "Wonder Nation Baby Boys' Striped Polo Shirt & Pants 2-Piece Set (Brilliant Red or Light Grey\u2026",
+      "title": "$36.42 + $8 WM cash, Royal Purple Duralec Super 15W-40 Diesel Motor Oil, Diesel Vehicles, 7.7\u2026",
       "store": "Walmart",
-      "price": 7.08,
-      "discount_pct": 79.8,
-      "url": "https://www.walmart.com/search?q=Wonder+Nation+Baby+Boys%27+Striped+Polo+Shirt+%26+Pants+2-Piece+Set"
+      "price": 8.0,
+      "discount_pct": 78.0,
+      "url": "https://www.walmart.com/search?q=+%2B+WM+cash%2C+Royal+Purple+Duralec+Super+15W-40+Diesel+Motor"
     },
     {
-      "title": "Azure Market Regular Rolled Oats 25 lb",
-      "store": "Azure Standard",
-      "price": 25.5,
-      "discount_pct": 73.7,
-      "url": "https://www.azurestandard.com/shop/search/Azure+Market+Regular+Rolled+Oats+25+lb"
+      "title": "As low as $42.88 +$10 Walmart cash, 5 quart jugs Royal Purple synthetic motor oil",
+      "store": "Walmart",
+      "price": 10.0,
+      "discount_pct": 76.7,
+      "url": "https://www.walmart.com/search?q=As+low+as+%2B+Walmart+cash%2C+5+quart+jugs+Royal+Purple"
     }
   ],
   "azure_cutoff": "2026-12-23",
-  "total_deals": 189
+  "total_deals": 281
 }
