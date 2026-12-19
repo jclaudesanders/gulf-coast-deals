@@ -6907,95 +6907,6 @@
     "store": "Michaels",
     "unit": "ea"
   },
-  "neco's family market|marshmallows 25 smoked ham rolls": {
-    "item": "Marshmallows 25 Smoked Ham Rolls",
-    "last_price": 4.99,
-    "last_seen": "2026-12-18T05:58:29.406948+00:00",
-    "lowest_price": 4.99,
-    "meta": {
-      "category": "meat",
-      "coupon_code": null,
-      "discount_pct": null,
-      "expires_at": null,
-      "is_big_deal": true,
-      "is_deal": true,
-      "is_watchlist": true,
-      "regular_price": null,
-      "score": 15,
-      "tags": [
-        "ATL",
-        "circular",
-        "front-page",
-        "loss-leader",
-        "per-lb"
-      ],
-      "title": "[ATL] Marshmallows 25 Smoked Ham Rolls",
-      "unit_price": 4.99,
-      "url": "https://necosfamilymarket.com/wp-content/uploads/2026/12/necosnewweeklyad.pdf"
-    },
-    "source": "flyer",
-    "store": "Neco's Family Market",
-    "unit": "lb"
-  },
-  "neco's family market|stock os ack zon. con butter large eggs": {
-    "item": "Stock OS ack zon. con Butter Large Eggs",
-    "last_price": 4.99,
-    "last_seen": "2026-12-18T05:58:29.406948+00:00",
-    "lowest_price": 4.99,
-    "meta": {
-      "category": "dairy_produce",
-      "coupon_code": null,
-      "discount_pct": null,
-      "expires_at": null,
-      "is_big_deal": true,
-      "is_deal": true,
-      "is_watchlist": true,
-      "regular_price": null,
-      "score": 15,
-      "tags": [
-        "ATL",
-        "circular",
-        "front-page",
-        "loss-leader"
-      ],
-      "title": "[ATL] Stock OS ack zon. con Butter Large Eggs",
-      "unit_price": 4.99,
-      "url": "https://necosfamilymarket.com/wp-content/uploads/2026/12/necosnewweeklyad.pdf"
-    },
-    "source": "flyer",
-    "store": "Neco's Family Market",
-    "unit": "ea"
-  },
-  "neco's family market|we roast ham drumsticks beef": {
-    "item": "we Roast Ham Drumsticks Beef",
-    "last_price": 4.39,
-    "last_seen": "2026-12-18T05:58:29.406948+00:00",
-    "lowest_price": 4.39,
-    "meta": {
-      "category": "meat",
-      "coupon_code": null,
-      "discount_pct": null,
-      "expires_at": null,
-      "is_big_deal": true,
-      "is_deal": true,
-      "is_watchlist": true,
-      "regular_price": null,
-      "score": 15,
-      "tags": [
-        "ATL",
-        "circular",
-        "front-page",
-        "loss-leader",
-        "per-lb"
-      ],
-      "title": "[ATL] we Roast Ham Drumsticks Beef",
-      "unit_price": 4.39,
-      "url": "https://necosfamilymarket.com/wp-content/uploads/2026/12/necosnewweeklyad.pdf"
-    },
-    "source": "flyer",
-    "store": "Neco's Family Market",
-    "unit": "lb"
-  },
   "office depot / officemax|ativa hdmi cable, 6', black": {
     "item": "Ativa HDMI Cable, 6', Black",
     "last_price": 8.5,
@@ -9705,34 +9616,6 @@
       "title": "[ATL] The Pink Stuff 60g miracle cleaning paste.",
       "unit_price": null,
       "url": "https://www.target.com/s?searchTerm=The+Pink+Stuff+60g+miracle+cleaning+paste"
-    },
-    "source": "flyer",
-    "store": "Target",
-    "unit": "ea"
-  },
-  "target|tineco go hammerhead cordless mop & vacuum": {
-    "item": "Tineco GO HammerHead cordless mop & vacuum",
-    "last_price": 139.99,
-    "last_seen": "2026-12-18T18:03:51.079957+00:00",
-    "lowest_price": 139.99,
-    "meta": {
-      "category": "household",
-      "coupon_code": null,
-      "discount_pct": null,
-      "expires_at": "2026-12-19",
-      "is_big_deal": false,
-      "is_deal": true,
-      "is_watchlist": false,
-      "regular_price": null,
-      "score": 0,
-      "tags": [
-        "ATL",
-        "circular",
-        "loss-leader"
-      ],
-      "title": "[ATL] Tineco GO HammerHead cordless mop & vacuum",
-      "unit_price": null,
-      "url": "https://www.target.com/s?searchTerm=Tineco+GO+HammerHead+cordless+mop+%26+vacuum"
     },
     "source": "flyer",
     "store": "Target",

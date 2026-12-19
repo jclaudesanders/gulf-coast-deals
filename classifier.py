@@ -32,12 +32,15 @@ from db import DealsDB, PROJECT_ROOT, utc_now_iso
 logger = logging.getLogger("gulf_coast_deals.classifier")
 
 DEFAULT_CATEGORY_CACHE_PATH = PROJECT_ROOT / "data" / "category_cache.json"
-DEFAULT_GEMINI_MODEL = "gemini-flash-latest"
+DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
 GEMINI_FALLBACK_MODELS: Tuple[str, ...] = (
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash",
+    "gemini-3.6-flash",
+    "gemini-3.7-flash",
+    "gemini-3.8-flash",
     "gemini-flash-latest",
-    "gemini-2.0-flash",
-    "gemini-2.5-flash-lite",
-    "gemini-3-flash-preview",
 )
 GEMINI_ENDPOINT_TEMPLATE = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 GEMINI_MODELS_URL = "https://generativelanguage.googleapis.com/v1beta/models"
@@ -329,14 +332,24 @@ def discover_active_flash_models(api_key: str, *, timeout_seconds: int = 10) -> 
 
     def _rank(name: str) -> Tuple[int, int, str]:
         low = name.lower()
-        if low == "gemini-flash-latest":
-            return (0, 0, low)
+        # Prefer fast, low-congestion Flash-Lite & 3.5 Flash models over congested latest/3.8
+        explicit_order = {
+            "gemini-3.5-flash-lite": 0,
+            "gemini-3.1-flash-lite": 1,
+            "gemini-3.5-flash": 2,
+            "gemini-3.6-flash": 3,
+            "gemini-3.7-flash": 4,
+            "gemini-3.8-flash": 5,
+            "gemini-flash-latest": 99,
+        }
+        if low in explicit_order:
+            return (0, explicit_order[low], low)
         ver_m = re.search(r"gemini-(\d+(?:\.\d+)?)", low)
         ver_num = int(float(ver_m.group(1)) * 10) if ver_m else 0
-        is_lite = 1 if "lite" in low else 0
+        is_lite = 0 if "lite" in low else 1
         is_preview = 1 if "preview" in low else 0
-        # Prefer higher version, non-lite, non-preview
-        return (1, -(ver_num * 10 - is_lite * 2 - is_preview), low)
+        # Prefer flash-lite first, then higher stable versions
+        return (1 + is_lite, -(ver_num * 10 - is_preview), low)
 
     return sorted(set(candidates), key=_rank)
 
@@ -407,6 +420,19 @@ def post_gemini_generate_content(
                 continue
             print(f"  [gemini] {last_err}")
             return None, last_err, cand_model
+        except requests.Timeout as exc:
+            last_err = f"Gemini timeout after {timeout_seconds}s ({cand_model}): {exc}"
+            logger.warning("%s; trying next Flash model", last_err)
+            print(f"  [gemini] {last_err} -> trying fallback")
+            if not discovered:
+                discovered = True
+                live_models = discover_active_flash_models(api_key)
+                if live_models:
+                    print(f"  [gemini] v1beta/models active Flash list: {', '.join(live_models[:8])}")
+                    insert_list = [m for m in live_models if m not in tried]
+                    remaining = [m for m in queue[idx:] if m not in insert_list]
+                    queue = queue[:idx] + insert_list + remaining
+            continue
         except (requests.RequestException, ValueError) as exc:
             last_err = f"Gemini request error ({cand_model}): {exc}"
             print(f"  [gemini] {last_err}")

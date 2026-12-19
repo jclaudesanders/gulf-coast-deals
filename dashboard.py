@@ -830,7 +830,7 @@ def render_dashboard_html(
         if public
         else (
             f'  <details>\n'
-            f'    <summary>📊 Staple Baselines ({len(staple_rows)})</summary>\n'
+            f'    <summary><span class="sum-title">📊 Staple Baselines ({len(staple_rows)})</span></summary>\n'
             f'    <div class="sec-body">\n'
             f'      <table id="staplesTable">\n'
             f'        <thead><tr><th>Staple</th><th class="num">Baseline</th><th class="num">Buys</th><th>Last</th></tr></thead>\n'
@@ -999,7 +999,12 @@ def render_dashboard_html(
   }}
   summary {{
     padding: 12px 14px; font-weight: 700; font-size: 0.98rem; cursor: pointer;
-    list-style: none; display: flex; justify-content: space-between; align-items: center;
+    list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }}
+  .sum-title {{ display: inline-flex; align-items: center; gap: 6px; min-width: 0; }}
+  .count-pill {{
+    display: inline-block; font-size: 0.78rem; font-weight: 700; padding: 1px 8px;
+    border-radius: 999px; background: var(--card); border: 1px solid var(--border); color: var(--accent);
   }}
   summary::-webkit-details-marker {{ display: none; }}
   summary::after {{ content: "▾"; color: var(--muted); font-size: 0.9rem; }}
@@ -1095,7 +1100,7 @@ def render_dashboard_html(
     </div>
 
     <details id="inStoreCheck" class="instore-box">
-      <summary>🧮 In-Store Check (Unit Price &amp; UPC Compare)</summary>
+      <summary><span class="sum-title">🧮 In-Store Check (Unit Price &amp; UPC Compare)</span></summary>
       <div class="calc-grid">
         <input id="calcItem" class="calc-full" type="text" placeholder="Item name or scanned UPC (e.g. Bread Flour)" oninput="runUnitPriceCheck()">
         <input id="calcPrice" type="number" step="0.01" min="0" inputmode="decimal" placeholder="Shelf price ($)" oninput="runUnitPriceCheck()">
@@ -1133,22 +1138,22 @@ def render_dashboard_html(
   </div>
 
   <details open>
-    <summary>⛽ Gas (Net After Rewards)</summary>
+    <summary><span class="sum-title">⛽ Gas (Net After Rewards)</span></summary>
     <div class="sec-body"><div class="gas-grid">{"".join(gas_cards_html)}</div></div>
   </details>
 
   <details open>
-    <summary>🌾 Azure (+{drop_fee_pct:.1f}% Fee) vs. Local{_esc(cutoff_note)}</summary>
+    <summary><span class="sum-title">🌾 Azure (+{drop_fee_pct:.1f}% Fee) vs. Local{_esc(cutoff_note)}</span></summary>
     <div class="sec-body">{"".join(azure_items_html)}</div>
   </details>
 
   <details open>
-    <summary>🎟️ All Coupons ({len(coupon_rows)}) — Tap to Copy</summary>
+    <summary><span class="sum-title">🎟️ All Coupons <span class="count-pill">{len(coupon_rows)}</span> — Tap to Copy</span></summary>
     <div class="sec-body">{"".join(coupon_items_html)}</div>
   </details>
 
   <details open>
-    <summary>🔥 All Deals (<span id="dealCount">{len(deal_rows)}</span>)</summary>
+    <summary><span class="sum-title">🔥 All Deals <span class="count-pill" id="dealCount">{len(deal_rows)}</span></span></summary>
     <div class="sec-body" id="dealsContainer">{"".join(deal_items_html)}</div>
   </details>
 

@@ -470,29 +470,99 @@ def fetch_apify_fuelprices_quotes(
         "https://api.apify.com/v2/acts/johnvc~fuelprices/run-sync-get-dataset-items"
         f"?token={token}"
     )
+    actor_input = {
+        "search": str(zip_code),
+        "fuel": 1,
+        "maxAge": max(0, int(max_age_days)),
+        "allFuelGrades": True,
+    }
     try:
         resp = requests.post(
             actor_url,
-            json={"zipcode": str(zip_code), "maxItems": 20},
-            timeout=45,
+            json=actor_input,
+            timeout=60,
         )
         if not (200 <= resp.status_code < 300):
-            return [], f"Apify fuelprices HTTP {resp.status_code}"
+            detail = re.sub(r"\s+", " ", (resp.text or "")).strip()[:240]
+            return [], f"Apify fuelprices HTTP {resp.status_code}: {detail}"
         items = resp.json()
         if not isinstance(items, list):
             return [], "Apify fuelprices returned non-list payload"
     except (requests.RequestException, ValueError) as exc:
         return [], f"Apify fuelprices error: {exc}"
 
+    def _parse_valid_price(val: Any) -> Optional[float]:
+        if val is None or val == "":
+            return None
+        try:
+            f = float(str(val).replace("$", "").strip())
+        except (TypeError, ValueError):
+            return None
+        return round(f, 3) if 1.0 <= f <= 9.99 else None
+
     quotes: List[GasStationQuote] = []
     for item in items:
         if not isinstance(item, dict):
             continue
         station = str(item.get("name") or item.get("station") or "Local Station").strip()
-        address = str(item.get("address") or "").strip()
-        city = str(item.get("city") or default_city).strip()
-        st_zip = str(item.get("zipcode") or item.get("zip") or zip_code).strip()
-        last_updated = item.get("last_updated") or item.get("postedTime") or item.get("updatedAt")
+        address = str(item.get("address_line1") or item.get("address") or "").strip()
+        city = str(item.get("address_locality") or item.get("city") or default_city).strip()
+        st_zip = str(
+            item.get("address_postalCode") or item.get("zipcode") or item.get("zip") or zip_code
+        ).strip()
+        station_id = str(item.get("id") or "").strip()
+        station_url = str(
+            item.get("url")
+            or (f"https://www.gasbuddy.com/station/{station_id}" if station_id else f"https://www.gasbuddy.com/home?search={st_zip}")
+        )
+        last_updated = (
+            item.get("last_updated")
+            or item.get("price_credit_postedTime")
+            or item.get("price_cash_postedTime")
+            or item.get("postedTime")
+            or item.get("updatedAt")
+        )
+
+        # 1. Native `johnvc/fuelprices` flat schema (allFuelGrades=True + price_credit/price_cash)
+        found_native = False
+        for fuel_type in ALL_FUEL_TYPES:
+            credit_raw = item.get(f"{fuel_type}_credit")
+            cash_raw = item.get(f"{fuel_type}_cash")
+            ts = item.get(f"{fuel_type}_credit_postedTime") or item.get(f"{fuel_type}_cash_postedTime")
+            if fuel_type == "regular":
+                if credit_raw is None:
+                    credit_raw = item.get("price_credit")
+                if cash_raw is None:
+                    cash_raw = item.get("price_cash")
+                if not ts:
+                    ts = item.get("price_credit_postedTime") or item.get("price_cash_postedTime")
+            ts = ts or last_updated
+            credit_p = _parse_valid_price(credit_raw)
+            cash_p = _parse_valid_price(cash_raw)
+            primary_p = credit_p if credit_p is not None else cash_p
+            if primary_p is None:
+                continue
+            found_native = True
+            if not is_fresh_gas_price(ts, max_age_days=max_age_days):
+                continue
+            quotes.append(
+                GasStationQuote(
+                    station=station,
+                    address=address,
+                    city=city.split(",")[0].strip(),
+                    fuel_type=fuel_type,
+                    price=primary_p,
+                    zip_code=st_zip,
+                    url=station_url,
+                    cash_price=cash_p,
+                    credit_price=credit_p,
+                    last_updated=str(ts) if ts else None,
+                )
+            )
+        if found_native:
+            continue
+
+        # 2. Legacy nested schema fallback (e.g., {"regular_gas": {"price": ...}})
         if not is_fresh_gas_price(last_updated, max_age_days=max_age_days):
             continue
         for key, fuel_type in PY_GASBUDDY_FUEL_MAP.items():
@@ -507,31 +577,21 @@ def fetch_apify_fuelprices_quotes(
                 p_raw = val
                 c_raw = None
                 ts = last_updated
-            if p_raw is None:
+            price = _parse_valid_price(p_raw)
+            if price is None:
                 continue
-            try:
-                price = float(str(p_raw).replace("$", "").strip())
-            except ValueError:
-                continue
-            if not (1.0 <= price <= 9.99):
-                continue
-            cash_p = None
-            if c_raw is not None:
-                try:
-                    cash_p = round(float(str(c_raw).replace("$", "").strip()), 3)
-                except ValueError:
-                    pass
+            cash_p = _parse_valid_price(c_raw)
             quotes.append(
                 GasStationQuote(
                     station=station,
                     address=address,
                     city=city.split(",")[0].strip(),
                     fuel_type=fuel_type,
-                    price=round(price, 3),
+                    price=price,
                     zip_code=st_zip,
-                    url=str(item.get("url") or f"https://www.gasbuddy.com/home?search={st_zip}"),
+                    url=station_url,
                     cash_price=cash_p,
-                    credit_price=round(price, 3),
+                    credit_price=price,
                     last_updated=str(ts) if ts else None,
                 )
             )
