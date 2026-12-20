@@ -1,8 +1,8 @@
-item,unit,price,notes
-Azure Market Unbleached Bread Flour 25 lb,25 lb,17.75,FL081 bulk hard red wheat bread flour
-Azure Market Long Grain White Rice 25 lb,25 lb,16.50,GR052 bulk long grain white rice
-Azure Market Dry Pinto Beans 25 lb,25 lb,21.25,BE044 bulk dry pinto beans
-Azure Market Regular Rolled Oats 25 lb,25 lb,23.50,GR110 bulk rolled oats
-SAF Instant Active Dry Yeast 1 lb,1 lb,4.95,BP047 16 oz vacuum pack
-Azure Market Organic Ground Black Pepper 16 oz,16 oz,7.80,HS211 bulk black pepper
-Azure Market Organic Garlic Powder 16 oz,16 oz,5.95,HS154 bulk garlic powder
+item,unit,price,notes,url,in_stock,last_checked
+Azure Market Unbleached Bread Flour 25 lb,25 lb,17.75,FL081 bulk hard red wheat bread flour,https://www.azurestandard.com/shop/search/FL081,unknown,2026-12-20
+Azure Market Long Grain White Rice 25 lb,25 lb,16.50,GR052 bulk long grain white rice,https://www.azurestandard.com/shop/search/GR052,unknown,2026-12-20
+Azure Market Dry Pinto Beans 25 lb,25 lb,21.25,BE044 bulk dry pinto beans,https://www.azurestandard.com/shop/search/BE044,unknown,2026-12-20
+Azure Market Regular Rolled Oats 25 lb,25 lb,23.50,GR110 bulk rolled oats,https://www.azurestandard.com/shop/search/GR110,unknown,2026-12-20
+SAF Instant Active Dry Yeast 1 lb,1 lb,4.95,BP047 16 oz vacuum pack,https://www.azurestandard.com/shop/search/BP047,unknown,2026-12-20
+Azure Market Organic Ground Black Pepper 16 oz,16 oz,7.80,HS211 bulk black pepper,https://www.azurestandard.com/shop/search/HS211,unknown,2026-12-20
+Azure Market Organic Garlic Powder 16 oz,16 oz,5.95,HS154 bulk garlic powder,https://www.azurestandard.com/shop/search/HS154,unknown,2026-12-20
