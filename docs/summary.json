@@ -1,5 +1,5 @@
 {
-  "updated_at_cst": "2026-12-19 11:30 AM CST",
+  "updated_at_cst": "2026-12-20 11:40 AM CST",
   "gas": {
     "regular": {
       "net_price": 2.75,
@@ -10,8 +10,8 @@
       "reward_note": ""
     },
     "diesel": {
-      "net_price": 4.41,
-      "pump_price": 4.41,
+      "net_price": 4.38,
+      "pump_price": 4.38,
       "station": "Circle K",
       "city": "Long Beach",
       "zip": "39560",
@@ -27,20 +27,20 @@
       "url": "https://shop.advanceautoparts.com/web/PartSearchCmd?searchTerm=Oil+Change+Bundle%3A+7qt+Plastic+Drain+Pan%2C+Long+Reach+Funnel%2C+7-Pk"
     },
     {
-      "title": "$36.42 + $8 WM cash, Royal Purple Duralec Super 15W-40 Diesel Motor Oil, Diesel Vehicles, 7.7\u2026",
-      "store": "Walmart",
-      "price": 8.0,
-      "discount_pct": 78.0,
-      "url": "https://www.walmart.com/search?q=+%2B+WM+cash%2C+Royal+Purple+Duralec+Super+15W-40+Diesel+Motor"
+      "title": "Scott Brand Heavy Duty Shop Towels Roll, 60 Towels + Permatex Fine Pumice Lotion Hand\u2026",
+      "store": "Advance Auto Parts",
+      "price": 7.0,
+      "discount_pct": 80.0,
+      "url": "https://shop.advanceautoparts.com/web/PartSearchCmd?searchTerm=Scott+Brand+Heavy+Duty+Shop+Towels+Roll%2C+60+Towels+%2B+Permatex+Fine"
     },
     {
-      "title": "As low as $42.88 +$10 Walmart cash, 5 quart jugs Royal Purple synthetic motor oil",
+      "title": "WORKPRO 4.5\" Long Nose Slip Joint Pliers (Black or Silver) $14.44 + Free Shipping w/ Walmart+\u2026",
       "store": "Walmart",
-      "price": 10.0,
-      "discount_pct": 76.7,
-      "url": "https://www.walmart.com/search?q=As+low+as+%2B+Walmart+cash%2C+5+quart+jugs+Royal+Purple"
+      "price": 14.44,
+      "discount_pct": 58.7,
+      "url": "https://www.walmart.com/search?q=WORKPRO+4.5%22+Long+Nose+Slip+Joint+Pliers+%28Black+or+Silver%29+%2B"
     }
   ],
   "azure_cutoff": "2026-12-23",
-  "total_deals": 277
+  "total_deals": 261
 }
