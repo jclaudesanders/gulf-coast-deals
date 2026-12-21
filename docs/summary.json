@@ -1,46 +1,46 @@
 {
-  "updated_at_cst": "2026-12-20 11:40 AM CST",
+  "updated_at_cst": "2026-12-21 03:36 PM CST",
   "gas": {
     "regular": {
-      "net_price": 2.75,
-      "pump_price": 2.75,
-      "station": "Chevron",
-      "city": "Long Beach",
-      "zip": "39560",
-      "reward_note": ""
+      "net_price": 2.57,
+      "pump_price": 2.67,
+      "station": "Murphy USA",
+      "city": "Gulfport",
+      "zip": "39503",
+      "reward_note": "Walmart+ -10c"
     },
     "diesel": {
-      "net_price": 4.38,
-      "pump_price": 4.38,
-      "station": "Circle K",
-      "city": "Long Beach",
-      "zip": "39560",
+      "net_price": 3.95,
+      "pump_price": 3.95,
+      "station": "Walmart Neighborhood Market",
+      "city": "Biloxi",
+      "zip": "39532",
       "reward_note": ""
     }
   },
   "top_deals": [
+    {
+      "title": "Zhu Zhu Pets Aquarium 3-Pack Motorized Sea Creatures (Orca, Butterfly Fish & Narwhal) $5.08 +\u2026",
+      "store": "Walmart",
+      "price": 5.08,
+      "discount_pct": 85.5,
+      "url": "https://www.walmart.com/search?q=Zhu+Zhu+Pets+Aquarium+3-Pack+Motorized+Sea+Creatures+%28Orca%2C+Butterfly"
+    },
+    {
+      "title": "adidas Men's Originals 94' Graphic Snapback Cap $8.97",
+      "store": "Dick's Sporting Goods",
+      "price": 8.97,
+      "discount_pct": 81.7,
+      "url": "https://www.dickssportinggoods.com/search/SearchDisplay?searchTerm=adidas+Men%27s+Originals+94%27+Graphic+Snapback+Cap"
+    },
     {
       "title": "Oil Change Bundle: 7qt Plastic Drain Pan, Long Reach Funnel, 7-Pk Autocraft Shop Towels &\u2026",
       "store": "Advance Auto Parts",
       "price": 7.0,
       "discount_pct": 80.0,
       "url": "https://shop.advanceautoparts.com/web/PartSearchCmd?searchTerm=Oil+Change+Bundle%3A+7qt+Plastic+Drain+Pan%2C+Long+Reach+Funnel%2C+7-Pk"
-    },
-    {
-      "title": "Scott Brand Heavy Duty Shop Towels Roll, 60 Towels + Permatex Fine Pumice Lotion Hand\u2026",
-      "store": "Advance Auto Parts",
-      "price": 7.0,
-      "discount_pct": 80.0,
-      "url": "https://shop.advanceautoparts.com/web/PartSearchCmd?searchTerm=Scott+Brand+Heavy+Duty+Shop+Towels+Roll%2C+60+Towels+%2B+Permatex+Fine"
-    },
-    {
-      "title": "WORKPRO 4.5\" Long Nose Slip Joint Pliers (Black or Silver) $14.44 + Free Shipping w/ Walmart+\u2026",
-      "store": "Walmart",
-      "price": 14.44,
-      "discount_pct": 58.7,
-      "url": "https://www.walmart.com/search?q=WORKPRO+4.5%22+Long+Nose+Slip+Joint+Pliers+%28Black+or+Silver%29+%2B"
     }
   ],
   "azure_cutoff": "2026-12-23",
-  "total_deals": 261
+  "total_deals": 246
 }

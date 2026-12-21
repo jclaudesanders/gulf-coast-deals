@@ -389,6 +389,11 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "dick's sporting goods|adidas men's originals 94' graphic snapback cap $8.97": {
+    "category": "other",
+    "classified_at": "2026-12-21T21:36:05.107996+00:00",
+    "method": "gemini"
+  },
   "dick's sporting goods|adidas originals small washed effect shoulder bag $14.37 + free store pickup / free shipping on $49+": {
     "category": "other",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
@@ -422,6 +427,11 @@
   "dick's sporting goods|nebo poppy 2-in-1 lantern spotlight": {
     "category": "tools",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "dick's sporting goods|nike men's sportswear club sport shorts (lt magenta) $13.18 + free s&h on $49+": {
+    "category": "other",
+    "classified_at": "2026-12-21T21:36:05.107996+00:00",
     "method": "gemini"
   },
   "dick's sporting goods|owala 32 oz. freesip stainless steel water bottle": {
@@ -679,9 +689,34 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "home depot|12v milwaukee m12 2ah li-ion compact battery & charger kit + m12 inflator $99 + free s&h": {
+    "category": "tools",
+    "classified_at": "2026-12-21T21:36:05.107996+00:00",
+    "method": "gemini"
+  },
+  "home depot|2-bucket natural wood cedar rectangle elevated garden raised bed frame (28 in. l x 16 in. w x 20 in. h) $17.49": {
+    "category": "grill_outdoor",
+    "classified_at": "2026-12-21T21:36:05.107996+00:00",
+    "method": "gemini"
+  },
+  "home depot|[home depot clearance] dewalt flexvolt 60v max 26 in. brushless cordless battery powered hedge trimmer (tool only) $119": {
+    "category": "tools",
+    "classified_at": "2026-12-21T21:36:05.107996+00:00",
+    "method": "gemini"
+  },
+  "home depot|[home depot clearance] home-flex 1/2 in. - 1 in. o.d. pipe size corrugated stainless steel tubing cutter $10.49": {
+    "category": "tools",
+    "classified_at": "2026-12-21T21:36:05.107996+00:00",
+    "method": "gemini"
+  },
   "home depot|[home depot clearance] mechanic in a bottle 4 oz. fuel additive gas and diesel $2": {
     "category": "auto",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "home depot|[home depot clearance] mosquito repellent band (3-pack) assorted $0.3": {
+    "category": "other",
+    "classified_at": "2026-12-21T21:36:05.107996+00:00",
     "method": "gemini"
   },
   "home depot|[home depot clearance] nearsource organic in-ground garden soil 1.5 cu. ft., peat free $1.2": {
@@ -702,6 +737,16 @@
   "home depot|[home depot clearance] ryobi lawn and leaf bag $7.49": {
     "category": "grill_outdoor",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "home depot|[home depot clearance] ryobi one+ 18v cordless telescoping soap dispensing scrubber (tool only) $49.5": {
+    "category": "tools",
+    "classified_at": "2026-12-21T21:36:05.107996+00:00",
+    "method": "gemini"
+  },
+  "home depot|[home depot clearance] sharkbite max 3/4 in. x 1/2 in. push-to-connect brass reducing coupling fitting pro pack (4-pack) $15.65": {
+    "category": "tools",
+    "classified_at": "2026-12-21T21:36:05.107996+00:00",
     "method": "gemini"
   },
   "home depot|[home depot clearance] vigoro 16 lbs. 5,000 sq. ft. starter fertilizer for growing new grass $4.95": {
@@ -742,6 +787,11 @@
   "home depot|hdx 6.5 qt. mini storage bin tote in black with red lid": {
     "category": "household",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "home depot|home depot stores: home-flex stainless steel tubing cutter (1/2\" - 1\") $10.50 (in-store only)": {
+    "category": "tools",
+    "classified_at": "2026-12-21T21:36:05.107996+00:00",
     "method": "gemini"
   },
   "home depot|husky 1/4 in., 3/8 in., 1/2 in. drive accessory set (19-piece)": {
@@ -809,9 +859,29 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "home depot|stanley 4-way pen combination screwdriver in store clearance $1.21": {
+    "category": "tools",
+    "classified_at": "2026-12-21T21:36:05.107996+00:00",
+    "method": "gemini"
+  },
+  "jcpenney|carolina herrera la bomba eau de parfum": {
+    "category": "other",
+    "classified_at": "2026-12-21T21:36:05.107996+00:00",
+    "method": "gemini"
+  },
   "jcpenney|jcpenney beauty best of beauty holiday box ($225 value)": {
     "category": "other",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "jcpenney|nyx professional makeup fat oil kit (value $64)": {
+    "category": "other",
+    "classified_at": "2026-12-21T21:36:05.107996+00:00",
+    "method": "gemini"
+  },
+  "jcpenney|philosophy shower gel 5-piece gift set": {
+    "category": "other",
+    "classified_at": "2026-12-21T21:36:05.107996+00:00",
     "method": "gemini"
   },
   "jcpenney|too faced kissing jelly lip oil gloss collection (value $88)": {
@@ -1339,6 +1409,11 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "sam's club|sahara racer 1:24 scale high speed all-terrain rc vehicle $7.91": {
+    "category": "other",
+    "classified_at": "2026-12-21T21:36:05.107996+00:00",
+    "method": "gemini"
+  },
   "target|1924-pc lego jurassic world: jurassic park jeep wrangler $120 + free s&h": {
     "category": "other",
     "classified_at": "2026-12-20T17:40:01.528371+00:00",
@@ -1484,6 +1559,11 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "walmart|(open box) nanoleaf 4d screen mirror camera & smart lightstrip kit for tvs and monitors up to 65\u201d $21": {
+    "category": "other",
+    "classified_at": "2026-12-21T21:36:05.107996+00:00",
+    "method": "gemini"
+  },
   "walmart|1872-pc lego icons back to the future time machine building set + $60 wm cash $170 + free s&h": {
     "category": "other",
     "classified_at": "2026-12-19T17:30:45.092475+00:00",
@@ -1509,9 +1589,19 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "walmart|free assembly women's satchel handbag (black or navy) $12.80 + free shipping w/ walmart+ or on $35+": {
+    "category": "other",
+    "classified_at": "2026-12-21T21:36:05.107996+00:00",
+    "method": "gemini"
+  },
   "walmart|great value cut green beans": {
     "category": "pantry",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "walmart|madden nyc men's crown combat boots (black or brown, sizes 7.5-13) $17.99": {
+    "category": "other",
+    "classified_at": "2026-12-21T21:36:05.107996+00:00",
     "method": "gemini"
   },
   "walmart|marketside natural juice boneless spiral-cut brown sugar double glazed ham, whole muscle cut, pork, 3 - 4.8 lbs\u2026": {
@@ -1534,14 +1624,29 @@
     "classified_at": "2026-12-20T17:40:01.528371+00:00",
     "method": "gemini"
   },
+  "walmart|scenario large tote handbag (brown or black) $10.38 + free shipping w/ walmart+ or on $35+": {
+    "category": "other",
+    "classified_at": "2026-12-21T21:36:05.107996+00:00",
+    "method": "gemini"
+  },
   "walmart|segway dlx 2 plus electric scooter 15.5 mph max speed 500w for teens and adults": {
     "category": "other",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "walmart|weber smoque pellet grill, 22 inch wood fired pellet smoker with wifi capability, black - $350": {
+    "category": "grill_outdoor",
+    "classified_at": "2026-12-21T21:36:05.107996+00:00",
+    "method": "gemini"
+  },
   "walmart|workpro 4.5\" long nose slip joint pliers (black or silver) $14.44 + free shipping w/ walmart+ or on $35+": {
     "category": "tools",
     "classified_at": "2026-12-20T17:40:01.528371+00:00",
+    "method": "gemini"
+  },
+  "walmart|zhu zhu pets aquarium 3-pack motorized sea creatures (orca, butterfly fish & narwhal) $5.08 + free shipping w/ walmart+ or on $35+": {
+    "category": "other",
+    "classified_at": "2026-12-21T21:36:05.107996+00:00",
     "method": "gemini"
   }
 }
