@@ -16,6 +16,7 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+import math
 import os
 import re
 from dataclasses import dataclass
@@ -43,6 +44,29 @@ PY_GASBUDDY_FUEL_MAP: Dict[str, str] = {
 
 ALL_FUEL_TYPES = ("regular", "midgrade", "premium", "diesel")
 
+# Long Beach, MS (39560) home coordinates and 30-mile I-10 / US-90 corridor anchor ZIPs
+LONG_BEACH_HOME_LAT = 30.3505
+LONG_BEACH_HOME_LNG = -89.1528
+APIFY_CORRIDOR_ZIPS: Tuple[str, ...] = ("39560", "39503", "39520", "39532", "39564", "39567")
+APIFY_CORRIDOR_CITY_MAP: Dict[str, str] = {
+    "39560": "Long Beach",
+    "39503": "Gulfport",
+    "39520": "Bay St. Louis",
+    "39532": "Biloxi",
+    "39564": "Ocean Springs",
+    "39567": "Pascagoula",
+}
+
+
+def haversine_miles(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
+    """Return great-circle distance in statute miles between two WGS84 points."""
+    r_miles = 3958.7613
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    dp = math.radians(lat2 - lat1)
+    dl = math.radians(lon2 - lon1)
+    a = math.sin(dp / 2.0) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2.0) ** 2
+    return 2.0 * r_miles * math.asin(min(1.0, math.sqrt(a)))
+
 
 @dataclass
 class GasStationQuote:
@@ -61,6 +85,8 @@ class GasStationQuote:
     credit_price: Optional[float] = None
     last_updated: Optional[str] = None
     is_cached_fallback: bool = False
+    station_id: str = ""
+    distance_miles: Optional[float] = None
 
 
 def parse_gas_timestamp(ts: Optional[str]) -> Optional[datetime]:
@@ -454,33 +480,85 @@ def _resolve_apify_token(config: Dict[str, Any]) -> Optional[str]:
     return None
 
 
+def _extract_station_coords(item: Dict[str, Any]) -> Tuple[Optional[float], Optional[float]]:
+    """Extract (lat, lng) floats if present on an Apify/GasBuddy station object."""
+    lat_raw = item.get("latitude") if item.get("latitude") is not None else item.get("lat")
+    lng_raw = item.get("longitude") if item.get("longitude") is not None else item.get("lng")
+    if (lat_raw is None or lng_raw is None) and isinstance(item.get("location"), dict):
+        loc = item["location"]
+        lat_raw = loc.get("latitude") if loc.get("latitude") is not None else loc.get("lat")
+        lng_raw = loc.get("longitude") if loc.get("longitude") is not None else loc.get("lng")
+    try:
+        if lat_raw is not None and lng_raw is not None:
+            lat = float(lat_raw)
+            lng = float(lng_raw)
+            if -90.0 <= lat <= 90.0 and -180.0 <= lng <= 180.0 and (lat != 0.0 or lng != 0.0):
+                return lat, lng
+    except (TypeError, ValueError):
+        pass
+    return None, None
+
+
 def fetch_apify_fuelprices_quotes(
     zip_code: str,
     config: Dict[str, Any],
     *,
     default_city: str = "Long Beach",
     max_age_days: int = 3,
+    anchor_zips: Optional[List[str]] = None,
+    radius_miles: Optional[float] = None,
+    home_lat: float = LONG_BEACH_HOME_LAT,
+    home_lng: float = LONG_BEACH_HOME_LNG,
 ) -> Tuple[List[GasStationQuote], Optional[str]]:
-    """Optional hook for Apify `johnvc/fuelprices` actor (only runs when APIFY_API_TOKEN is set)."""
+    """Optional hook for Apify `johnvc/fuelprices` actor covering the 30-mile Gulf Coast corridor.
+
+    Uses `johnvc/fuelprices`'s native multi-location `searches` array so all corridor anchor ZIPs
+    (39560, 39503, 39520, 39532, 39564, 39567) are fetched in a single run, deduplicates by
+    station ID, and applies a Haversine distance filter (<= 30 mi from Long Beach) when
+    coordinates are returned.
+    """
     token = _resolve_apify_token(config)
     if not token:
         return [], None
+
+    gas_cfg = config.get("collectors", {}).get("gas", {})
+    loc_cfg = config.get("location", {})
+    max_radius = float(
+        radius_miles
+        if radius_miles is not None
+        else (gas_cfg.get("radius_miles") or loc_cfg.get("radius_miles") or 30.0)
+    )
+    raw_anchors = (
+        anchor_zips
+        if anchor_zips is not None
+        else (gas_cfg.get("apify_anchor_zips") or list(APIFY_CORRIDOR_ZIPS))
+    )
+    ordered_zips: List[str] = []
+    for z in [str(zip_code), *[str(a) for a in raw_anchors]]:
+        z_clean = z.strip()
+        if z_clean and z_clean not in ordered_zips:
+            ordered_zips.append(z_clean)
+    if not ordered_zips:
+        ordered_zips = list(APIFY_CORRIDOR_ZIPS)
 
     actor_url = (
         "https://api.apify.com/v2/acts/johnvc~fuelprices/run-sync-get-dataset-items"
         f"?token={token}"
     )
-    actor_input = {
-        "search": str(zip_code),
+    actor_input: Dict[str, Any] = {
+        "search": ordered_zips[0],
         "fuel": 1,
         "maxAge": max(0, int(max_age_days)),
         "allFuelGrades": True,
     }
+    if len(ordered_zips) > 1:
+        actor_input["searches"] = ordered_zips[1:]
+
     try:
         resp = requests.post(
             actor_url,
             json=actor_input,
-            timeout=60,
+            timeout=90,
         )
         if not (200 <= resp.status_code < 300):
             detail = re.sub(r"\s+", " ", (resp.text or "")).strip()[:240]
@@ -500,15 +578,44 @@ def fetch_apify_fuelprices_quotes(
             return None
         return round(f, 3) if 1.0 <= f <= 9.99 else None
 
-    quotes: List[GasStationQuote] = []
+    target_zip_map = _resolve_target_zip_map(config)
+    for k_z, k_c in APIFY_CORRIDOR_CITY_MAP.items():
+        target_zip_map.setdefault(k_z, k_c)
+
+    # Deduplicate by (station_id or station+address, fuel_type) keeping the cheapest price
+    dedup_quotes: Dict[Tuple[str, str], GasStationQuote] = {}
+
+    def _record_quote(q: GasStationQuote) -> None:
+        st_key = f"id:{q.station_id}" if q.station_id else f"{q.station.lower()}|{(q.address or q.zip_code).lower()}"
+        dk = (st_key, q.fuel_type)
+        prev = dedup_quotes.get(dk)
+        if prev is None or q.price < prev.price:
+            dedup_quotes[dk] = q
+
     for item in items:
         if not isinstance(item, dict):
             continue
+        lat, lng = _extract_station_coords(item)
+        dist_mi: Optional[float] = None
+        if lat is not None and lng is not None:
+            dist_mi = round(haversine_miles(home_lat, home_lng, lat, lng), 1)
+            if dist_mi > max_radius:
+                continue
+
         station = str(item.get("name") or item.get("station") or "Local Station").strip()
         address = str(item.get("address_line1") or item.get("address") or "").strip()
-        city = str(item.get("address_locality") or item.get("city") or default_city).strip()
+        search_loc = str(item.get("search_location") or "").strip()
         st_zip = str(
-            item.get("address_postalCode") or item.get("zipcode") or item.get("zip") or zip_code
+            item.get("address_postalCode")
+            or item.get("zipcode")
+            or item.get("zip")
+            or (search_loc if re.fullmatch(r"\d{5}", search_loc) else zip_code)
+        ).strip()
+        city = str(
+            item.get("address_locality")
+            or item.get("city")
+            or target_zip_map.get(st_zip)
+            or default_city
         ).strip()
         station_id = str(item.get("id") or "").strip()
         station_url = str(
@@ -545,7 +652,7 @@ def fetch_apify_fuelprices_quotes(
             found_native = True
             if not is_fresh_gas_price(ts, max_age_days=max_age_days):
                 continue
-            quotes.append(
+            _record_quote(
                 GasStationQuote(
                     station=station,
                     address=address,
@@ -557,6 +664,8 @@ def fetch_apify_fuelprices_quotes(
                     cash_price=cash_p,
                     credit_price=credit_p,
                     last_updated=str(ts) if ts else None,
+                    station_id=station_id,
+                    distance_miles=dist_mi,
                 )
             )
         if found_native:
@@ -581,7 +690,7 @@ def fetch_apify_fuelprices_quotes(
             if price is None:
                 continue
             cash_p = _parse_valid_price(c_raw)
-            quotes.append(
+            _record_quote(
                 GasStationQuote(
                     station=station,
                     address=address,
@@ -593,8 +702,12 @@ def fetch_apify_fuelprices_quotes(
                     cash_price=cash_p,
                     credit_price=price,
                     last_updated=str(ts) if ts else None,
+                    station_id=station_id,
+                    distance_miles=dist_mi,
                 )
             )
+
+    quotes = sorted(dedup_quotes.values(), key=lambda q: (q.fuel_type, q.price, q.station.lower()))
     return quotes, None
 
 
@@ -842,12 +955,16 @@ def collect_gas_prices(
                 max_age_days=max_age_days,
             )
             if apify_err:
-                print(f"  [gas:apify] zip={home_zip} failed: {apify_err}")
+                print(f"  [gas:apify] corridor={home_zip} (30mi) failed: {apify_err}")
                 errors.append(apify_err)
             elif apify_quotes:
-                print(f"  [gas:apify] zip={home_zip} ok: parsed={len(apify_quotes)} fresh station quotes")
+                uniq_st = len({q.station_id or (q.station, q.address, q.zip_code) for q in apify_quotes})
+                print(
+                    f"  [gas:apify] corridor=30mi ok: parsed={len(apify_quotes)} fresh quotes "
+                    f"across {uniq_st} unique stations"
+                )
             elif _resolve_apify_token(config):
-                print(f"  [gas:apify] zip={home_zip} returned 0 fresh station quotes")
+                print(f"  [gas:apify] corridor=30mi returned 0 fresh station quotes")
             for q in apify_quotes:
                 quotes_by_fuel.setdefault(q.fuel_type, []).append(q)
 
@@ -916,12 +1033,16 @@ def collect_gas_prices(
                 }
             continue
 
-        # Deduplicate stations (keep lowest price per station+address)
+        # Deduplicate stations (keep lowest price per station_id or station+address)
         dedup_map: Dict[tuple[str, str], GasStationQuote] = {}
         for q in quotes:
             if q.zip_code in target_zip_map and (not q.city or q.city.lower() == "unknown"):
                 q.city = target_zip_map[q.zip_code]
-            k = (q.station.lower(), (q.address or q.zip_code).lower())
+            k = (
+                ("id", q.station_id)
+                if q.station_id
+                else (q.station.lower(), (q.address or q.zip_code).lower())
+            )
             if k not in dedup_map or q.price < dedup_map[k].price:
                 dedup_map[k] = q
         quotes = list(dedup_map.values())
@@ -969,8 +1090,10 @@ def collect_gas_prices(
                     "home_zip": home_zip,
                     "zip": q.zip_code,
                     "fuel_type": fuel_type,
+                    "station_id": q.station_id,
                     "address": q.address,
                     "city": st_city,
+                    "distance_miles": q.distance_miles,
                     "pump_price": q.price,
                     "cash_price": q.cash_price,
                     "credit_price": q.credit_price,

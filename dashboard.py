@@ -515,6 +515,7 @@ def render_dashboard_html(
                 "avg": float(meta.get("area_avg") or 0.0),
                 "city": str(meta.get("city") or ""),
                 "zip": str(meta.get("zip") or home_zip),
+                "distance_miles": float(meta["distance_miles"]) if meta.get("distance_miles") is not None else None,
                 "note": str(meta.get("reward_note") or ""),
                 "last_updated": str(meta.get("last_updated") or "")[:16],
             }
@@ -561,7 +562,12 @@ def render_dashboard_html(
     deal_rows: List[Any] = []
     seen_deal_keys = set()
     for r in raw_deal_rows:
-        if is_expired_url(r["url"]) or is_date_expired_cst(r["expires_at"]) or is_expired_text_or_url(r["title"], r["url"]):
+        if today_cst is not None:
+            exp_d = _parse_date_only(r["expires_at"])
+            is_exp = exp_d is not None and exp_d < today_cst
+        else:
+            is_exp = is_date_expired_cst(r["expires_at"])
+        if is_expired_url(r["url"]) or is_exp or is_expired_text_or_url(r["title"], r["url"]):
             continue
         clean_t = clean_description(str(r["title"] or ""), store=str(r["store"] or ""))
         dkey = (str(r["store"]).strip().lower(), " ".join(clean_t.lower().split()))
@@ -601,7 +607,8 @@ def render_dashboard_html(
         g = best_gas.get(ft)
         if not g:
             continue
-        loc_s = ", ".join(p for p in (g["address"], f"{g['city']} {g['zip']}".strip()) if p)
+        city_zip = f"{g['city']} {g['zip']}".strip()
+        dist_s = f"{g['distance_miles']:.1f} mi" if g.get("distance_miles") is not None else ""
         pay_parts: List[str] = []
         if g["cash"] is not None:
             pay_parts.append(f"Cash ${g['cash']:.2f}")
@@ -610,7 +617,8 @@ def render_dashboard_html(
         sub_parts = [
             p
             for p in (
-                loc_s,
+                g["address"],
+                dist_s,
                 " / ".join(pay_parts),
                 f"Pump ${g['pump']:.2f}" if g["pump"] > g["net"] else "",
                 g["note"],
@@ -619,11 +627,12 @@ def render_dashboard_html(
             )
             if p
         ]
+        city_pill = f' <span class="gas-loc">{_esc(city_zip)}</span>' if city_zip else ""
         gas_cards_html.append(
             f'<div class="gas-card">'
             f'<div class="gas-label">{_esc(g["fuel"])}</div>'
             f'<div class="gas-price">${g["net"]:.2f}<span class="unit">/gal</span></div>'
-            f'<div class="gas-store">{_esc(g["store"])}</div>'
+            f'<div class="gas-store">{_esc(g["store"])}{city_pill}</div>'
             f'<div class="muted">{_esc(" · ".join(sub_parts))}</div>'
             f'</div>'
         )
@@ -1020,7 +1029,11 @@ def render_dashboard_html(
   .gas-label {{ font-size: 0.78rem; text-transform: uppercase; color: var(--muted); font-weight: 700; }}
   .gas-price {{ font-size: 1.45rem; font-weight: 800; color: var(--win); }}
   .gas-price .unit {{ font-size: 0.8rem; color: var(--muted); font-weight: 500; }}
-  .gas-store {{ font-weight: 600; font-size: 0.9rem; }}
+  .gas-store {{ font-weight: 600; font-size: 0.9rem; display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }}
+  .gas-loc {{
+    font-size: 0.72rem; font-weight: 600; color: var(--accent); background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 6px;
+  }}
   .row-top {{ display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; flex-wrap: wrap; }}
   .badge-row {{ display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }}
   .store-pill {{
