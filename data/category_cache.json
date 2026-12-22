@@ -334,6 +334,11 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "best buy|battlefield 6 standard edition - playstation 5": {
+    "category": "other",
+    "classified_at": "2026-12-22T19:52:20.972642+00:00",
+    "method": "gemini"
+  },
   "best buy|bella pro - 12.6-qt. air fryer oven: air fry, roast, broil, bake, dehydrate, toast, rotisserie + keep warm\u2026": {
     "category": "pantry",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
@@ -769,6 +774,11 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "home depot|dewalt 20v max cordless pipe deburring tool (tool-only) $99.50 @homedepot": {
+    "category": "tools",
+    "classified_at": "2026-12-22T19:52:20.972642+00:00",
+    "method": "gemini"
+  },
   "home depot|ecosmart 60-watt equivalent smart a19 e26 base color changing cec led light bulb with voice control (4-bulb)\u2026": {
     "category": "household",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
@@ -864,6 +874,46 @@
     "classified_at": "2026-12-21T21:36:05.107996+00:00",
     "method": "gemini"
   },
+  "jcpenney|2-3/4 to 4-1/2 ct. t.w. lab-grown diamond\u2021\u25ca color h-i, clarity vs2-si2": {
+    "category": "other",
+    "classified_at": "2026-12-22T19:52:20.972642+00:00",
+    "method": "gemini"
+  },
+  "jcpenney|3-3/8 to 5-1/6 ct. t.w. lab-grown diamond\u25ca\u00a5": {
+    "category": "other",
+    "classified_at": "2026-12-22T19:52:20.972642+00:00",
+    "method": "gemini"
+  },
+  "jcpenney|3/8 to 3/4 ct. t.w. lab-grown diamond\u00a7": {
+    "category": "other",
+    "classified_at": "2026-12-22T19:52:20.972642+00:00",
+    "method": "gemini"
+  },
+  "jcpenney|4 to 5-3/8 ct. t.w. lab-grown diamond\u2021\u25ca": {
+    "category": "other",
+    "classified_at": "2026-12-22T19:52:20.972642+00:00",
+    "method": "gemini"
+  },
+  "jcpenney|4-7/8 ct. t.w. lab-grown diamond; 4-1/2 ct. center stone\u25ca\u00a5": {
+    "category": "other",
+    "classified_at": "2026-12-22T19:52:20.972642+00:00",
+    "method": "gemini"
+  },
+  "jcpenney|7/8 to 1 ct. t.w. lab-grown diamond; 3/8 or 1/2 ct. center stone\u2021": {
+    "category": "other",
+    "classified_at": "2026-12-22T19:52:20.972642+00:00",
+    "method": "gemini"
+  },
+  "jcpenney|8-3/8 ct. t.w. lab-grown diamond; 8 ct. center stone\u25ca": {
+    "category": "other",
+    "classified_at": "2026-12-22T19:52:20.972642+00:00",
+    "method": "gemini"
+  },
+  "jcpenney|bijoux bar jewelry & hair accessories": {
+    "category": "other",
+    "classified_at": "2026-12-22T19:52:20.972642+00:00",
+    "method": "gemini"
+  },
   "jcpenney|carolina herrera la bomba eau de parfum": {
     "category": "other",
     "classified_at": "2026-12-21T21:36:05.107996+00:00",
@@ -872,6 +922,26 @@
   "jcpenney|jcpenney beauty best of beauty holiday box ($225 value)": {
     "category": "other",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "jcpenney|le vian genuine gemstone &/or 3/8 to 1 7/8 ct. t.w. chocolate diamonds &/or nude diamonds in 14k honey gold or\u2026": {
+    "category": "other",
+    "classified_at": "2026-12-22T19:52:20.972642+00:00",
+    "method": "gemini"
+  },
+  "jcpenney|le vian genuine gemstone &/or 3/8 to 1-1/4 ct. t.w. chocolate diamonds &/or nude diamonds in 14k honey gold or\u2026": {
+    "category": "other",
+    "classified_at": "2026-12-22T19:52:20.972642+00:00",
+    "method": "gemini"
+  },
+  "jcpenney|liz claiborne jewelry": {
+    "category": "other",
+    "classified_at": "2026-12-22T19:52:20.972642+00:00",
+    "method": "gemini"
+  },
+  "jcpenney|monet jewelry": {
+    "category": "other",
+    "classified_at": "2026-12-22T19:52:20.972642+00:00",
     "method": "gemini"
   },
   "jcpenney|nyx professional makeup fat oil kit (value $64)": {
@@ -1509,6 +1579,11 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "tractor supply|blue mountain women's cozy clogs": {
+    "category": "other",
+    "classified_at": "2026-12-22T19:52:20.972642+00:00",
+    "method": "gemini"
+  },
   "tractor supply|blue mountain women's straight fit mid-rise 5-pocket jeans": {
     "category": "other",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
@@ -1569,9 +1644,19 @@
     "classified_at": "2026-12-19T17:30:45.092475+00:00",
     "method": "gemini"
   },
+  "walmart|2 for $7.96: $3.98 walmart cash + ensure max protein shake, 42g high protein, milk chocolate/french vanilla, 14 fl oz": {
+    "category": "pantry",
+    "classified_at": "2026-12-22T19:52:20.972642+00:00",
+    "method": "gemini"
+  },
   "walmart|[+$9 wm cash] lego botanicals lucky bamboo 10344 (325 pieces) $24": {
     "category": "other",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "walmart|accounts: xbox wireless controller (carbon black, robot white) - $32": {
+    "category": "other",
+    "classified_at": "2026-12-22T19:52:20.972642+00:00",
     "method": "gemini"
   },
   "walmart|as low as $42.88 +$10 walmart cash, 5 quart jugs royal purple synthetic motor oil": {
@@ -1587,6 +1672,11 @@
   "walmart|de'longhi dedica maestro espresso machine (ec900m) $179": {
     "category": "pantry",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "walmart|efurden 4200w portable inverter generator, gas generator for outdoor camping and home backup use, super quiet low oil shutdown, eco mode\u2026": {
+    "category": "auto",
+    "classified_at": "2026-12-22T19:52:20.972642+00:00",
     "method": "gemini"
   },
   "walmart|free assembly women's satchel handbag (black or navy) $12.80 + free shipping w/ walmart+ or on $35+": {
@@ -1624,9 +1714,24 @@
     "classified_at": "2026-12-20T17:40:01.528371+00:00",
     "method": "gemini"
   },
+  "walmart|reebok women's sock packs as low as 70 cents per sock": {
+    "category": "other",
+    "classified_at": "2026-12-22T19:52:20.972642+00:00",
+    "method": "gemini"
+  },
+  "walmart|reebok: kids athletic shorts clearance $3.50+": {
+    "category": "other",
+    "classified_at": "2026-12-22T19:52:20.972642+00:00",
+    "method": "gemini"
+  },
   "walmart|scenario large tote handbag (brown or black) $10.38 + free shipping w/ walmart+ or on $35+": {
     "category": "other",
     "classified_at": "2026-12-21T21:36:05.107996+00:00",
+    "method": "gemini"
+  },
+  "walmart|scenario women's tops clearance $4.41+": {
+    "category": "other",
+    "classified_at": "2026-12-22T19:52:20.972642+00:00",
     "method": "gemini"
   },
   "walmart|segway dlx 2 plus electric scooter 15.5 mph max speed 500w for teens and adults": {
