@@ -1,17 +1,17 @@
 {
-  "updated_at_cst": "2026-12-22 01:52 PM CST",
+  "updated_at_cst": "2026-12-23 01:31 PM CST",
   "gas": {
     "regular": {
-      "net_price": 2.57,
+      "net_price": 2.67,
       "pump_price": 2.67,
-      "station": "Murphy USA",
+      "station": "Flying J",
       "city": "Gulfport",
       "zip": "39503",
-      "reward_note": "Walmart+ -10c"
+      "reward_note": ""
     },
     "diesel": {
-      "net_price": 3.99,
-      "pump_price": 3.99,
+      "net_price": 3.96,
+      "pump_price": 3.96,
       "station": "Murphy Express",
       "city": "Pascagoula",
       "zip": "39581",
@@ -20,27 +20,27 @@
   },
   "top_deals": [
     {
+      "title": "90% off Ashland Tumblers",
+      "store": "Michaels",
+      "price": null,
+      "discount_pct": 90.0,
+      "url": "https://www.michaels.com/search?q=90%25+off+Ashland+Tumblers"
+    },
+    {
+      "title": "adidas Men's Originals 94' Graphic Snapback Cap $8.97",
+      "store": "Dick's Sporting Goods",
+      "price": 8.97,
+      "discount_pct": 81.7,
+      "url": "https://www.dickssportinggoods.com/search/SearchDisplay?searchTerm=adidas+Men%27s+Originals+94%27+Graphic+Snapback+Cap"
+    },
+    {
       "title": "Oil Change Bundle: 7qt Plastic Drain Pan, Long Reach Funnel, 7-Pk Autocraft Shop Towels &\u2026",
       "store": "Advance Auto Parts",
       "price": 7.0,
       "discount_pct": 80.0,
       "url": "https://shop.advanceautoparts.com/web/PartSearchCmd?searchTerm=Oil+Change+Bundle%3A+7qt+Plastic+Drain+Pan%2C+Long+Reach+Funnel%2C+7-Pk"
-    },
-    {
-      "title": "Scott Brand Heavy Duty Shop Towels Roll, 60 Towels + Permatex Fine Pumice Lotion Hand\u2026",
-      "store": "Advance Auto Parts",
-      "price": 7.0,
-      "discount_pct": 80.0,
-      "url": "https://shop.advanceautoparts.com/web/PartSearchCmd?searchTerm=Scott+Brand+Heavy+Duty+Shop+Towels+Roll%2C+60+Towels+%2B+Permatex+Fine"
-    },
-    {
-      "title": "Madden NYC Men's Crown Combat Boots (Black or Brown, Sizes 7.5-13) $17.99",
-      "store": "Walmart",
-      "price": 17.99,
-      "discount_pct": 72.0,
-      "url": "https://www.walmart.com/search?q=Madden+NYC+Men%27s+Crown+Combat+Boots+%28Black+or+Brown%2C+Sizes+7.5-13%29"
     }
   ],
   "azure_cutoff": "2026-12-23",
-  "total_deals": 226
+  "total_deals": 209
 }

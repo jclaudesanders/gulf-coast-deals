@@ -189,6 +189,16 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "aldi|benton's belgian butter biscuits": {
+    "category": "pantry",
+    "classified_at": "2026-12-23T19:31:22.367470+00:00",
+    "method": "gemini"
+  },
+  "aldi|butternut or spaghetti squash": {
+    "category": "dairy_produce",
+    "classified_at": "2026-12-23T19:31:22.367470+00:00",
+    "method": "gemini"
+  },
   "aldi|countryside creamery butter quarters": {
     "category": "dairy_produce",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
@@ -214,6 +224,11 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "aldi|fresh beef bone-in short ribs": {
+    "category": "meat",
+    "classified_at": "2026-12-23T19:31:22.367470+00:00",
+    "method": "gemini"
+  },
   "aldi|fresh black angus bottom round roast": {
     "category": "meat",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
@@ -224,9 +239,19 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "aldi|fresh family pack 93% organic grass-fed ground beef": {
+    "category": "meat",
+    "classified_at": "2026-12-23T19:31:22.367470+00:00",
+    "method": "gemini"
+  },
   "aldi|fresh family pack chicken breasts": {
     "category": "meat",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "aldi|fresh organic whole chicken": {
+    "category": "meat",
+    "classified_at": "2026-12-23T19:31:22.367470+00:00",
     "method": "gemini"
   },
   "aldi|melii glass overnight oats jars": {
@@ -237,6 +262,11 @@
   "aldi|morton's of omaha fresh garlic or steakhouse petite beef tender": {
     "category": "meat",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "aldi|nature's nectar zero sugar cranberry or cranberry grape": {
+    "category": "pantry",
+    "classified_at": "2026-12-23T19:31:22.367470+00:00",
     "method": "gemini"
   },
   "aldi|season's choice frozen extra fine green beans": {
@@ -322,6 +352,11 @@
   "belk|women's novelty print leggings": {
     "category": "other",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "best buy|8bitdo ultimate bluetooth controller w/ hall sensor joysticks for nintendo switch $42 + free s&h": {
+    "category": "other",
+    "classified_at": "2026-12-23T19:31:22.367470+00:00",
     "method": "gemini"
   },
   "best buy|bandai - gashapon demon slayer - nemurasetai wave 3 - 2\" figure (blind pack - 1 character chosen at random)\u2026": {
@@ -774,6 +809,11 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "home depot|christmas merchandise 75% off": {
+    "category": "other",
+    "classified_at": "2026-12-23T19:31:22.367470+00:00",
+    "method": "gemini"
+  },
   "home depot|dewalt 20v max cordless pipe deburring tool (tool-only) $99.50 @homedepot": {
     "category": "tools",
     "classified_at": "2026-12-22T19:52:20.972642+00:00",
@@ -1004,6 +1044,11 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "lowe's|klein tools knect 1/2-inch deep-well impact socket set, sae/metric, 28-piece 65123hd $99.98": {
+    "category": "tools",
+    "classified_at": "2026-12-23T19:31:22.367470+00:00",
+    "method": "gemini"
+  },
   "lowe's|kobalt black 13-oz fiberglass hammer": {
     "category": "tools",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
@@ -1037,6 +1082,11 @@
   "michaels|7.5 ft. pre-lit sugar plum pine tree": {
     "category": "other",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "michaels|90% off ashland tumblers": {
+    "category": "other",
+    "classified_at": "2026-12-23T19:31:22.367470+00:00",
     "method": "gemini"
   },
   "michaels|bernat blanket, blanket big & baby blanket yarns": {
@@ -1484,6 +1534,11 @@
     "classified_at": "2026-12-21T21:36:05.107996+00:00",
     "method": "gemini"
   },
+  "target|12\" gigglescape stuffed animal backpack or handbag (various styles) $10.50": {
+    "category": "other",
+    "classified_at": "2026-12-23T19:31:22.367470+00:00",
+    "method": "gemini"
+  },
   "target|1924-pc lego jurassic world: jurassic park jeep wrangler $120 + free s&h": {
     "category": "other",
     "classified_at": "2026-12-20T17:40:01.528371+00:00",
@@ -1547,6 +1602,16 @@
   "target|target circle: 10% off one qualifying storewide purchase (in-store or online)": {
     "category": "other",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "target|target in-store clearance amazfit active 2 round smartwatch ymmv $50": {
+    "category": "other",
+    "classified_at": "2026-12-23T19:31:22.367470+00:00",
+    "method": "gemini"
+  },
+  "target|the legend of zelda: breath of the wild switch & switch 2 versions are": {
+    "category": "other",
+    "classified_at": "2026-12-23T19:31:22.367470+00:00",
     "method": "gemini"
   },
   "target|the pink stuff 60g miracle cleaning paste": {
@@ -1699,6 +1764,11 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "walmart|monster jam showdown (ps5) $14.97 + free shipping w/ walmart+ or on $35+": {
+    "category": "other",
+    "classified_at": "2026-12-23T19:31:22.367470+00:00",
+    "method": "gemini"
+  },
   "walmart|ozark trail 9-person 14'x13.5' instant cabin tent w/ screen room & 2-room divider $99.88 + free shipping w/ walmart+ or on $35+": {
     "category": "grill_outdoor",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
@@ -1737,6 +1807,11 @@
   "walmart|segway dlx 2 plus electric scooter 15.5 mph max speed 500w for teens and adults": {
     "category": "other",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "walmart|ubesgoo 12v licensed mercedes-benz kids electric ride-on car w/ parent remote control (black, green, red, white) $89.99 + free shipping w\u2026": {
+    "category": "other",
+    "classified_at": "2026-12-23T19:31:22.367470+00:00",
     "method": "gemini"
   },
   "walmart|weber smoque pellet grill, 22 inch wood fired pellet smoker with wifi capability, black - $350": {
