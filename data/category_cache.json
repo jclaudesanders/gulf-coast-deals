@@ -394,6 +394,11 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "best buy|insignia - silicone and nylon bands for apple watch 38mm, 40mm, 41mm (2-pack), and 42mm series 10 - stone/hot pink": {
+    "category": "other",
+    "classified_at": "2026-12-24T19:28:39.981895+00:00",
+    "method": "gemini"
+  },
   "best buy|konami - yu-gi-oh! trading card game beyond the brave sleeved booster": {
     "category": "other",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
@@ -899,6 +904,11 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "home depot|rain bird premium electronic hose timer": {
+    "category": "grill_outdoor",
+    "classified_at": "2026-12-24T19:28:39.981895+00:00",
+    "method": "gemini"
+  },
   "home depot|ryobi impact rated bit holder set (3-piece)": {
     "category": "tools",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
@@ -907,6 +917,11 @@
   "home depot|ryobi one+ 18v cordless high pressure inflator (tool only)": {
     "category": "tools",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "home depot|ryobi rechargeable tire inflator": {
+    "category": "auto",
+    "classified_at": "2026-12-24T19:28:39.981895+00:00",
     "method": "gemini"
   },
   "home depot|stanley 4-way pen combination screwdriver in store clearance $1.21": {
@@ -994,6 +1009,11 @@
     "classified_at": "2026-12-21T21:36:05.107996+00:00",
     "method": "gemini"
   },
+  "jcpenney|sale up to 80% off use code jingle": {
+    "category": "other",
+    "classified_at": "2026-12-24T19:28:39.981895+00:00",
+    "method": "gemini"
+  },
   "jcpenney|too faced kissing jelly lip oil gloss collection (value $88)": {
     "category": "other",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
@@ -1004,9 +1024,34 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "lowe's|14-piece black and gold twist drill bit set": {
+    "category": "tools",
+    "classified_at": "2026-12-24T19:28:39.981895+00:00",
+    "method": "gemini"
+  },
+  "lowe's|150-count holiday living 6' x 4' led christmas net lights (warm white or multicolor) $4.75 & more": {
+    "category": "other",
+    "classified_at": "2026-12-24T19:28:39.981895+00:00",
+    "method": "gemini"
+  },
+  "lowe's|20-gallon (80-quart) storage tote with latching lid": {
+    "category": "household",
+    "classified_at": "2026-12-24T19:28:39.981895+00:00",
+    "method": "gemini"
+  },
   "lowe's|25' 16/3 orange outdoor extension cord": {
     "category": "household",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "lowe's|35-piece tough grip screwdriver bit set": {
+    "category": "tools",
+    "classified_at": "2026-12-24T19:28:39.981895+00:00",
+    "method": "gemini"
+  },
+  "lowe's|40% off sos style selections, stainmaster, and stainmaster pet protect carpet. offer ends 12/30/26": {
+    "category": "household",
+    "classified_at": "2026-12-24T19:28:39.981895+00:00",
     "method": "gemini"
   },
   "lowe's|4v usb max multi-cutter": {
@@ -1019,9 +1064,19 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "lowe's|50-pack utility knife blades with dispenser": {
+    "category": "tools",
+    "classified_at": "2026-12-24T19:28:39.981895+00:00",
+    "method": "gemini"
+  },
   "lowe's|9-pack microfiber cloth": {
     "category": "household",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "lowe's|all purpose floor cleaner": {
+    "category": "household",
+    "classified_at": "2026-12-24T19:28:39.981895+00:00",
     "method": "gemini"
   },
   "lowe's|blue 6-in-1 screwdriver": {
@@ -1034,6 +1089,16 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "lowe's|cleaning paste": {
+    "category": "household",
+    "classified_at": "2026-12-24T19:28:39.981895+00:00",
+    "method": "gemini"
+  },
+  "lowe's|combo price": {
+    "category": "tools",
+    "classified_at": "2026-12-24T19:28:39.981895+00:00",
+    "method": "gemini"
+  },
   "lowe's|core flat ultra white interior paint + primer": {
     "category": "household",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
@@ -1042,6 +1107,16 @@
   "lowe's|dewalt 16-piece bi-metal reciprocating saw blade set": {
     "category": "tools",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "lowe's|holiday living 100-count 24.75' led christmas string lights (red, blue, green, purple, white or yellow) $2.25": {
+    "category": "other",
+    "classified_at": "2026-12-24T19:28:39.981895+00:00",
+    "method": "gemini"
+  },
+  "lowe's|holiday living 150-count 6' x 4' incandescent christmas net lights (multicolor or white) $3.25": {
+    "category": "other",
+    "classified_at": "2026-12-24T19:28:39.981895+00:00",
     "method": "gemini"
   },
   "lowe's|klein tools knect 1/2-inch deep-well impact socket set, sae/metric, 28-piece 65123hd $99.98": {
@@ -1054,14 +1129,49 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "lowe's|kobalt polyester general construction tool pouch $12.98": {
+    "category": "tools",
+    "classified_at": "2026-12-24T19:28:39.981895+00:00",
+    "method": "gemini"
+  },
+  "lowe's|lowe's christmas/holiday decoration clearance: lights, home decor, outdoor decor 75% off & more": {
+    "category": "other",
+    "classified_at": "2026-12-24T19:28:39.981895+00:00",
+    "method": "gemini"
+  },
   "lowe's|lowe's essentials aa alkaline batteries": {
     "category": "household",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "lowe's|mega 16-pack 2-ply toilet paper": {
+    "category": "household",
+    "classified_at": "2026-12-24T19:28:39.981895+00:00",
+    "method": "gemini"
+  },
   "lowe's|original he 125-fl oz 100-load liquid laundry detergent": {
     "category": "household",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "lowe's|peanuts round gray cement stepping stone": {
+    "category": "grill_outdoor",
+    "classified_at": "2026-12-24T19:28:39.981895+00:00",
+    "method": "gemini"
+  },
+  "lowe's|platinum ez-squeeze": {
+    "category": "household",
+    "classified_at": "2026-12-24T19:28:39.981895+00:00",
+    "method": "gemini"
+  },
+  "lowe's|studsensor 1.5-in scan depth metal and wood stud finder": {
+    "category": "tools",
+    "classified_at": "2026-12-24T19:28:39.981895+00:00",
+    "method": "gemini"
+  },
+  "lowe's|v20* 1/2-in cordless drilldriver kit": {
+    "category": "tools",
+    "classified_at": "2026-12-24T19:28:39.981895+00:00",
     "method": "gemini"
   },
   "michaels|11\" standard latex balloons": {
@@ -1299,6 +1409,11 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "ollie's bargain outlet|4 pk. plastic tumblers": {
+    "category": "household",
+    "classified_at": "2026-12-24T19:28:39.981895+00:00",
+    "method": "gemini"
+  },
   "ollie's bargain outlet|adult suede fur-lined cozy clogs": {
     "category": "other",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
@@ -1309,14 +1424,69 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "ollie's bargain outlet|bridgford summer sausage": {
+    "category": "meat",
+    "classified_at": "2026-12-24T19:28:39.981895+00:00",
+    "method": "gemini"
+  },
+  "ollie's bargain outlet|ceramic bacon grease jars": {
+    "category": "household",
+    "classified_at": "2026-12-24T19:28:39.981895+00:00",
+    "method": "gemini"
+  },
   "ollie's bargain outlet|cozy heated neck relaxer": {
     "category": "household",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "ollie's bargain outlet|del monte canned vegetables": {
+    "category": "pantry",
+    "classified_at": "2026-12-24T19:28:39.981895+00:00",
+    "method": "gemini"
+  },
   "ollie's bargain outlet|eddie bauer men's & women's cozy slippers": {
     "category": "other",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "ollie's bargain outlet|hemicasa 4 pk. / 28.7 oz. take & save food storage": {
+    "category": "household",
+    "classified_at": "2026-12-24T19:28:39.981895+00:00",
+    "method": "gemini"
+  },
+  "ollie's bargain outlet|hemicasa 4 pk. / 33.8 oz. take & save food storage": {
+    "category": "household",
+    "classified_at": "2026-12-24T19:28:39.981895+00:00",
+    "method": "gemini"
+  },
+  "ollie's bargain outlet|hemicasa by perfection take & save food storage": {
+    "category": "household",
+    "classified_at": "2026-12-24T19:28:39.981895+00:00",
+    "method": "gemini"
+  },
+  "ollie's bargain outlet|hemicasa take & save food storage": {
+    "category": "household",
+    "classified_at": "2026-12-24T19:28:39.981895+00:00",
+    "method": "gemini"
+  },
+  "ollie's bargain outlet|martinson 24.2oz classic roast ground coffee": {
+    "category": "pantry",
+    "classified_at": "2026-12-24T19:28:39.981895+00:00",
+    "method": "gemini"
+  },
+  "ollie's bargain outlet|musselman's apple or peach pie filling": {
+    "category": "pantry",
+    "classified_at": "2026-12-24T19:28:39.981895+00:00",
+    "method": "gemini"
+  },
+  "ollie's bargain outlet|plastic bowls": {
+    "category": "household",
+    "classified_at": "2026-12-24T19:28:39.981895+00:00",
+    "method": "gemini"
+  },
+  "ollie's bargain outlet|plastic plates": {
+    "category": "household",
+    "classified_at": "2026-12-24T19:28:39.981895+00:00",
     "method": "gemini"
   },
   "ollie's bargain outlet|steelton fan heater": {
@@ -1714,6 +1884,11 @@
     "classified_at": "2026-12-22T19:52:20.972642+00:00",
     "method": "gemini"
   },
+  "walmart|77\"w x 24\"d x 72\"h workpro 4-tier heavy duty adjustable steel garage shelving unit (8,000 lbs capacity) $249.99 + free shipping w\u2026": {
+    "category": "household",
+    "classified_at": "2026-12-24T19:28:39.981895+00:00",
+    "method": "gemini"
+  },
   "walmart|[+$9 wm cash] lego botanicals lucky bamboo 10344 (325 pieces) $24": {
     "category": "other",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
@@ -1754,6 +1929,11 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "walmart|harry potter men's short sleeve button-up camp shirt (line work) $5.70 & more + free shipping w/ walmart+ or on $35+": {
+    "category": "other",
+    "classified_at": "2026-12-24T19:28:39.981895+00:00",
+    "method": "gemini"
+  },
   "walmart|madden nyc men's crown combat boots (black or brown, sizes 7.5-13) $17.99": {
     "category": "other",
     "classified_at": "2026-12-21T21:36:05.107996+00:00",
@@ -1767,6 +1947,11 @@
   "walmart|monster jam showdown (ps5) $14.97 + free shipping w/ walmart+ or on $35+": {
     "category": "other",
     "classified_at": "2026-12-23T19:31:22.367470+00:00",
+    "method": "gemini"
+  },
+  "walmart|nba men's oversized pullover hoodie (sizes xs-5xb) from $12.70 + free shipping w/ walmart+ or on $35+": {
+    "category": "other",
+    "classified_at": "2026-12-24T19:28:39.981895+00:00",
     "method": "gemini"
   },
   "walmart|ozark trail 9-person 14'x13.5' instant cabin tent w/ screen room & 2-room divider $99.88 + free shipping w/ walmart+ or on $35+": {
@@ -1812,6 +1997,11 @@
   "walmart|ubesgoo 12v licensed mercedes-benz kids electric ride-on car w/ parent remote control (black, green, red, white) $89.99 + free shipping w\u2026": {
     "category": "other",
     "classified_at": "2026-12-23T19:31:22.367470+00:00",
+    "method": "gemini"
+  },
+  "walmart|unravel two (nintendo switch) $14.97 + free shipping w/ walmart+ or on $35+": {
+    "category": "other",
+    "classified_at": "2026-12-24T19:28:39.981895+00:00",
     "method": "gemini"
   },
   "walmart|weber smoque pellet grill, 22 inch wood fired pellet smoker with wifi capability, black - $350": {
