@@ -844,6 +844,11 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "home depot|home depot in store clearance: husky ratcheting screwdriver set (10-piece) $3.19": {
+    "category": "tools",
+    "classified_at": "2026-12-25T19:15:59.373735+00:00",
+    "method": "gemini"
+  },
   "home depot|home depot stores: home-flex stainless steel tubing cutter (1/2\" - 1\") $10.50 (in-store only)": {
     "category": "tools",
     "classified_at": "2026-12-21T21:36:05.107996+00:00",
@@ -857,6 +862,11 @@
   "home depot|husky 12 in. 4-pocket red tool bag with zippered top": {
     "category": "tools",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "home depot|husky 19-in-1 multi-bit screwdriver $4.21": {
+    "category": "tools",
+    "classified_at": "2026-12-25T19:15:59.373735+00:00",
     "method": "gemini"
   },
   "home depot|husky 24-piece sae/metric 3/8 in. drive ratchet and socket set with case": {
@@ -924,6 +934,11 @@
     "classified_at": "2026-12-24T19:28:39.981895+00:00",
     "method": "gemini"
   },
+  "home depot|ryobi usb lithium screwdriver kit with 2.0 ah usb lithium battery and charging cable": {
+    "category": "tools",
+    "classified_at": "2026-12-25T19:15:59.373735+00:00",
+    "method": "gemini"
+  },
   "home depot|stanley 4-way pen combination screwdriver in store clearance $1.21": {
     "category": "tools",
     "classified_at": "2026-12-21T21:36:05.107996+00:00",
@@ -974,9 +989,19 @@
     "classified_at": "2026-12-21T21:36:05.107996+00:00",
     "method": "gemini"
   },
+  "jcpenney|dolce&gabbana my devotion eau de parfum intense": {
+    "category": "other",
+    "classified_at": "2026-12-25T19:15:59.373735+00:00",
+    "method": "gemini"
+  },
   "jcpenney|jcpenney beauty best of beauty holiday box ($225 value)": {
     "category": "other",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "jcpenney|jcpenney clearance: extra 10% off select items & save up to 85% off + free s&h on $49+": {
+    "category": "other",
+    "classified_at": "2026-12-25T19:15:59.373735+00:00",
     "method": "gemini"
   },
   "jcpenney|le vian genuine gemstone &/or 3/8 to 1 7/8 ct. t.w. chocolate diamonds &/or nude diamonds in 14k honey gold or\u2026": {
@@ -992,6 +1017,11 @@
   "jcpenney|liz claiborne jewelry": {
     "category": "other",
     "classified_at": "2026-12-22T19:52:20.972642+00:00",
+    "method": "gemini"
+  },
+  "jcpenney|mario badescu jet set kit": {
+    "category": "other",
+    "classified_at": "2026-12-25T19:15:59.373735+00:00",
     "method": "gemini"
   },
   "jcpenney|monet jewelry": {
@@ -1012,6 +1042,11 @@
   "jcpenney|sale up to 80% off use code jingle": {
     "category": "other",
     "classified_at": "2026-12-24T19:28:39.981895+00:00",
+    "method": "gemini"
+  },
+  "jcpenney|too faced better than sex volumizing mascara duo (value $58)": {
+    "category": "other",
+    "classified_at": "2026-12-25T19:15:59.373735+00:00",
     "method": "gemini"
   },
   "jcpenney|too faced kissing jelly lip oil gloss collection (value $88)": {
@@ -1174,9 +1209,24 @@
     "classified_at": "2026-12-24T19:28:39.981895+00:00",
     "method": "gemini"
   },
+  "michaels|10-drawer rolling cart by simply tidy": {
+    "category": "household",
+    "classified_at": "2026-12-25T19:15:59.373735+00:00",
+    "method": "gemini"
+  },
   "michaels|11\" standard latex balloons": {
     "category": "other",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "michaels|3-tier lexington rolling cart by simply tidy": {
+    "category": "household",
+    "classified_at": "2026-12-25T19:15:59.373735+00:00",
+    "method": "gemini"
+  },
+  "michaels|5-drawer rolling cart by simply tidy": {
+    "category": "household",
+    "classified_at": "2026-12-25T19:15:59.373735+00:00",
     "method": "gemini"
   },
   "michaels|6 ft. pre-lit windham spruce tree": {
@@ -1219,6 +1269,11 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "michaels|everything mary collapsible rolling cart": {
+    "category": "household",
+    "classified_at": "2026-12-25T19:15:59.373735+00:00",
+    "method": "gemini"
+  },
   "michaels|gildan adult long-sleeve t-shirts": {
     "category": "other",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
@@ -1229,9 +1284,19 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "michaels|gildan softstyle adult crewneck sweatshirts": {
+    "category": "other",
+    "classified_at": "2026-12-25T19:15:59.373735+00:00",
+    "method": "gemini"
+  },
   "michaels|make market crewneck sweatshirts": {
     "category": "other",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "michaels|make market full zip & pull over hooded sweatshirts": {
+    "category": "other",
+    "classified_at": "2026-12-25T19:15:59.373735+00:00",
     "method": "gemini"
   },
   "michaels|melt craft candy coating": {
@@ -1242,6 +1307,11 @@
   "michaels|melt craft candy wafers": {
     "category": "pantry",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "michaels|new year's eve balloons": {
+    "category": "other",
+    "classified_at": "2026-12-25T19:15:59.373735+00:00",
     "method": "gemini"
   },
   "michaels|standard foil balloons": {
@@ -1404,14 +1474,44 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "ollie's bargain outlet|2 pk. gift boxes": {
+    "category": "other",
+    "classified_at": "2026-12-25T19:15:59.373735+00:00",
+    "method": "gemini"
+  },
   "ollie's bargain outlet|21\" x 34\" printed coir mats": {
     "category": "household",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "ollie's bargain outlet|30\" x 100 sq. ft. holiday wrapping paper": {
+    "category": "other",
+    "classified_at": "2026-12-25T19:15:59.373735+00:00",
+    "method": "gemini"
+  },
+  "ollie's bargain outlet|30\" x 225 sq. ft. holiday wrapping paper": {
+    "category": "other",
+    "classified_at": "2026-12-25T19:15:59.373735+00:00",
+    "method": "gemini"
+  },
+  "ollie's bargain outlet|30\" x 65 sq. ft. premium wrapping paper": {
+    "category": "other",
+    "classified_at": "2026-12-25T19:15:59.373735+00:00",
+    "method": "gemini"
+  },
+  "ollie's bargain outlet|36 pc. food tray set": {
+    "category": "household",
+    "classified_at": "2026-12-25T19:15:59.373735+00:00",
+    "method": "gemini"
+  },
   "ollie's bargain outlet|4 pk. plastic tumblers": {
     "category": "household",
     "classified_at": "2026-12-24T19:28:39.981895+00:00",
+    "method": "gemini"
+  },
+  "ollie's bargain outlet|60 ct. tissue paper": {
+    "category": "household",
+    "classified_at": "2026-12-25T19:15:59.373735+00:00",
     "method": "gemini"
   },
   "ollie's bargain outlet|adult suede fur-lined cozy clogs": {
@@ -1449,6 +1549,11 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "ollie's bargain outlet|energizer 8 pk. max aaa or aa or 2 pk. max 9v batteries": {
+    "category": "household",
+    "classified_at": "2026-12-25T19:15:59.373735+00:00",
+    "method": "gemini"
+  },
   "ollie's bargain outlet|hemicasa 4 pk. / 28.7 oz. take & save food storage": {
     "category": "household",
     "classified_at": "2026-12-24T19:28:39.981895+00:00",
@@ -1469,14 +1574,29 @@
     "classified_at": "2026-12-24T19:28:39.981895+00:00",
     "method": "gemini"
   },
+  "ollie's bargain outlet|holiday boxed cards": {
+    "category": "other",
+    "classified_at": "2026-12-25T19:15:59.373735+00:00",
+    "method": "gemini"
+  },
   "ollie's bargain outlet|martinson 24.2oz classic roast ground coffee": {
     "category": "pantry",
     "classified_at": "2026-12-24T19:28:39.981895+00:00",
     "method": "gemini"
   },
+  "ollie's bargain outlet|multipack gift bags": {
+    "category": "other",
+    "classified_at": "2026-12-25T19:15:59.373735+00:00",
+    "method": "gemini"
+  },
   "ollie's bargain outlet|musselman's apple or peach pie filling": {
     "category": "pantry",
     "classified_at": "2026-12-24T19:28:39.981895+00:00",
+    "method": "gemini"
+  },
+  "ollie's bargain outlet|my 1st toaster": {
+    "category": "other",
+    "classified_at": "2026-12-25T19:15:59.373735+00:00",
     "method": "gemini"
   },
   "ollie's bargain outlet|plastic bowls": {
@@ -1487,6 +1607,16 @@
   "ollie's bargain outlet|plastic plates": {
     "category": "household",
     "classified_at": "2026-12-24T19:28:39.981895+00:00",
+    "method": "gemini"
+  },
+  "ollie's bargain outlet|scotch 2 pk. tape": {
+    "category": "household",
+    "classified_at": "2026-12-25T19:15:59.373735+00:00",
+    "method": "gemini"
+  },
+  "ollie's bargain outlet|seasonal bows": {
+    "category": "other",
+    "classified_at": "2026-12-25T19:15:59.373735+00:00",
     "method": "gemini"
   },
   "ollie's bargain outlet|steelton fan heater": {
@@ -1934,6 +2064,11 @@
     "classified_at": "2026-12-24T19:28:39.981895+00:00",
     "method": "gemini"
   },
+  "walmart|lego city rides \u2013 construction loader 60483 $6.59 + free shipping for prime or $35": {
+    "category": "other",
+    "classified_at": "2026-12-25T19:15:59.373735+00:00",
+    "method": "gemini"
+  },
   "walmart|madden nyc men's crown combat boots (black or brown, sizes 7.5-13) $17.99": {
     "category": "other",
     "classified_at": "2026-12-21T21:36:05.107996+00:00",
@@ -2002,6 +2137,11 @@
   "walmart|unravel two (nintendo switch) $14.97 + free shipping w/ walmart+ or on $35+": {
     "category": "other",
     "classified_at": "2026-12-24T19:28:39.981895+00:00",
+    "method": "gemini"
+  },
+  "walmart|walmart bose soundlink plus clearance": {
+    "category": "other",
+    "classified_at": "2026-12-25T19:15:59.373735+00:00",
     "method": "gemini"
   },
   "walmart|weber smoque pellet grill, 22 inch wood fired pellet smoker with wifi capability, black - $350": {

@@ -1,5 +1,5 @@
 {
-  "updated_at_cst": "2026-12-24 01:28 PM CST",
+  "updated_at_cst": "2026-12-25 01:16 PM CST",
   "gas": {
     "regular": {
       "net_price": 2.764,
@@ -20,27 +20,27 @@
   },
   "top_deals": [
     {
-      "title": "Holiday Living 100-Count 24.75' LED Christmas String Lights (Red, Blue, Green, Purple, White\u2026",
-      "store": "Lowe's",
-      "price": 2.25,
-      "discount_pct": 93.6,
-      "url": "https://www.lowes.com/search?searchTerm=Holiday+Living+100-Count+24.75%27+LED+Christmas+String+Lights+%28Red"
-    },
-    {
-      "title": "Holiday Living 150-Count 6' x 4' Incandescent Christmas Net Lights (Multicolor or White) $3.25",
-      "store": "Lowe's",
-      "price": 3.25,
-      "discount_pct": 90.7,
-      "url": "https://www.lowes.com/search?searchTerm=Holiday+Living+150-Count+6%27+x+4%27+Incandescent+Christmas+Net+Lights"
-    },
-    {
       "title": "90% off Ashland Tumblers",
       "store": "Michaels",
       "price": null,
       "discount_pct": 90.0,
       "url": "https://www.michaels.com/search?q=90%25+off+Ashland+Tumblers"
+    },
+    {
+      "title": "adidas Men's Originals 94' Graphic Snapback Cap $8.97",
+      "store": "Dick's Sporting Goods",
+      "price": 8.97,
+      "discount_pct": 81.7,
+      "url": "https://www.dickssportinggoods.com/search/SearchDisplay?searchTerm=adidas+Men%27s+Originals+94%27+Graphic+Snapback+Cap"
+    },
+    {
+      "title": "LEGO City Rides \u2013 Construction Loader 60483 $6.59 + Free Shipping for Prime or $35",
+      "store": "Walmart",
+      "price": 6.59,
+      "discount_pct": 81.2,
+      "url": "https://www.walmart.com/search?q=LEGO+City+Rides+%E2%80%93+Construction+Loader+60483+%2B+Free+Shipping+for"
     }
   ],
   "azure_cutoff": "2026-12-23",
-  "total_deals": 199
+  "total_deals": 121
 }
