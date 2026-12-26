@@ -4,6 +4,11 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "ace hardware|18 gal. clear": {
+    "category": "household",
+    "classified_at": "2026-12-26T17:59:07.326721+00:00",
+    "method": "gemini"
+  },
   "ace hardware|38 pc. shockwave impact driver bit set": {
     "category": "tools",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
@@ -19,9 +24,34 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "ace hardware|ace trash bags": {
+    "category": "household",
+    "classified_at": "2026-12-26T17:59:07.326721+00:00",
+    "method": "gemini"
+  },
+  "ace hardware|ace wild bird food": {
+    "category": "pantry",
+    "classified_at": "2026-12-26T17:59:07.326721+00:00",
+    "method": "gemini"
+  },
   "ace hardware|battery daddy storage system": {
     "category": "tools",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "ace hardware|candelabra led bulb 2/pk": {
+    "category": "household",
+    "classified_at": "2026-12-26T17:59:07.326721+00:00",
+    "method": "gemini"
+  },
+  "ace hardware|chirp bird wild bird seed": {
+    "category": "pantry",
+    "classified_at": "2026-12-26T17:59:07.326721+00:00",
+    "method": "gemini"
+  },
+  "ace hardware|chirp black oil sunflower, 10 lb. or classic wild bird food": {
+    "category": "pantry",
+    "classified_at": "2026-12-26T17:59:07.326721+00:00",
     "method": "gemini"
   },
   "ace hardware|craftsman 135 pc. mechanic's tool set": {
@@ -64,14 +94,39 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "ace hardware|craftsman v20 power tool kits or batteries": {
+    "category": "tools",
+    "classified_at": "2026-12-26T17:59:07.326721+00:00",
+    "method": "gemini"
+  },
+  "ace hardware|craftsman v20 power tool kits or batteries drill kit": {
+    "category": "tools",
+    "classified_at": "2026-12-26T17:59:07.326721+00:00",
+    "method": "gemini"
+  },
+  "ace hardware|craftsman v20 power tool kits or battery": {
+    "category": "tools",
+    "classified_at": "2026-12-26T17:59:07.326721+00:00",
+    "method": "gemini"
+  },
   "ace hardware|craftsman versastack v20 4 ah battery 2/pk, 242 pc. mechanics tool set or wheeled tower tool box": {
     "category": "tools",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "ace hardware|dewalt 20v max 5 ah battery 2/pk": {
+    "category": "tools",
+    "classified_at": "2026-12-26T17:59:07.326721+00:00",
+    "method": "gemini"
+  },
   "ace hardware|dewalt 20v max atomic brushless hammer drill & impact driver kit": {
     "category": "tools",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "ace hardware|dewalt 20v max drill & impact driver kit with rapid load bit set or 5 ah battery 2/pk": {
+    "category": "tools",
+    "classified_at": "2026-12-26T17:59:07.326721+00:00",
     "method": "gemini"
   },
   "ace hardware|dewalt 30 pc. com. max fit screwdriver bit set": {
@@ -99,9 +154,34 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "ace hardware|feit electric led bulbs": {
+    "category": "household",
+    "classified_at": "2026-12-26T17:59:07.326721+00:00",
+    "method": "gemini"
+  },
   "ace hardware|final charge global prediluted coolant/ antifreeze, 1 gal": {
     "category": "auto",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "ace hardware|greenmade heavy duty 12 gal. black/yellow tote": {
+    "category": "household",
+    "classified_at": "2026-12-26T17:59:07.326721+00:00",
+    "method": "gemini"
+  },
+  "ace hardware|greenmade heavy duty 27 gal. black/red tote": {
+    "category": "household",
+    "classified_at": "2026-12-26T17:59:07.326721+00:00",
+    "method": "gemini"
+  },
+  "ace hardware|greenmade heavy duty 27 gal. black/yellow tote": {
+    "category": "household",
+    "classified_at": "2026-12-26T17:59:07.326721+00:00",
+    "method": "gemini"
+  },
+  "ace hardware|greenmade heavy duty 27 gal. clear/yellow snap lock storage box": {
+    "category": "household",
+    "classified_at": "2026-12-26T17:59:07.326721+00:00",
     "method": "gemini"
   },
   "ace hardware|holiday led necklaces": {
@@ -149,6 +229,11 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "ace hardware|scent-away natural rodent repeller 5 pk": {
+    "category": "household",
+    "classified_at": "2026-12-26T17:59:07.326721+00:00",
+    "method": "gemini"
+  },
   "ace hardware|stanley the quencher h2.0 flowstate or iceflow flip straw 2.0 tumbler": {
     "category": "tools",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
@@ -159,9 +244,39 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "ace hardware|sterilite 15 qt. stackable latching storage tote": {
+    "category": "household",
+    "classified_at": "2026-12-26T17:59:07.326721+00:00",
+    "method": "gemini"
+  },
   "ace hardware|sterilite 18 gal. red storage tote": {
     "category": "household",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "ace hardware|sterilite 64 qt. stackable latching storage tote": {
+    "category": "household",
+    "classified_at": "2026-12-26T17:59:07.326721+00:00",
+    "method": "gemini"
+  },
+  "ace hardware|sterilite additional offers": {
+    "category": "household",
+    "classified_at": "2026-12-26T17:59:07.326721+00:00",
+    "method": "gemini"
+  },
+  "ace hardware|sterilite additional offers 20 gal. gray": {
+    "category": "household",
+    "classified_at": "2026-12-26T17:59:07.326721+00:00",
+    "method": "gemini"
+  },
+  "ace hardware|victor rodent products": {
+    "category": "household",
+    "classified_at": "2026-12-26T17:59:07.326721+00:00",
+    "method": "gemini"
+  },
+  "ace hardware|wild finch, 9 lb": {
+    "category": "pantry",
+    "classified_at": "2026-12-26T17:59:07.326721+00:00",
     "method": "gemini"
   },
   "ace hardware|women's heat retainer socks": {
@@ -182,6 +297,16 @@
   "advance auto parts|up to $8 off any 2 carquest engine or cabin air filters": {
     "category": "auto",
     "classified_at": "2026-12-20T17:40:01.528371+00:00",
+    "method": "gemini"
+  },
+  "advance auto parts|ymmv, $0.95, advance auto, nano magic \u2510screen (auto) cleaning wipes, 10 pack": {
+    "category": "auto",
+    "classified_at": "2026-12-26T17:59:07.326721+00:00",
+    "method": "gemini"
+  },
+  "advance auto parts|ymmv, $14.95, advance auto, adam's polishes pumpkin spice detailing kit": {
+    "category": "auto",
+    "classified_at": "2026-12-26T17:59:07.326721+00:00",
     "method": "gemini"
   },
   "aldi|appleton farms spiral sliced half ham": {
@@ -417,6 +542,11 @@
   "best buy|nintendo - amiibo - samus - metroid prime 4: beyond series - multi": {
     "category": "other",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "best buy|open box: 16\" asus zenbook a16 laptop: 3k oled 120hz, snapdragon x2e-94-100, 48gb from $1281 + free s&h": {
+    "category": "other",
+    "classified_at": "2026-12-26T17:59:07.326721+00:00",
     "method": "gemini"
   },
   "best buy|overpower - skybound invincible/the walking dead sleeved booster (one sleeved booster per order) - styles may vary": {
@@ -734,6 +864,16 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "harbor freight|inside track club members save 30% off all items $20 and under": {
+    "category": "tools",
+    "classified_at": "2026-12-26T17:59:07.326721+00:00",
+    "method": "gemini"
+  },
+  "harbor freight|save 30% off all items $10 and under": {
+    "category": "tools",
+    "classified_at": "2026-12-26T17:59:07.326721+00:00",
+    "method": "gemini"
+  },
   "home depot|12v milwaukee m12 2ah li-ion compact battery & charger kit + m12 inflator $99 + free s&h": {
     "category": "tools",
     "classified_at": "2026-12-21T21:36:05.107996+00:00",
@@ -849,9 +989,19 @@
     "classified_at": "2026-12-25T19:15:59.373735+00:00",
     "method": "gemini"
   },
+  "home depot|home depot in store clearance: husky screwdrivers": {
+    "category": "tools",
+    "classified_at": "2026-12-26T17:59:07.326721+00:00",
+    "method": "gemini"
+  },
   "home depot|home depot stores: home-flex stainless steel tubing cutter (1/2\" - 1\") $10.50 (in-store only)": {
     "category": "tools",
     "classified_at": "2026-12-21T21:36:05.107996+00:00",
+    "method": "gemini"
+  },
+  "home depot|homedepot clearance anvil phillips screwdriver set (8-piece) $2.38": {
+    "category": "tools",
+    "classified_at": "2026-12-26T17:59:07.326721+00:00",
     "method": "gemini"
   },
   "home depot|husky 1/4 in., 3/8 in., 1/2 in. drive accessory set (19-piece)": {
@@ -1199,6 +1349,11 @@
     "classified_at": "2026-12-24T19:28:39.981895+00:00",
     "method": "gemini"
   },
+  "lowe's|rtic outdoors 20-fl oz -fl oz stainless steel insulated tumbler - very berry in red 18058 $4.99": {
+    "category": "grill_outdoor",
+    "classified_at": "2026-12-26T17:59:07.326721+00:00",
+    "method": "gemini"
+  },
   "lowe's|studsensor 1.5-in scan depth metal and wood stud finder": {
     "category": "tools",
     "classified_at": "2026-12-24T19:28:39.981895+00:00",
@@ -1307,6 +1462,11 @@
   "michaels|melt craft candy wafers": {
     "category": "pantry",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "michaels|michaels mega clearance event: up to 60% off, up to 50% off christmas decor + more": {
+    "category": "other",
+    "classified_at": "2026-12-26T17:59:07.326721+00:00",
     "method": "gemini"
   },
   "michaels|new year's eve balloons": {
@@ -1664,6 +1824,11 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "rouses markets|boston butt pork roast": {
+    "category": "meat",
+    "classified_at": "2026-12-26T17:59:07.326721+00:00",
+    "method": "gemini"
+  },
   "rouses markets|butterball 85% lean ground turkey": {
     "category": "meat",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
@@ -1672,6 +1837,11 @@
   "rouses markets|butterball 93% lean ground turkey": {
     "category": "meat",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "rouses markets|cajun country rice or 27 oz can red or navy blue runner beans": {
+    "category": "pantry",
+    "classified_at": "2026-12-26T17:59:07.326721+00:00",
     "method": "gemini"
   },
   "rouses markets|campbell's cream of mushroom or cream of chicken soup": {
@@ -1684,9 +1854,19 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "rouses markets|chisesi ham": {
+    "category": "meat",
+    "classified_at": "2026-12-26T17:59:07.326721+00:00",
+    "method": "gemini"
+  },
   "rouses markets|conecuh smoked sausage": {
     "category": "meat",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "rouses markets|fried chicken tenders": {
+    "category": "meat",
+    "classified_at": "2026-12-26T17:59:07.326721+00:00",
     "method": "gemini"
   },
   "rouses markets|green beans": {
@@ -1759,6 +1939,11 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "rouses markets|t-bone steak": {
+    "category": "meat",
+    "classified_at": "2026-12-26T17:59:07.326721+00:00",
+    "method": "gemini"
+  },
   "rouses markets|teriyaki chicken & fried rice bowl": {
     "category": "pantry",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
@@ -1767,6 +1952,11 @@
   "rouses markets|vital farms pasture raised large eggs": {
     "category": "dairy_produce",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "sam's club|[sam's club] barbie dream land beach boardwalk buildup (2 dolls) - $19.69 + free ship plus $50+": {
+    "category": "other",
+    "classified_at": "2026-12-26T17:59:07.326721+00:00",
     "method": "gemini"
   },
   "sam's club|folgers classic medium roast ground coffee, 43.5 oz": {
@@ -2044,6 +2234,16 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "walmart|dyson v10 konical cordless stick vacuum w/ auto-empty dok (black) $449.99 + free shipping w/ walmart+ or on $35+": {
+    "category": "household",
+    "classified_at": "2026-12-26T17:59:07.326721+00:00",
+    "method": "gemini"
+  },
+  "walmart|easy spirit women's bennet comfort booties $19.99": {
+    "category": "other",
+    "classified_at": "2026-12-26T17:59:07.326721+00:00",
+    "method": "gemini"
+  },
   "walmart|efurden 4200w portable inverter generator, gas generator for outdoor camping and home backup use, super quiet low oil shutdown, eco mode\u2026": {
     "category": "auto",
     "classified_at": "2026-12-22T19:52:20.972642+00:00",
@@ -2067,6 +2267,11 @@
   "walmart|lego city rides \u2013 construction loader 60483 $6.59 + free shipping for prime or $35": {
     "category": "other",
     "classified_at": "2026-12-25T19:15:59.373735+00:00",
+    "method": "gemini"
+  },
+  "walmart|luvs platinum protection holiday baby diapers or hello bello grinch diapers 50% off": {
+    "category": "household",
+    "classified_at": "2026-12-26T17:59:07.326721+00:00",
     "method": "gemini"
   },
   "walmart|madden nyc men's crown combat boots (black or brown, sizes 7.5-13) $17.99": {

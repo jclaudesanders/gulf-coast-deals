@@ -1,5 +1,5 @@
 {
-  "updated_at_cst": "2026-12-25 01:16 PM CST",
+  "updated_at_cst": "2026-12-26 11:59 AM CST",
   "gas": {
     "regular": {
       "net_price": 2.764,
@@ -20,11 +20,11 @@
   },
   "top_deals": [
     {
-      "title": "90% off Ashland Tumblers",
-      "store": "Michaels",
-      "price": null,
-      "discount_pct": 90.0,
-      "url": "https://www.michaels.com/search?q=90%25+off+Ashland+Tumblers"
+      "title": "Dyson V10 Konical Cordless Stick Vacuum w/ Auto-Empty Dok (Black) $449.99 + Free Shipping w\u2026",
+      "store": "Walmart",
+      "price": 35.0,
+      "discount_pct": 92.2,
+      "url": "https://www.walmart.com/search?q=Dyson+V10+Konical+Cordless+Stick+Vacuum+w%2F+Auto-Empty+Dok+%28Black%29"
     },
     {
       "title": "adidas Men's Originals 94' Graphic Snapback Cap $8.97",
@@ -34,13 +34,13 @@
       "url": "https://www.dickssportinggoods.com/search/SearchDisplay?searchTerm=adidas+Men%27s+Originals+94%27+Graphic+Snapback+Cap"
     },
     {
-      "title": "LEGO City Rides \u2013 Construction Loader 60483 $6.59 + Free Shipping for Prime or $35",
-      "store": "Walmart",
-      "price": 6.59,
-      "discount_pct": 81.2,
-      "url": "https://www.walmart.com/search?q=LEGO+City+Rides+%E2%80%93+Construction+Loader+60483+%2B+Free+Shipping+for"
+      "title": "Lowe's Christmas/Holiday Decoration Clearance: Lights, Home Decor, Outdoor Decor 75% Off & More",
+      "store": "Lowe's",
+      "price": null,
+      "discount_pct": 75.0,
+      "url": "https://www.lowes.com/search?searchTerm=Lowe%27s+Christmas%2FHoliday+Decoration+Clearance%3A+Lights%2C+Home+Decor"
     }
   ],
   "azure_cutoff": "2026-12-23",
-  "total_deals": 121
+  "total_deals": 141
 }
