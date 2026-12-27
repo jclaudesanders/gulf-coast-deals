@@ -1,17 +1,17 @@
 {
-  "updated_at_cst": "2026-12-26 11:59 AM CST",
+  "updated_at_cst": "2026-12-27 12:25 PM CST",
   "gas": {
     "regular": {
-      "net_price": 2.764,
-      "pump_price": 2.91,
-      "station": "Sam's Club",
+      "net_price": 2.74,
+      "pump_price": 2.84,
+      "station": "Murphy USA",
       "city": "Gulfport",
       "zip": "39503",
-      "reward_note": "Sam's MC 5%"
+      "reward_note": "Walmart+ -10c"
     },
     "diesel": {
-      "net_price": 3.96,
-      "pump_price": 3.96,
+      "net_price": 3.93,
+      "pump_price": 3.93,
       "station": "Murphy Express",
       "city": "Pascagoula",
       "zip": "39581",
@@ -20,11 +20,18 @@
   },
   "top_deals": [
     {
-      "title": "Dyson V10 Konical Cordless Stick Vacuum w/ Auto-Empty Dok (Black) $449.99 + Free Shipping w\u2026",
+      "title": "Michaels 30% coupon off $10 Grab Box",
+      "store": "Michaels",
+      "price": 10.0,
+      "discount_pct": 90.0,
+      "url": "https://www.michaels.com/search?q=Michaels+30%25+coupon+off+Grab+Box"
+    },
+    {
+      "title": "No Boundaries Women's Faux Rhinestone Cotton Mini Skirt from $3.83 + Free Shipping w\u2026",
       "store": "Walmart",
-      "price": 35.0,
-      "discount_pct": 92.2,
-      "url": "https://www.walmart.com/search?q=Dyson+V10+Konical+Cordless+Stick+Vacuum+w%2F+Auto-Empty+Dok+%28Black%29"
+      "price": 3.83,
+      "discount_pct": 89.1,
+      "url": "https://www.walmart.com/search?q=No+Boundaries+Women%27s+Faux+Rhinestone+Cotton+Mini+Skirt+from+%2B"
     },
     {
       "title": "adidas Men's Originals 94' Graphic Snapback Cap $8.97",
@@ -32,15 +39,8 @@
       "price": 8.97,
       "discount_pct": 81.7,
       "url": "https://www.dickssportinggoods.com/search/SearchDisplay?searchTerm=adidas+Men%27s+Originals+94%27+Graphic+Snapback+Cap"
-    },
-    {
-      "title": "Lowe's Christmas/Holiday Decoration Clearance: Lights, Home Decor, Outdoor Decor 75% Off & More",
-      "store": "Lowe's",
-      "price": null,
-      "discount_pct": 75.0,
-      "url": "https://www.lowes.com/search?searchTerm=Lowe%27s+Christmas%2FHoliday+Decoration+Clearance%3A+Lights%2C+Home+Decor"
     }
   ],
   "azure_cutoff": "2026-12-23",
-  "total_deals": 141
+  "total_deals": 145
 }

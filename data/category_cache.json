@@ -484,6 +484,11 @@
     "classified_at": "2026-12-23T19:31:22.367470+00:00",
     "method": "gemini"
   },
+  "best buy|anker prime power bank (20k, 220w) \u2013 black \u2013 $119.98 (33% off)": {
+    "category": "other",
+    "classified_at": "2026-12-27T18:25:27.050847+00:00",
+    "method": "gemini"
+  },
   "best buy|bandai - gashapon demon slayer - nemurasetai wave 3 - 2\" figure (blind pack - 1 character chosen at random)\u2026": {
     "category": "other",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
@@ -659,6 +664,11 @@
     "classified_at": "2026-12-20T17:40:01.528371+00:00",
     "method": "gemini"
   },
+  "dollar general|arm & hammer liquid laundry detergent 35-67 load/45.5-67 oz": {
+    "category": "household",
+    "classified_at": "2026-12-27T18:25:27.050847+00:00",
+    "method": "gemini"
+  },
   "dollar general|arm & hammer liquid laundry detergent 74-105 load/ 96.2-105 oz. or power paks 42 ct": {
     "category": "household",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
@@ -694,9 +704,19 @@
     "classified_at": "2026-12-20T17:40:01.528371+00:00",
     "method": "gemini"
   },
+  "dollar general|clover valley hamburger or hot dog buns 8 ct": {
+    "category": "pantry",
+    "classified_at": "2026-12-27T18:25:27.050847+00:00",
+    "method": "gemini"
+  },
   "dollar general|clover valley sugar 4 lb": {
     "category": "pantry",
     "classified_at": "2026-12-20T17:40:01.528371+00:00",
+    "method": "gemini"
+  },
+  "dollar general|dinty moore beef stew or chicken & dumplings 20 oz": {
+    "category": "pantry",
+    "classified_at": "2026-12-27T18:25:27.050847+00:00",
     "method": "gemini"
   },
   "dollar general|dinty moore chicken & dumplings or beef stew 20 oz. or hormel corned beef or roast beef hash 14 oz": {
@@ -714,9 +734,19 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "dollar general|fabuloso multi-purpose cleaner 33.8-56 oz. assorted": {
+    "category": "household",
+    "classified_at": "2026-12-27T18:25:27.050847+00:00",
+    "method": "gemini"
+  },
   "dollar general|farm rich mozzarella cheese sticks, buffalo popcorn chicken, pizza crunchers or cheese curds 8-10 oz": {
     "category": "pantry",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "dollar general|forever pals lightweight cat litter 5-10 lb": {
+    "category": "household",
+    "classified_at": "2026-12-27T18:25:27.050847+00:00",
     "method": "gemini"
   },
   "dollar general|heartland farms dog food tender & crunchy or beef & chicken high protein 12 lb. or steak & vegetable or t-bone &\u2026": {
@@ -737,6 +767,16 @@
   "dollar general|heartland farms dog treats triple flavor kabobs, ribs, wings or chicken wrapped rawhide twists 6 oz., beef\u2026": {
     "category": "other",
     "classified_at": "2026-12-20T17:40:01.528371+00:00",
+    "method": "gemini"
+  },
+  "dollar general|jif peanut butter": {
+    "category": "pantry",
+    "classified_at": "2026-12-27T18:25:27.050847+00:00",
+    "method": "gemini"
+  },
+  "dollar general|kit & kaboodle original cat food 11 lb": {
+    "category": "pantry",
+    "classified_at": "2026-12-27T18:25:27.050847+00:00",
     "method": "gemini"
   },
   "dollar general|knorr pasta or rice sides 4.3-5.8 oz": {
@@ -764,14 +804,44 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "dollar general|ol\u00e9 mexican foods xtreme wellness! high fiber flour tortillas 8 in./6 ct": {
+    "category": "pantry",
+    "classified_at": "2026-12-27T18:25:27.050847+00:00",
+    "method": "gemini"
+  },
   "dollar general|planters dry roasted peanuts 16 oz": {
     "category": "pantry",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "dollar general|planters dry roasted salted peanuts 16 oz": {
+    "category": "pantry",
+    "classified_at": "2026-12-27T18:25:27.050847+00:00",
+    "method": "gemini"
+  },
+  "dollar general|rice-a-roni or pasta roni": {
+    "category": "pantry",
+    "classified_at": "2026-12-27T18:25:27.050847+00:00",
+    "method": "gemini"
+  },
+  "dollar general|smithfield bacon 12 oz": {
+    "category": "meat",
+    "classified_at": "2026-12-27T18:25:27.050847+00:00",
+    "method": "gemini"
+  },
+  "dollar general|smithfield breakfast sausage roll 16 oz": {
+    "category": "meat",
+    "classified_at": "2026-12-27T18:25:27.050847+00:00",
+    "method": "gemini"
+  },
   "dollar general|smithfield breakfast sausage roll mild 16 oz": {
     "category": "meat",
     "classified_at": "2026-12-20T17:40:01.528371+00:00",
+    "method": "gemini"
+  },
+  "dollar general|smucker's squeeze strawberry fruit spread 20 oz. or jif peanut butter chocolate spread 15 oz": {
+    "category": "pantry",
+    "classified_at": "2026-12-27T18:25:27.050847+00:00",
     "method": "gemini"
   },
   "dollar general|swanson broth chicken or beef 32 oz": {
@@ -1042,6 +1112,11 @@
   "home depot|link wall storage 20-piece kit w/ (6) 16in. wall rails, (6) 2-in-1 endcaps, (5) reversible hooks, wire basket, & shelf": {
     "category": "household",
     "classified_at": "2026-12-20T17:40:01.528371+00:00",
+    "method": "gemini"
+  },
+  "home depot|m18 18-volt 5.0 ah lithium-ion xc extended capacity battery pack": {
+    "category": "tools",
+    "classified_at": "2026-12-27T18:25:27.050847+00:00",
     "method": "gemini"
   },
   "home depot|milwaukee m12 12-volt lithium-ion compact battery pack 2.0ah and charger starter kit & m12 inflator": {
@@ -1462,6 +1537,11 @@
   "michaels|melt craft candy wafers": {
     "category": "pantry",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "michaels|michaels 30% coupon off $10 grab box": {
+    "category": "other",
+    "classified_at": "2026-12-27T18:25:27.050847+00:00",
     "method": "gemini"
   },
   "michaels|michaels mega clearance event: up to 60% off, up to 50% off christmas decor + more": {
@@ -2024,6 +2104,11 @@
     "classified_at": "2026-12-21T21:36:05.107996+00:00",
     "method": "gemini"
   },
+  "sam's club|sam's club christmas clearance: 72-count la m\u00e8re poulard french butter cookies $5, hallmark gift wrap $4.91, verona cookie tin $6.65 & more": {
+    "category": "pantry",
+    "classified_at": "2026-12-27T18:25:27.050847+00:00",
+    "method": "gemini"
+  },
   "target|12\" gigglescape stuffed animal backpack or handbag (various styles) $10.50": {
     "category": "other",
     "classified_at": "2026-12-23T19:31:22.367470+00:00",
@@ -2032,6 +2117,21 @@
   "target|1924-pc lego jurassic world: jurassic park jeep wrangler $120 + free s&h": {
     "category": "other",
     "classified_at": "2026-12-20T17:40:01.528371+00:00",
+    "method": "gemini"
+  },
+  "target|boots & barkley steak plush dog toy": {
+    "category": "other",
+    "classified_at": "2026-12-27T18:25:27.050847+00:00",
+    "method": "gemini"
+  },
+  "target|glade 73-oz. air freshener": {
+    "category": "household",
+    "classified_at": "2026-12-27T18:25:27.050847+00:00",
+    "method": "gemini"
+  },
+  "target|good & gather 8-oz. cream cheese": {
+    "category": "dairy_produce",
+    "classified_at": "2026-12-27T18:25:27.050847+00:00",
     "method": "gemini"
   },
   "target|good & gather organic 1-lb. carrots": {
@@ -2047,6 +2147,11 @@
   "target|good & gather uncured turkey bacon": {
     "category": "meat",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "target|greenies 9.75-oz. chicken flavor dental cat treats": {
+    "category": "pantry",
+    "classified_at": "2026-12-27T18:25:27.050847+00:00",
     "method": "gemini"
   },
   "target|jif peanut butter": {
@@ -2079,6 +2184,26 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "target|native sugar cookie": {
+    "category": "other",
+    "classified_at": "2026-12-27T18:25:27.050847+00:00",
+    "method": "gemini"
+  },
+  "target|oscar mayer turkey bacon": {
+    "category": "meat",
+    "classified_at": "2026-12-27T18:25:27.050847+00:00",
+    "method": "gemini"
+  },
+  "target|rachael ray nutrish savory roasters": {
+    "category": "pantry",
+    "classified_at": "2026-12-27T18:25:27.050847+00:00",
+    "method": "gemini"
+  },
+  "target|sale select aidells chicken sausage or meatballs": {
+    "category": "meat",
+    "classified_at": "2026-12-27T18:25:27.050847+00:00",
+    "method": "gemini"
+  },
   "target|sugar paper gifting": {
     "category": "other",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
@@ -2087,6 +2212,11 @@
   "target|switch 1/2 games various": {
     "category": "other",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "target|target christmas clearance: 4-pack stocking holders $21, 2-pack tree hand towels $6, gift bags from $1.80 & more": {
+    "category": "other",
+    "classified_at": "2026-12-27T18:25:27.050847+00:00",
     "method": "gemini"
   },
   "target|target circle: 10% off one qualifying storewide purchase (in-store or online)": {
@@ -2099,6 +2229,16 @@
     "classified_at": "2026-12-23T19:31:22.367470+00:00",
     "method": "gemini"
   },
+  "target|target instore only - glad cling n' seal wrap - holiday - 300 sq ft $2.49": {
+    "category": "household",
+    "classified_at": "2026-12-27T18:25:27.050847+00:00",
+    "method": "gemini"
+  },
+  "target|temptations lickable puree 24-ct. chicken flavor cat treats": {
+    "category": "pantry",
+    "classified_at": "2026-12-27T18:25:27.050847+00:00",
+    "method": "gemini"
+  },
   "target|the legend of zelda: breath of the wild switch & switch 2 versions are": {
     "category": "other",
     "classified_at": "2026-12-23T19:31:22.367470+00:00",
@@ -2109,9 +2249,24 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "target|three dog bakery bark 'n crunch! chicken chips 4-oz. dog treats": {
+    "category": "pantry",
+    "classified_at": "2026-12-27T18:25:27.050847+00:00",
+    "method": "gemini"
+  },
   "target|tineco go hammerhead cordless mop & vacuum": {
     "category": "household",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "target|tyson frozen chicken strips, wings, any'tizers & more": {
+    "category": "meat",
+    "classified_at": "2026-12-27T18:25:27.050847+00:00",
+    "method": "gemini"
+  },
+  "target|up&up 18-oz. 28-cu. clear plastic cups": {
+    "category": "household",
+    "classified_at": "2026-12-27T18:25:27.050847+00:00",
     "method": "gemini"
   },
   "target|vitamasques 0.33-oz. lip butter balm": {
@@ -2294,6 +2449,11 @@
     "classified_at": "2026-12-24T19:28:39.981895+00:00",
     "method": "gemini"
   },
+  "walmart|no boundaries women's faux rhinestone cotton mini skirt from $3.83 + free shipping w/ walmart+ or on $35+": {
+    "category": "other",
+    "classified_at": "2026-12-27T18:25:27.050847+00:00",
+    "method": "gemini"
+  },
   "walmart|ozark trail 9-person 14'x13.5' instant cabin tent w/ screen room & 2-room divider $99.88 + free shipping w/ walmart+ or on $35+": {
     "category": "grill_outdoor",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
@@ -2347,6 +2507,11 @@
   "walmart|walmart bose soundlink plus clearance": {
     "category": "other",
     "classified_at": "2026-12-25T19:15:59.373735+00:00",
+    "method": "gemini"
+  },
+  "walmart|walmart christmas clearance: old spice cologne duo $17.50, 6.5' pre-lit tree $19.50, olive & june advent calendar $20 & more": {
+    "category": "other",
+    "classified_at": "2026-12-27T18:25:27.050847+00:00",
     "method": "gemini"
   },
   "walmart|weber smoque pellet grill, 22 inch wood fired pellet smoker with wifi capability, black - $350": {
