@@ -954,6 +954,11 @@
     "classified_at": "2026-12-21T21:36:05.107996+00:00",
     "method": "gemini"
   },
+  "home depot|240 ft. steel fish tapeklein ymmv clearance $23.90": {
+    "category": "tools",
+    "classified_at": "2026-12-28T23:17:51.437576+00:00",
+    "method": "gemini"
+  },
   "home depot|[home depot clearance] dewalt flexvolt 60v max 26 in. brushless cordless battery powered hedge trimmer (tool only) $119": {
     "category": "tools",
     "classified_at": "2026-12-21T21:36:05.107996+00:00",
@@ -1094,6 +1099,11 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "home depot|husky 4-piece pliers set": {
+    "category": "tools",
+    "classified_at": "2026-12-28T23:17:51.437576+00:00",
+    "method": "gemini"
+  },
   "home depot|husky 46-piece 1/4 in. and 3/8 in. drive stubby ratchet and socket set": {
     "category": "tools",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
@@ -1102,6 +1112,11 @@
   "home depot|husky sae/metric long arm hex key set (26-piece)": {
     "category": "tools",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "home depot|in store husky torx screwdriver set (5-piece) $4.24": {
+    "category": "tools",
+    "classified_at": "2026-12-28T23:17:51.437576+00:00",
     "method": "gemini"
   },
   "home depot|link wall shelving starter kit w/ (2) 16in. wall rail, (1) 21in. solid shelf, (1) reversible j hook, (2) 2-in-1 endcaps": {
@@ -1117,6 +1132,11 @@
   "home depot|m18 18-volt 5.0 ah lithium-ion xc extended capacity battery pack": {
     "category": "tools",
     "classified_at": "2026-12-27T18:25:27.050847+00:00",
+    "method": "gemini"
+  },
+  "home depot|m18 18-volt 5.0 ah lithium-ion xc extended capacity battery pack $139": {
+    "category": "tools",
+    "classified_at": "2026-12-28T23:17:51.437576+00:00",
     "method": "gemini"
   },
   "home depot|milwaukee m12 12-volt lithium-ion compact battery pack 2.0ah and charger starter kit & m12 inflator": {
@@ -1137,6 +1157,11 @@
   "home depot|one+ 18v cordless vortex telescoping power scrubber (tool only) $79": {
     "category": "household",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "home depot|pro-mix premium organic garden mix 2 cu ft clearance, in-store only ymmv $5.24": {
+    "category": "grill_outdoor",
+    "classified_at": "2026-12-28T23:17:51.437576+00:00",
     "method": "gemini"
   },
   "home depot|rain bird premium electronic hose timer": {
@@ -1167,6 +1192,11 @@
   "home depot|stanley 4-way pen combination screwdriver in store clearance $1.21": {
     "category": "tools",
     "classified_at": "2026-12-21T21:36:05.107996+00:00",
+    "method": "gemini"
+  },
+  "home depot|ymmv, $23.90 or lower, hd, in store, husky 2500 lumen auto-focusing rechargeable hybrid power spotlight": {
+    "category": "tools",
+    "classified_at": "2026-12-28T23:17:51.437576+00:00",
     "method": "gemini"
   },
   "jcpenney|2-3/4 to 4-1/2 ct. t.w. lab-grown diamond\u2021\u25ca color h-i, clarity vs2-si2": {
@@ -1207,6 +1237,11 @@
   "jcpenney|bijoux bar jewelry & hair accessories": {
     "category": "other",
     "classified_at": "2026-12-22T19:52:20.972642+00:00",
+    "method": "gemini"
+  },
+  "jcpenney|carolina herrera good girl jasmine absolute eau de parfum": {
+    "category": "other",
+    "classified_at": "2026-12-28T23:17:51.437576+00:00",
     "method": "gemini"
   },
   "jcpenney|carolina herrera la bomba eau de parfum": {
@@ -1254,9 +1289,19 @@
     "classified_at": "2026-12-22T19:52:20.972642+00:00",
     "method": "gemini"
   },
+  "jcpenney|nyx professional makeup butter gloss lip gloss kit (value $24)": {
+    "category": "other",
+    "classified_at": "2026-12-28T23:17:51.437576+00:00",
+    "method": "gemini"
+  },
   "jcpenney|nyx professional makeup fat oil kit (value $64)": {
     "category": "other",
     "classified_at": "2026-12-21T21:36:05.107996+00:00",
+    "method": "gemini"
+  },
+  "jcpenney|philosophy fan-favorites mini value set ($52 value)": {
+    "category": "other",
+    "classified_at": "2026-12-28T23:17:51.437576+00:00",
     "method": "gemini"
   },
   "jcpenney|philosophy shower gel 5-piece gift set": {
@@ -1267,6 +1312,11 @@
   "jcpenney|sale up to 80% off use code jingle": {
     "category": "other",
     "classified_at": "2026-12-24T19:28:39.981895+00:00",
+    "method": "gemini"
+  },
+  "jcpenney|stila stay all day smudge & set waterproof gel eye liner": {
+    "category": "other",
+    "classified_at": "2026-12-28T23:17:51.437576+00:00",
     "method": "gemini"
   },
   "jcpenney|too faced better than sex volumizing mascara duo (value $58)": {
@@ -1432,6 +1482,11 @@
   "lowe's|studsensor 1.5-in scan depth metal and wood stud finder": {
     "category": "tools",
     "classified_at": "2026-12-24T19:28:39.981895+00:00",
+    "method": "gemini"
+  },
+  "lowe's|utilitech 50-ft 16 heavy duty 3 prong black indoor, outdoor extension power cord 86174-dk1": {
+    "category": "household",
+    "classified_at": "2026-12-28T23:17:51.437576+00:00",
     "method": "gemini"
   },
   "lowe's|v20* 1/2-in cordless drilldriver kit": {
@@ -1774,6 +1829,16 @@
     "classified_at": "2026-12-24T19:28:39.981895+00:00",
     "method": "gemini"
   },
+  "ollie's bargain outlet|chefii 10-cup rice cooker": {
+    "category": "household",
+    "classified_at": "2026-12-28T23:17:51.437576+00:00",
+    "method": "gemini"
+  },
+  "ollie's bargain outlet|chefii 7 qt. glass air fryer": {
+    "category": "household",
+    "classified_at": "2026-12-28T23:17:51.437576+00:00",
+    "method": "gemini"
+  },
   "ollie's bargain outlet|cozy heated neck relaxer": {
     "category": "household",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
@@ -1784,6 +1849,11 @@
     "classified_at": "2026-12-24T19:28:39.981895+00:00",
     "method": "gemini"
   },
+  "ollie's bargain outlet|dyson v15 cordless vacuum": {
+    "category": "household",
+    "classified_at": "2026-12-28T23:17:51.437576+00:00",
+    "method": "gemini"
+  },
   "ollie's bargain outlet|eddie bauer men's & women's cozy slippers": {
     "category": "other",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
@@ -1792,6 +1862,16 @@
   "ollie's bargain outlet|energizer 8 pk. max aaa or aa or 2 pk. max 9v batteries": {
     "category": "household",
     "classified_at": "2026-12-25T19:15:59.373735+00:00",
+    "method": "gemini"
+  },
+  "ollie's bargain outlet|ghirardelli chocolate squares": {
+    "category": "pantry",
+    "classified_at": "2026-12-28T23:17:51.437576+00:00",
+    "method": "gemini"
+  },
+  "ollie's bargain outlet|harry & david moose munch premium popcorn": {
+    "category": "pantry",
+    "classified_at": "2026-12-28T23:17:51.437576+00:00",
     "method": "gemini"
   },
   "ollie's bargain outlet|hemicasa 4 pk. / 28.7 oz. take & save food storage": {
@@ -1824,6 +1904,11 @@
     "classified_at": "2026-12-24T19:28:39.981895+00:00",
     "method": "gemini"
   },
+  "ollie's bargain outlet|monetta wafer rolls": {
+    "category": "pantry",
+    "classified_at": "2026-12-28T23:17:51.437576+00:00",
+    "method": "gemini"
+  },
   "ollie's bargain outlet|multipack gift bags": {
     "category": "other",
     "classified_at": "2026-12-25T19:15:59.373735+00:00",
@@ -1849,9 +1934,19 @@
     "classified_at": "2026-12-24T19:28:39.981895+00:00",
     "method": "gemini"
   },
+  "ollie's bargain outlet|queen anne chocolate covered cherries": {
+    "category": "pantry",
+    "classified_at": "2026-12-28T23:17:51.437576+00:00",
+    "method": "gemini"
+  },
   "ollie's bargain outlet|scotch 2 pk. tape": {
     "category": "household",
     "classified_at": "2026-12-25T19:15:59.373735+00:00",
+    "method": "gemini"
+  },
+  "ollie's bargain outlet|scotch tape": {
+    "category": "household",
+    "classified_at": "2026-12-28T23:17:51.437576+00:00",
     "method": "gemini"
   },
   "ollie's bargain outlet|seasonal bows": {
@@ -1862,6 +1957,16 @@
   "ollie's bargain outlet|steelton fan heater": {
     "category": "household",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "ollie's bargain outlet|the pennsylvania candy co mini waffle maker": {
+    "category": "household",
+    "classified_at": "2026-12-28T23:17:51.437576+00:00",
+    "method": "gemini"
+  },
+  "ollie's bargain outlet|the pennsylvania candy co. snow cone maker": {
+    "category": "household",
+    "classified_at": "2026-12-28T23:17:51.437576+00:00",
     "method": "gemini"
   },
   "ollie's bargain outlet|ultra-plush comfort scarf": {
@@ -2122,6 +2227,11 @@
   "target|boots & barkley steak plush dog toy": {
     "category": "other",
     "classified_at": "2026-12-27T18:25:27.050847+00:00",
+    "method": "gemini"
+  },
+  "target|cyberpunk 2077 switch 2 $35 - vymmv": {
+    "category": "other",
+    "classified_at": "2026-12-28T23:17:51.437576+00:00",
     "method": "gemini"
   },
   "target|glade 73-oz. air freshener": {
@@ -2469,6 +2579,11 @@
     "classified_at": "2026-12-20T17:40:01.528371+00:00",
     "method": "gemini"
   },
+  "walmart|pillsbury ready to bake! harry potter golden snitch shape cookie dough, 20 count.25+": {
+    "category": "pantry",
+    "classified_at": "2026-12-28T23:17:51.437576+00:00",
+    "method": "gemini"
+  },
   "walmart|reebok women's sock packs as low as 70 cents per sock": {
     "category": "other",
     "classified_at": "2026-12-22T19:52:20.972642+00:00",
@@ -2497,6 +2612,11 @@
   "walmart|ubesgoo 12v licensed mercedes-benz kids electric ride-on car w/ parent remote control (black, green, red, white) $89.99 + free shipping w\u2026": {
     "category": "other",
     "classified_at": "2026-12-23T19:31:22.367470+00:00",
+    "method": "gemini"
+  },
+  "walmart|undisputed (ps5) $15 + free shipping w/ walmart+ or on $35+": {
+    "category": "other",
+    "classified_at": "2026-12-28T23:17:51.437576+00:00",
     "method": "gemini"
   },
   "walmart|unravel two (nintendo switch) $14.97 + free shipping w/ walmart+ or on $35+": {
