@@ -1059,6 +1059,11 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "home depot|hdx plastic seat folding chair in black (ymmv clearance) $9.79": {
+    "category": "household",
+    "classified_at": "2026-12-29T20:42:21.469811+00:00",
+    "method": "gemini"
+  },
   "home depot|home depot in store clearance: husky ratcheting screwdriver set (10-piece) $3.19": {
     "category": "tools",
     "classified_at": "2026-12-25T19:15:59.373735+00:00",
@@ -1192,6 +1197,11 @@
   "home depot|stanley 4-way pen combination screwdriver in store clearance $1.21": {
     "category": "tools",
     "classified_at": "2026-12-21T21:36:05.107996+00:00",
+    "method": "gemini"
+  },
+  "home depot|wyze bulb cam plug-in, 2k wireless hd security camera outdoor indoor full color day and night, dimmable led bulb": {
+    "category": "household",
+    "classified_at": "2026-12-29T20:42:21.469811+00:00",
     "method": "gemini"
   },
   "home depot|ymmv, $23.90 or lower, hd, in store, husky 2500 lumen auto-focusing rechargeable hybrid power spotlight": {
@@ -1492,6 +1502,11 @@
   "lowe's|v20* 1/2-in cordless drilldriver kit": {
     "category": "tools",
     "classified_at": "2026-12-24T19:28:39.981895+00:00",
+    "method": "gemini"
+  },
+  "lowe's|wiley wallaby classic red confections-soft (24-oz) $8. (reg. $10) ymmv clearance": {
+    "category": "pantry",
+    "classified_at": "2026-12-29T20:42:21.469811+00:00",
     "method": "gemini"
   },
   "michaels|10-drawer rolling cart by simply tidy": {
@@ -2469,6 +2484,21 @@
     "classified_at": "2026-12-22T19:52:20.972642+00:00",
     "method": "gemini"
   },
+  "walmart|24-ct 2.8\" holiday time silver ball shatterproof christmas ornaments $1.50 + free pickup (select locations)": {
+    "category": "other",
+    "classified_at": "2026-12-29T20:42:21.469811+00:00",
+    "method": "gemini"
+  },
+  "walmart|28\" holiday time sequin decorative christmas bow (silver or red) $4.22 + free shipping w/ walmart+ or $35+ (ymmv)": {
+    "category": "other",
+    "classified_at": "2026-12-29T20:42:21.469811+00:00",
+    "method": "gemini"
+  },
+  "walmart|3-oz amos peelerz peelable gummy candy: peach or mango $1 + free shipping w/ walmart+ or on $35+": {
+    "category": "pantry",
+    "classified_at": "2026-12-29T20:42:21.469811+00:00",
+    "method": "gemini"
+  },
   "walmart|77\"w x 24\"d x 72\"h workpro 4-tier heavy duty adjustable steel garage shelving unit (8,000 lbs capacity) $249.99 + free shipping w\u2026": {
     "category": "household",
     "classified_at": "2026-12-24T19:28:39.981895+00:00",
@@ -2529,6 +2559,11 @@
     "classified_at": "2026-12-24T19:28:39.981895+00:00",
     "method": "gemini"
   },
+  "walmart|holiday time 22.4\" paint-it-yourself blow mold snowman nutcracker head $12.49 + free shipping w/ walmart+ or on $35+": {
+    "category": "other",
+    "classified_at": "2026-12-29T20:42:21.469811+00:00",
+    "method": "gemini"
+  },
   "walmart|lego city rides \u2013 construction loader 60483 $6.59 + free shipping for prime or $35": {
     "category": "other",
     "classified_at": "2026-12-25T19:15:59.373735+00:00",
@@ -2579,6 +2614,11 @@
     "classified_at": "2026-12-20T17:40:01.528371+00:00",
     "method": "gemini"
   },
+  "walmart|performance tool self-adjusting oil filter pliers (2\" to 5\") $10.54 + free shipping w/ walmart+ or on $35+": {
+    "category": "auto",
+    "classified_at": "2026-12-29T20:42:21.469811+00:00",
+    "method": "gemini"
+  },
   "walmart|pillsbury ready to bake! harry potter golden snitch shape cookie dough, 20 count.25+": {
     "category": "pantry",
     "classified_at": "2026-12-28T23:17:51.437576+00:00",
@@ -2602,6 +2642,11 @@
   "walmart|scenario women's tops clearance $4.41+": {
     "category": "other",
     "classified_at": "2026-12-22T19:52:20.972642+00:00",
+    "method": "gemini"
+  },
+  "walmart|seasonal decor and other holiday christmas items 75% off": {
+    "category": "other",
+    "classified_at": "2026-12-29T20:42:21.469811+00:00",
     "method": "gemini"
   },
   "walmart|segway dlx 2 plus electric scooter 15.5 mph max speed 500w for teens and adults": {
