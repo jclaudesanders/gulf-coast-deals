@@ -309,6 +309,11 @@
     "classified_at": "2026-12-26T17:59:07.326721+00:00",
     "method": "gemini"
   },
+  "aldi|aldi garbanzo beans": {
+    "category": "pantry",
+    "classified_at": "2026-12-30T20:09:31.567701+00:00",
+    "method": "gemini"
+  },
   "aldi|appleton farms spiral sliced half ham": {
     "category": "meat",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
@@ -329,6 +334,16 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "aldi|earthly grains long grain & wild rice": {
+    "category": "pantry",
+    "classified_at": "2026-12-30T20:09:31.567701+00:00",
+    "method": "gemini"
+  },
+  "aldi|fremont fish market frozen argentine red shrimp": {
+    "category": "meat",
+    "classified_at": "2026-12-30T20:09:31.567701+00:00",
+    "method": "gemini"
+  },
   "aldi|fremont fish market shrimp ring": {
     "category": "meat",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
@@ -337,6 +352,11 @@
   "aldi|french green beans": {
     "category": "pantry",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "aldi|fresh 93/7 lean ground beef": {
+    "category": "meat",
+    "classified_at": "2026-12-30T20:09:31.567701+00:00",
     "method": "gemini"
   },
   "aldi|fresh antibiotic free boneless skinless chicken thighs": {
@@ -359,6 +379,11 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "aldi|fresh buffalo party pack chicken wings": {
+    "category": "meat",
+    "classified_at": "2026-12-30T20:09:31.567701+00:00",
+    "method": "gemini"
+  },
   "aldi|fresh chicken breasts": {
     "category": "meat",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
@@ -379,6 +404,11 @@
     "classified_at": "2026-12-23T19:31:22.367470+00:00",
     "method": "gemini"
   },
+  "aldi|fresh thick-cut pork chops": {
+    "category": "meat",
+    "classified_at": "2026-12-30T20:09:31.567701+00:00",
+    "method": "gemini"
+  },
   "aldi|melii glass overnight oats jars": {
     "category": "pantry",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
@@ -397,6 +427,11 @@
   "aldi|season's choice frozen extra fine green beans": {
     "category": "pantry",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "aldi|simply nature organic jasmine or basmati rice": {
+    "category": "pantry",
+    "classified_at": "2026-12-30T20:09:31.567701+00:00",
     "method": "gemini"
   },
   "aldi|specially selected black tiger shrimp": {
@@ -532,6 +567,11 @@
   "best buy|konami - yu-gi-oh! trading card game beyond the brave sleeved booster": {
     "category": "other",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "best buy|nikon z 24-70mm f/2.8 s i": {
+    "category": "other",
+    "classified_at": "2026-12-30T20:09:31.567701+00:00",
     "method": "gemini"
   },
   "best buy|nintendo - amiibo - poplin & prince florian - super mario bros. wonder series - multi": {
@@ -949,6 +989,11 @@
     "classified_at": "2026-12-21T21:36:05.107996+00:00",
     "method": "gemini"
   },
+  "home depot|2 gal. snap-on bucket lid white home depot clearance ymmv.54": {
+    "category": "household",
+    "classified_at": "2026-12-30T20:09:31.567701+00:00",
+    "method": "gemini"
+  },
   "home depot|2-bucket natural wood cedar rectangle elevated garden raised bed frame (28 in. l x 16 in. w x 20 in. h) $17.49": {
     "category": "grill_outdoor",
     "classified_at": "2026-12-21T21:36:05.107996+00:00",
@@ -1054,6 +1099,11 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "home depot|hdx 27 gal. tough storage tote in black and red (4-pack)": {
+    "category": "household",
+    "classified_at": "2026-12-30T20:09:31.567701+00:00",
+    "method": "gemini"
+  },
   "home depot|hdx 6.5 qt. mini storage bin tote in black with red lid": {
     "category": "household",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
@@ -1072,6 +1122,11 @@
   "home depot|home depot in store clearance: husky screwdrivers": {
     "category": "tools",
     "classified_at": "2026-12-26T17:59:07.326721+00:00",
+    "method": "gemini"
+  },
+  "home depot|home depot in-store only* $7.65 30-pack energizer aaa batteries": {
+    "category": "household",
+    "classified_at": "2026-12-30T20:09:31.567701+00:00",
     "method": "gemini"
   },
   "home depot|home depot stores: home-flex stainless steel tubing cutter (1/2\" - 1\") $10.50 (in-store only)": {
@@ -1144,6 +1199,11 @@
     "classified_at": "2026-12-28T23:17:51.437576+00:00",
     "method": "gemini"
   },
+  "home depot|milwaukee 10pc bit holder with carabiner": {
+    "category": "tools",
+    "classified_at": "2026-12-30T20:09:31.567701+00:00",
+    "method": "gemini"
+  },
   "home depot|milwaukee m12 12-volt lithium-ion compact battery pack 2.0ah and charger starter kit & m12 inflator": {
     "category": "tools",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
@@ -1197,6 +1257,11 @@
   "home depot|stanley 4-way pen combination screwdriver in store clearance $1.21": {
     "category": "tools",
     "classified_at": "2026-12-21T21:36:05.107996+00:00",
+    "method": "gemini"
+  },
+  "home depot|woodridge bbq wi-fi wood pellet grill and smoker in black": {
+    "category": "grill_outdoor",
+    "classified_at": "2026-12-30T20:09:31.567701+00:00",
     "method": "gemini"
   },
   "home depot|wyze bulb cam plug-in, 2k wireless hd security camera outdoor indoor full color day and night, dimmable led bulb": {
@@ -1439,6 +1504,11 @@
     "classified_at": "2026-12-24T19:28:39.981895+00:00",
     "method": "gemini"
   },
+  "lowe's|klein tools electronic stud finder in orange esf100 ( price may vary by location ) $9.92": {
+    "category": "tools",
+    "classified_at": "2026-12-30T20:09:31.567701+00:00",
+    "method": "gemini"
+  },
   "lowe's|klein tools knect 1/2-inch deep-well impact socket set, sae/metric, 28-piece 65123hd $99.98": {
     "category": "tools",
     "classified_at": "2026-12-23T19:31:22.367470+00:00",
@@ -1629,14 +1699,59 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "neco's family market|baby back pork ribs": {
+    "category": "meat",
+    "classified_at": "2026-12-30T20:09:31.567701+00:00",
+    "method": "gemini"
+  },
+  "neco's family market|boneless chicken breasts": {
+    "category": "meat",
+    "classified_at": "2026-12-30T20:09:31.567701+00:00",
+    "method": "gemini"
+  },
+  "neco's family market|boneless chuck roast": {
+    "category": "meat",
+    "classified_at": "2026-12-30T20:09:31.567701+00:00",
+    "method": "gemini"
+  },
+  "neco's family market|boneless chuck steaks": {
+    "category": "meat",
+    "classified_at": "2026-12-30T20:09:31.567701+00:00",
+    "method": "gemini"
+  },
   "neco's family market|butter quarters": {
     "category": "dairy_produce",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "neco's family market|cabbage": {
+    "category": "dairy_produce",
+    "classified_at": "2026-12-30T20:09:31.567701+00:00",
+    "method": "gemini"
+  },
+  "neco's family market|corned beef": {
+    "category": "meat",
+    "classified_at": "2026-12-30T20:09:31.567701+00:00",
+    "method": "gemini"
+  },
+  "neco's family market|crawfish tails": {
+    "category": "meat",
+    "classified_at": "2026-12-30T20:09:31.567701+00:00",
+    "method": "gemini"
+  },
+  "neco's family market|deli trays": {
+    "category": "meat",
+    "classified_at": "2026-12-30T20:09:31.567701+00:00",
+    "method": "gemini"
+  },
   "neco's family market|flour": {
     "category": "pantry",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "neco's family market|franks": {
+    "category": "meat",
+    "classified_at": "2026-12-30T20:09:31.567701+00:00",
     "method": "gemini"
   },
   "neco's family market|ground beef": {
@@ -1649,6 +1764,11 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "neco's family market|hass avocados": {
+    "category": "dairy_produce",
+    "classified_at": "2026-12-30T20:09:31.567701+00:00",
+    "method": "gemini"
+  },
   "neco's family market|large eggs": {
     "category": "dairy_produce",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
@@ -1657,6 +1777,11 @@
   "neco's family market|meatballs": {
     "category": "meat",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "neco's family market|no beans chili": {
+    "category": "pantry",
+    "classified_at": "2026-12-30T20:09:31.567701+00:00",
     "method": "gemini"
   },
   "neco's family market|pork chops": {
@@ -1674,6 +1799,11 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "neco's family market|roll & go deli trays": {
+    "category": "meat",
+    "classified_at": "2026-12-30T20:09:31.567701+00:00",
+    "method": "gemini"
+  },
   "neco's family market|rump roast": {
     "category": "meat",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
@@ -1682,6 +1812,16 @@
   "neco's family market|shrimp": {
     "category": "meat",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "neco's family market|sirloin pork chops": {
+    "category": "meat",
+    "classified_at": "2026-12-30T20:09:31.567701+00:00",
+    "method": "gemini"
+  },
+  "neco's family market|smoked bacon": {
+    "category": "meat",
+    "classified_at": "2026-12-30T20:09:31.567701+00:00",
     "method": "gemini"
   },
   "neco's family market|smoked ham": {
@@ -1819,6 +1959,11 @@
     "classified_at": "2026-12-24T19:28:39.981895+00:00",
     "method": "gemini"
   },
+  "ollie's bargain outlet|40 ct. gallon storage bags": {
+    "category": "household",
+    "classified_at": "2026-12-30T20:09:31.567701+00:00",
+    "method": "gemini"
+  },
   "ollie's bargain outlet|60 ct. tissue paper": {
     "category": "household",
     "classified_at": "2026-12-25T19:15:59.373735+00:00",
@@ -1839,9 +1984,19 @@
     "classified_at": "2026-12-24T19:28:39.981895+00:00",
     "method": "gemini"
   },
+  "ollie's bargain outlet|candy favorites": {
+    "category": "pantry",
+    "classified_at": "2026-12-30T20:09:31.567701+00:00",
+    "method": "gemini"
+  },
   "ollie's bargain outlet|ceramic bacon grease jars": {
     "category": "household",
     "classified_at": "2026-12-24T19:28:39.981895+00:00",
+    "method": "gemini"
+  },
+  "ollie's bargain outlet|cheez-it snap'd double cheese": {
+    "category": "pantry",
+    "classified_at": "2026-12-30T20:09:31.567701+00:00",
     "method": "gemini"
   },
   "ollie's bargain outlet|chefii 10-cup rice cooker": {
@@ -1862,6 +2017,21 @@
   "ollie's bargain outlet|del monte canned vegetables": {
     "category": "pantry",
     "classified_at": "2026-12-24T19:28:39.981895+00:00",
+    "method": "gemini"
+  },
+  "ollie's bargain outlet|dynamic aluminum roasting pan": {
+    "category": "household",
+    "classified_at": "2026-12-30T20:09:31.567701+00:00",
+    "method": "gemini"
+  },
+  "ollie's bargain outlet|dynamic freezer bags": {
+    "category": "household",
+    "classified_at": "2026-12-30T20:09:31.567701+00:00",
+    "method": "gemini"
+  },
+  "ollie's bargain outlet|dynamic zipper lock sandwich bags": {
+    "category": "household",
+    "classified_at": "2026-12-30T20:09:31.567701+00:00",
     "method": "gemini"
   },
   "ollie's bargain outlet|dyson v15 cordless vacuum": {
@@ -1909,9 +2079,19 @@
     "classified_at": "2026-12-24T19:28:39.981895+00:00",
     "method": "gemini"
   },
+  "ollie's bargain outlet|herr's chips & cheese curls": {
+    "category": "pantry",
+    "classified_at": "2026-12-30T20:09:31.567701+00:00",
+    "method": "gemini"
+  },
   "ollie's bargain outlet|holiday boxed cards": {
     "category": "other",
     "classified_at": "2026-12-25T19:15:59.373735+00:00",
+    "method": "gemini"
+  },
+  "ollie's bargain outlet|h\u00b7k anderson peanut butter pretzels": {
+    "category": "pantry",
+    "classified_at": "2026-12-30T20:09:31.567701+00:00",
     "method": "gemini"
   },
   "ollie's bargain outlet|martinson 24.2oz classic roast ground coffee": {
@@ -1942,6 +2122,11 @@
   "ollie's bargain outlet|plastic bowls": {
     "category": "household",
     "classified_at": "2026-12-24T19:28:39.981895+00:00",
+    "method": "gemini"
+  },
+  "ollie's bargain outlet|plastic bowls, plates, & tumblers": {
+    "category": "household",
+    "classified_at": "2026-12-30T20:09:31.567701+00:00",
     "method": "gemini"
   },
   "ollie's bargain outlet|plastic plates": {
@@ -1989,6 +2174,11 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "ollie's bargain outlet|welch's fruit snacks candy cane": {
+    "category": "pantry",
+    "classified_at": "2026-12-30T20:09:31.567701+00:00",
+    "method": "gemini"
+  },
   "ollie's bargain outlet|wrangler 2 pk. men's beanies": {
     "category": "other",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
@@ -2002,6 +2192,11 @@
   "ollie's bargain outlet|you may also find lined and women's fashion options": {
     "category": "other",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "ollie's bargain outlet|zero sugar coffee syrups": {
+    "category": "pantry",
+    "classified_at": "2026-12-30T20:09:31.567701+00:00",
     "method": "gemini"
   },
   "rouses markets|9/12 count louisiana shrimp": {
@@ -2279,6 +2474,11 @@
     "classified_at": "2026-12-27T18:25:27.050847+00:00",
     "method": "gemini"
   },
+  "target|in store -hot wheels nintendo mario kart rainbow road raceway track set 30 piece with 2 1:64 scale vehicles - target exclusive (target\u2026": {
+    "category": "other",
+    "classified_at": "2026-12-30T20:09:31.567701+00:00",
+    "method": "gemini"
+  },
   "target|jif peanut butter": {
     "category": "pantry",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
@@ -2347,6 +2547,11 @@
   "target|target circle: 10% off one qualifying storewide purchase (in-store or online)": {
     "category": "other",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "target|target circle: spend $50 on select home care products, get $15 target gc (valid thry 1/2/2027)": {
+    "category": "household",
+    "classified_at": "2026-12-30T20:09:31.567701+00:00",
     "method": "gemini"
   },
   "target|target in-store clearance amazfit active 2 round smartwatch ymmv $50": {

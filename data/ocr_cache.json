@@ -1,4 +1,305 @@
 {
+  "536c281c04606c56e278402c": {
+    "cached_at": "2026-12-30T20:09:21+00:00",
+    "method": "gemini_vision",
+    "structured_items": [
+      {
+        "department": "meat",
+        "item": "Sirloin Pork Chops",
+        "price": 1.19,
+        "unit": "lb"
+      },
+      {
+        "department": "meat",
+        "item": "Boneless Chuck Roast",
+        "price": 7.49,
+        "unit": "lb"
+      },
+      {
+        "department": "meat",
+        "item": "Corned Beef",
+        "price": 5.99,
+        "unit": "lb"
+      },
+      {
+        "department": "meat",
+        "item": "Corned Beef",
+        "price": 6.99,
+        "unit": "lb"
+      },
+      {
+        "department": "meat",
+        "item": "Boneless Chicken Breasts",
+        "price": 2.99,
+        "unit": "lb"
+      },
+      {
+        "department": "pantry",
+        "item": "Vegetables",
+        "price": 0.69,
+        "unit": "ea"
+      },
+      {
+        "department": "pantry",
+        "item": "Blackeye Peas or Flavor Infusion",
+        "price": 1.59,
+        "unit": "ea"
+      },
+      {
+        "department": "pantry",
+        "item": "HERDEZ Salsa Verde or Guacamole Salsa",
+        "price": 2.99,
+        "unit": "ea"
+      },
+      {
+        "department": "pantry",
+        "item": "No Beans Chili",
+        "price": 2.49,
+        "unit": "ea"
+      },
+      {
+        "department": "pantry",
+        "item": "Pasta",
+        "price": 2.59,
+        "unit": "ea"
+      },
+      {
+        "department": "pantry",
+        "item": "Coca-Cola Products",
+        "price": 5.99,
+        "unit": "ea"
+      },
+      {
+        "department": "meat",
+        "item": "Deli Trays",
+        "price": 10.99,
+        "unit": "pkg"
+      },
+      {
+        "department": "meat",
+        "item": "Roll & Go Deli Trays",
+        "price": 10.99,
+        "unit": "ea"
+      },
+      {
+        "department": "dairy_produce",
+        "item": "Iced Coffee, Creamer or Cold Foam",
+        "price": 3.59,
+        "unit": "ea"
+      },
+      {
+        "department": "dairy_produce",
+        "item": "Stick Margarine",
+        "price": 1.0,
+        "unit": "pkg"
+      },
+      {
+        "department": "dairy_produce",
+        "item": "Shredded, Sliced, Cube or Chunk Cheese",
+        "price": 1.69,
+        "unit": "pkg"
+      },
+      {
+        "department": "other",
+        "item": "Fruit or Cream Pies",
+        "price": 6.99,
+        "unit": "pkg"
+      },
+      {
+        "department": "other",
+        "item": "Snacks or Appetizers",
+        "price": 4.49,
+        "unit": "pkg"
+      },
+      {
+        "department": "other",
+        "item": "Pizza",
+        "price": 7.99,
+        "unit": "pkg"
+      },
+      {
+        "department": "dairy_produce",
+        "item": "Cabbage",
+        "price": 0.39,
+        "unit": "lb"
+      },
+      {
+        "department": "dairy_produce",
+        "item": "Hass Avocados",
+        "price": 0.69,
+        "unit": "ea"
+      },
+      {
+        "department": "pantry",
+        "item": "Blackeye Peas",
+        "price": 0.99,
+        "unit": "ea"
+      },
+      {
+        "department": "pantry",
+        "item": "Blackeye Peas",
+        "price": 0.99,
+        "unit": "ea"
+      },
+      {
+        "department": "pantry",
+        "item": "Chips",
+        "price": 2.99,
+        "unit": "ea"
+      },
+      {
+        "department": "pantry",
+        "item": "Red Bag Coffee",
+        "price": 11.99,
+        "unit": "ea"
+      },
+      {
+        "department": "pantry",
+        "item": "Barbecue Sauce",
+        "price": 1.59,
+        "unit": "ea"
+      },
+      {
+        "department": "pantry",
+        "item": "Rice",
+        "price": 3.39,
+        "unit": "ea"
+      },
+      {
+        "department": "pantry",
+        "item": "Pasta Sauce",
+        "price": 3.99,
+        "unit": "ea"
+      },
+      {
+        "department": "pantry",
+        "item": "Taco Dinner Kits",
+        "price": 2.99,
+        "unit": "ea"
+      },
+      {
+        "department": "pantry",
+        "item": "Seasoning Mix",
+        "price": 0.89,
+        "unit": "ea"
+      },
+      {
+        "department": "pantry",
+        "item": "Cake Mixes",
+        "price": 1.59,
+        "unit": "ea"
+      },
+      {
+        "department": "pantry",
+        "item": "Cake Frostings",
+        "price": 1.99,
+        "unit": "ea"
+      },
+      {
+        "department": "household",
+        "item": "Bath Tissue Paper Towels",
+        "price": 8.99,
+        "unit": "pkg"
+      },
+      {
+        "department": "dairy_produce",
+        "item": "Sour Cream",
+        "price": 2.69,
+        "unit": "ea"
+      },
+      {
+        "department": "pantry",
+        "item": "Tea",
+        "price": 2.99,
+        "unit": "ea"
+      },
+      {
+        "department": "dairy_produce",
+        "item": "Sour Cream Dip",
+        "price": 2.69,
+        "unit": "ea"
+      },
+      {
+        "department": "other",
+        "item": "Vegetables",
+        "price": 1.99,
+        "unit": "pkg"
+      },
+      {
+        "department": "meat",
+        "item": "Boneless Chuck Steaks",
+        "price": 8.49,
+        "unit": "lb"
+      },
+      {
+        "department": "meat",
+        "item": "Baby Back Pork Ribs",
+        "price": 2.99,
+        "unit": "lb"
+      },
+      {
+        "department": "meat",
+        "item": "Smoked Sausage",
+        "price": 3.49,
+        "unit": "pkg"
+      },
+      {
+        "department": "meat",
+        "item": "Smoked Bacon",
+        "price": 6.99,
+        "unit": "pkg"
+      },
+      {
+        "department": "meat",
+        "item": "Franks",
+        "price": 1.29,
+        "unit": "pkg"
+      },
+      {
+        "department": "meat",
+        "item": "Crawfish Tails",
+        "price": 10.99,
+        "unit": "pkg"
+      },
+      {
+        "department": "dairy_produce",
+        "item": "Apples",
+        "price": 1.59,
+        "unit": "lb"
+      },
+      {
+        "department": "dairy_produce",
+        "item": "Lemons",
+        "price": 0.33,
+        "unit": "ea"
+      },
+      {
+        "department": "dairy_produce",
+        "item": "Limes",
+        "price": 0.33,
+        "unit": "ea"
+      },
+      {
+        "department": "dairy_produce",
+        "item": "Red or Yellow Baby Potatoes",
+        "price": 2.99,
+        "unit": "ea"
+      },
+      {
+        "department": "pantry",
+        "item": "Creole Seasoning",
+        "price": 2.99,
+        "unit": "ea"
+      },
+      {
+        "department": "dairy_produce",
+        "item": "Cole Slaw",
+        "price": 1.99,
+        "unit": "pkg"
+      }
+    ],
+    "text": ""
+  },
   "910121f2ed1ea8886cbb3bf6": {
     "cached_at": "2026-12-19T16:08:41+00:00",
     "method": "gemini_vision",
