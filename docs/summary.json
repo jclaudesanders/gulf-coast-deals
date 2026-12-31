@@ -1,17 +1,17 @@
 {
-  "updated_at_cst": "2026-12-30 02:09 PM CST",
+  "updated_at_cst": "2026-12-31 02:29 PM CST",
   "gas": {
     "regular": {
-      "net_price": 2.69,
-      "pump_price": 2.79,
-      "station": "Exxon",
+      "net_price": 2.708,
+      "pump_price": 2.85,
+      "station": "Sam's Club",
       "city": "Gulfport",
       "zip": "39503",
-      "reward_note": "Walmart+ -10c"
+      "reward_note": "Sam's MC 5%"
     },
     "diesel": {
-      "net_price": 3.83,
-      "pump_price": 3.83,
+      "net_price": 3.75,
+      "pump_price": 3.75,
       "station": "Murphy Express",
       "city": "Pascagoula",
       "zip": "39581",
@@ -20,27 +20,27 @@
   },
   "top_deals": [
     {
-      "title": "Seasonal Decor and other Holiday Christmas items 75% off",
+      "title": "KONG Holiday Plush Dog toys $2.99 (75% off)",
       "store": "Walmart",
-      "price": null,
+      "price": 2.99,
       "discount_pct": 75.0,
-      "url": "https://www.walmart.com/search?q=Seasonal+Decor+and+other+Holiday+Christmas+items+75%25+off"
+      "url": "https://www.walmart.com/search?q=KONG+Holiday+Plush+Dog+toys+%2875%25+off%29"
     },
     {
-      "title": "Target Circle: Spend $50 on Select Home Care Products, Get $15 Target GC (Valid thry 1/2/2027)",
+      "title": "70% off Christmas clearance (select toys incl)",
       "store": "Target",
-      "price": 15.0,
+      "price": null,
       "discount_pct": 70.0,
-      "url": "https://www.target.com/s?searchTerm=Target+Circle%3A+Spend+on+Select+Home+Care+Products%2C+Get+Target"
+      "url": "https://www.target.com/s?searchTerm=70%25+off+Christmas+clearance+%28select+toys+incl%29"
     },
     {
-      "title": "[Sam's Club] Barbie Dream Land Beach Boardwalk Buildup (2 Dolls) - $19.69 + Free Ship Plus $50+",
-      "store": "Sam's Club",
-      "price": 19.69,
-      "discount_pct": 54.0,
-      "url": "https://www.samsclub.com/s/%5BSam%27s%20Club%5D%20Barbie%20Dream%20Land%20Beach%20Boardwalk%20Buildup%20%282%20Dolls%29"
+      "title": "Harry Potter bedding 70% off clearance",
+      "store": "Target",
+      "price": null,
+      "discount_pct": 70.0,
+      "url": "https://www.target.com/s?searchTerm=Harry+Potter+bedding+70%25+off+clearance"
     }
   ],
   "azure_cutoff": "2026-12-23",
-  "total_deals": 146
+  "total_deals": 179
 }

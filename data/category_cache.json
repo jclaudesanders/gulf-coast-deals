@@ -554,6 +554,11 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "best buy|drop cstm80 tkl wired mechanical keyboard, prism": {
+    "category": "other",
+    "classified_at": "2026-12-31T20:29:00.185570+00:00",
+    "method": "gemini"
+  },
   "best buy|insignia - matte pla 1.75mm filament - matte black": {
     "category": "other",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
@@ -919,6 +924,11 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "greer's cashsaver|boneless new york strip steaks": {
+    "category": "meat",
+    "classified_at": "2026-12-31T20:29:00.185570+00:00",
+    "method": "gemini"
+  },
   "greer's cashsaver|boneless rib eye steaks": {
     "category": "meat",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
@@ -929,6 +939,31 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "greer's cashsaver|bryant's smoked sausage": {
+    "category": "meat",
+    "classified_at": "2026-12-31T20:29:00.185570+00:00",
+    "method": "gemini"
+  },
+  "greer's cashsaver|chicken wings": {
+    "category": "meat",
+    "classified_at": "2026-12-31T20:29:00.185570+00:00",
+    "method": "gemini"
+  },
+  "greer's cashsaver|cook's brut champagne": {
+    "category": "pantry",
+    "classified_at": "2026-12-31T20:29:00.185570+00:00",
+    "method": "gemini"
+  },
+  "greer's cashsaver|fresh sliced tender pork steaks or country style pork finger ribs": {
+    "category": "meat",
+    "classified_at": "2026-12-31T20:29:00.185570+00:00",
+    "method": "gemini"
+  },
+  "greer's cashsaver|green haas avocados": {
+    "category": "dairy_produce",
+    "classified_at": "2026-12-31T20:29:00.185570+00:00",
+    "method": "gemini"
+  },
   "greer's cashsaver|hormel black label premium hickory smoked bacon": {
     "category": "meat",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
@@ -937,6 +972,11 @@
   "greer's cashsaver|hormel premium hickory smoked spiral sliced half ham": {
     "category": "meat",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "greer's cashsaver|kings hickory smoked sliced bacon": {
+    "category": "meat",
+    "classified_at": "2026-12-31T20:29:00.185570+00:00",
     "method": "gemini"
   },
   "greer's cashsaver|land o lakes butter quarters": {
@@ -959,6 +999,16 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "greer's cashsaver|nature's own perfectly crafted hot dog or hamburger buns": {
+    "category": "pantry",
+    "classified_at": "2026-12-31T20:29:00.185570+00:00",
+    "method": "gemini"
+  },
+  "greer's cashsaver|smithfield sausage patties or links": {
+    "category": "meat",
+    "classified_at": "2026-12-31T20:29:00.185570+00:00",
+    "method": "gemini"
+  },
   "greer's cashsaver|sugardale supertrim hickory smoked half butt ham, sugardale supertrim hickory smoked half shank ham": {
     "category": "meat",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
@@ -969,9 +1019,19 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "greer's cashsaver|t-bone steaks": {
+    "category": "meat",
+    "classified_at": "2026-12-31T20:29:00.185570+00:00",
+    "method": "gemini"
+  },
   "greer's cashsaver|taylor farms veggie tray with bacon ranch dip": {
     "category": "dairy_produce",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "greer's cashsaver|tender whole boston butt": {
+    "category": "meat",
+    "classified_at": "2026-12-31T20:29:00.185570+00:00",
     "method": "gemini"
   },
   "harbor freight|inside track club members save 30% off all items $20 and under": {
@@ -1064,9 +1124,24 @@
     "classified_at": "2026-12-20T17:40:01.528371+00:00",
     "method": "gemini"
   },
+  "home depot|anvil 18-pieces homeowner's tool set includes tool bag": {
+    "category": "tools",
+    "classified_at": "2026-12-31T20:29:00.185570+00:00",
+    "method": "gemini"
+  },
   "home depot|anvil 19-piece 3/8 in. drive pear head ratchet and socket set": {
     "category": "tools",
     "classified_at": "2026-12-20T17:40:01.528371+00:00",
+    "method": "gemini"
+  },
+  "home depot|anvil 27-pieces kitchen drawer tool kit with case": {
+    "category": "tools",
+    "classified_at": "2026-12-31T20:29:00.185570+00:00",
+    "method": "gemini"
+  },
+  "home depot|best value socket and bits set (24-piece)": {
+    "category": "tools",
+    "classified_at": "2026-12-31T20:29:00.185570+00:00",
     "method": "gemini"
   },
   "home depot|blink mini 2k+ (newest model)-plug-in security camera-2k video resolution, enhanced audio, motion detection-(white)": {
@@ -1074,9 +1149,19 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "home depot|bounty white, select-a-size paper towel roll (12 double rolls)": {
+    "category": "household",
+    "classified_at": "2026-12-31T20:29:00.185570+00:00",
+    "method": "gemini"
+  },
   "home depot|christmas merchandise 75% off": {
     "category": "other",
     "classified_at": "2026-12-23T19:31:22.367470+00:00",
+    "method": "gemini"
+  },
+  "home depot|clorox 75-count crisp lemon and fresh scent bleach free disinfecting cleaning wipes (3-pack)": {
+    "category": "household",
+    "classified_at": "2026-12-31T20:29:00.185570+00:00",
     "method": "gemini"
   },
   "home depot|dewalt 20v max cordless pipe deburring tool (tool-only) $99.50 @homedepot": {
@@ -1087,6 +1172,21 @@
   "home depot|ecosmart 60-watt equivalent smart a19 e26 base color changing cec led light bulb with voice control (4-bulb)\u2026": {
     "category": "household",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "home depot|fabuloso 169 oz. lavender 2x concentrated all purpose cleaner and floor cleaner": {
+    "category": "household",
+    "classified_at": "2026-12-31T20:29:00.185570+00:00",
+    "method": "gemini"
+  },
+  "home depot|hampton bay 1-light black warehouse pendant hanging light with metal shade": {
+    "category": "household",
+    "classified_at": "2026-12-31T20:29:00.185570+00:00",
+    "method": "gemini"
+  },
+  "home depot|hdx 16 in. x 16 in. multi-purpose microfiber towel (48-pack)": {
+    "category": "household",
+    "classified_at": "2026-12-31T20:29:00.185570+00:00",
     "method": "gemini"
   },
   "home depot|hdx 2.5 qt. tough storage bin tote in black with red lid": {
@@ -1169,6 +1269,11 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "home depot|husky 52-piece homeowner's tool kit": {
+    "category": "tools",
+    "classified_at": "2026-12-31T20:29:00.185570+00:00",
+    "method": "gemini"
+  },
   "home depot|husky sae/metric long arm hex key set (26-piece)": {
     "category": "tools",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
@@ -1177,6 +1282,16 @@
   "home depot|in store husky torx screwdriver set (5-piece) $4.24": {
     "category": "tools",
     "classified_at": "2026-12-28T23:17:51.437576+00:00",
+    "method": "gemini"
+  },
+  "home depot|kichler erta 24 in. 3-light champagne bronze bathroom vanity light with clear glass shades": {
+    "category": "household",
+    "classified_at": "2026-12-31T20:29:00.185570+00:00",
+    "method": "gemini"
+  },
+  "home depot|levolor custom premium 9/16 inch light filtering cellular shades": {
+    "category": "household",
+    "classified_at": "2026-12-31T20:29:00.185570+00:00",
     "method": "gemini"
   },
   "home depot|link wall shelving starter kit w/ (2) 16in. wall rail, (1) 21in. solid shelf, (1) reversible j hook, (2) 2-in-1 endcaps": {
@@ -1242,6 +1357,11 @@
   "home depot|ryobi one+ 18v cordless high pressure inflator (tool only)": {
     "category": "tools",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "home depot|ryobi one+ 18v cordless vortex power scrubber (tool only)": {
+    "category": "tools",
+    "classified_at": "2026-12-31T20:29:00.185570+00:00",
     "method": "gemini"
   },
   "home depot|ryobi rechargeable tire inflator": {
@@ -1462,6 +1582,11 @@
   "lowe's|all purpose floor cleaner": {
     "category": "household",
     "classified_at": "2026-12-24T19:28:39.981895+00:00",
+    "method": "gemini"
+  },
+  "lowe's|black heavy-duty 27-gallon storage tote with latching lid": {
+    "category": "household",
+    "classified_at": "2026-12-31T20:29:00.185570+00:00",
     "method": "gemini"
   },
   "lowe's|blue 6-in-1 screwdriver": {
@@ -2199,9 +2324,39 @@
     "classified_at": "2026-12-30T20:09:31.567701+00:00",
     "method": "gemini"
   },
+  "rouses markets|16/20 count louisiana shrimp": {
+    "category": "meat",
+    "classified_at": "2026-12-31T20:29:00.185570+00:00",
+    "method": "gemini"
+  },
+  "rouses markets|21/35 count peeled & deveined louisiana shrimp": {
+    "category": "meat",
+    "classified_at": "2026-12-31T20:29:00.185570+00:00",
+    "method": "gemini"
+  },
   "rouses markets|9/12 count louisiana shrimp": {
     "category": "meat",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "rouses markets|93% lean ground beef": {
+    "category": "meat",
+    "classified_at": "2026-12-31T20:29:00.185570+00:00",
+    "method": "gemini"
+  },
+  "rouses markets|ball park hamburger or hot dog buns": {
+    "category": "pantry",
+    "classified_at": "2026-12-31T20:29:00.185570+00:00",
+    "method": "gemini"
+  },
+  "rouses markets|bell & evans boneless skinless chicken tenders": {
+    "category": "meat",
+    "classified_at": "2026-12-31T20:29:00.185570+00:00",
+    "method": "gemini"
+  },
+  "rouses markets|ben's original rice": {
+    "category": "pantry",
+    "classified_at": "2026-12-31T20:29:00.185570+00:00",
     "method": "gemini"
   },
   "rouses markets|best choice brown or powdered sugar": {
@@ -2214,6 +2369,11 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "rouses markets|boar's head bacon or sausage": {
+    "category": "meat",
+    "classified_at": "2026-12-31T20:29:00.185570+00:00",
+    "method": "gemini"
+  },
   "rouses markets|boneless sirloin tip roast": {
     "category": "meat",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
@@ -2222,6 +2382,11 @@
   "rouses markets|boston butt pork roast": {
     "category": "meat",
     "classified_at": "2026-12-26T17:59:07.326721+00:00",
+    "method": "gemini"
+  },
+  "rouses markets|bush's best beans": {
+    "category": "pantry",
+    "classified_at": "2026-12-31T20:29:00.185570+00:00",
     "method": "gemini"
   },
   "rouses markets|butterball 85% lean ground turkey": {
@@ -2244,6 +2409,21 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "rouses markets|chairman's reserve boneless stew meat or cubed steak": {
+    "category": "meat",
+    "classified_at": "2026-12-31T20:29:00.185570+00:00",
+    "method": "gemini"
+  },
+  "rouses markets|chairman's reserve boneless top round roast or london broil steak": {
+    "category": "meat",
+    "classified_at": "2026-12-31T20:29:00.185570+00:00",
+    "method": "gemini"
+  },
+  "rouses markets|chicken leg quarters": {
+    "category": "meat",
+    "classified_at": "2026-12-31T20:29:00.185570+00:00",
+    "method": "gemini"
+  },
   "rouses markets|chicken wings": {
     "category": "meat",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
@@ -2254,9 +2434,24 @@
     "classified_at": "2026-12-26T17:59:07.326721+00:00",
     "method": "gemini"
   },
+  "rouses markets|chisesi seasoned ham": {
+    "category": "meat",
+    "classified_at": "2026-12-31T20:29:00.185570+00:00",
+    "method": "gemini"
+  },
   "rouses markets|conecuh smoked sausage": {
     "category": "meat",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "rouses markets|durham ellis pumpkin seeds": {
+    "category": "pantry",
+    "classified_at": "2026-12-31T20:29:00.185570+00:00",
+    "method": "gemini"
+  },
+  "rouses markets|earth balance buttery spread": {
+    "category": "dairy_produce",
+    "classified_at": "2026-12-31T20:29:00.185570+00:00",
     "method": "gemini"
   },
   "rouses markets|fried chicken tenders": {
@@ -2267,6 +2462,16 @@
   "rouses markets|green beans": {
     "category": "dairy_produce",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "rouses markets|hampton farms peanuts": {
+    "category": "pantry",
+    "classified_at": "2026-12-31T20:29:00.185570+00:00",
+    "method": "gemini"
+  },
+  "rouses markets|hormel chili no beans": {
+    "category": "pantry",
+    "classified_at": "2026-12-31T20:29:00.185570+00:00",
     "method": "gemini"
   },
   "rouses markets|hormel cure 81 spiral sliced ham": {
@@ -2284,9 +2489,19 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "rouses markets|lil butcher shoppe smoked sausage": {
+    "category": "meat",
+    "classified_at": "2026-12-31T20:29:00.185570+00:00",
+    "method": "gemini"
+  },
   "rouses markets|manda diced smoked ham for seasoning": {
     "category": "meat",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "rouses markets|oats overnight shake": {
+    "category": "pantry",
+    "classified_at": "2026-12-31T20:29:00.185570+00:00",
     "method": "gemini"
   },
   "rouses markets|pillsbury all purpose or self rising flour": {
@@ -2319,6 +2534,26 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "rouses markets|saucy spoon baked beans": {
+    "category": "pantry",
+    "classified_at": "2026-12-31T20:29:00.185570+00:00",
+    "method": "gemini"
+  },
+  "rouses markets|shamrock rockin' protein shake": {
+    "category": "pantry",
+    "classified_at": "2026-12-31T20:29:00.185570+00:00",
+    "method": "gemini"
+  },
+  "rouses markets|smucker's organic peanut butter": {
+    "category": "pantry",
+    "classified_at": "2026-12-31T20:29:00.185570+00:00",
+    "method": "gemini"
+  },
+  "rouses markets|st. louis style pork ribs": {
+    "category": "meat",
+    "classified_at": "2026-12-31T20:29:00.185570+00:00",
+    "method": "gemini"
+  },
   "rouses markets|sugardale butt portion smoked ham": {
     "category": "meat",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
@@ -2342,6 +2577,11 @@
   "rouses markets|teriyaki chicken & fried rice bowl": {
     "category": "pantry",
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
+    "method": "gemini"
+  },
+  "rouses markets|thomas foods 80% lean grass fed ground beef": {
+    "category": "meat",
+    "classified_at": "2026-12-31T20:29:00.185570+00:00",
     "method": "gemini"
   },
   "rouses markets|vital farms pasture raised large eggs": {
@@ -2434,9 +2674,19 @@
     "classified_at": "2026-12-20T17:40:01.528371+00:00",
     "method": "gemini"
   },
+  "target|70% off christmas clearance (select toys incl)": {
+    "category": "other",
+    "classified_at": "2026-12-31T20:29:00.185570+00:00",
+    "method": "gemini"
+  },
   "target|boots & barkley steak plush dog toy": {
     "category": "other",
     "classified_at": "2026-12-27T18:25:27.050847+00:00",
+    "method": "gemini"
+  },
+  "target|caraway home 12pc cookware box set blue (in store - ymmv)": {
+    "category": "household",
+    "classified_at": "2026-12-31T20:29:00.185570+00:00",
     "method": "gemini"
   },
   "target|cyberpunk 2077 switch 2 $35 - vymmv": {
@@ -2472,6 +2722,11 @@
   "target|greenies 9.75-oz. chicken flavor dental cat treats": {
     "category": "pantry",
     "classified_at": "2026-12-27T18:25:27.050847+00:00",
+    "method": "gemini"
+  },
+  "target|harry potter bedding 70% off clearance": {
+    "category": "household",
+    "classified_at": "2026-12-31T20:29:00.185570+00:00",
     "method": "gemini"
   },
   "target|in store -hot wheels nintendo mario kart rainbow road raceway track set 30 piece with 2 1:64 scale vehicles - target exclusive (target\u2026": {
@@ -2767,6 +3022,11 @@
   "walmart|holiday time 22.4\" paint-it-yourself blow mold snowman nutcracker head $12.49 + free shipping w/ walmart+ or on $35+": {
     "category": "other",
     "classified_at": "2026-12-29T20:42:21.469811+00:00",
+    "method": "gemini"
+  },
+  "walmart|kong holiday plush dog toys $2.99 (75% off)": {
+    "category": "other",
+    "classified_at": "2026-12-31T20:29:00.185570+00:00",
     "method": "gemini"
   },
   "walmart|lego city rides \u2013 construction loader 60483 $6.59 + free shipping for prime or $35": {
