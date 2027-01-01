@@ -1,5 +1,5 @@
 {
-  "updated_at_cst": "2026-12-31 02:29 PM CST",
+  "updated_at_cst": "2027-01-01 02:45 PM CST",
   "gas": {
     "regular": {
       "net_price": 2.708,
@@ -10,8 +10,8 @@
       "reward_note": "Sam's MC 5%"
     },
     "diesel": {
-      "net_price": 3.75,
-      "pump_price": 3.75,
+      "net_price": 3.71,
+      "pump_price": 3.71,
       "station": "Murphy Express",
       "city": "Pascagoula",
       "zip": "39581",
@@ -20,11 +20,11 @@
   },
   "top_deals": [
     {
-      "title": "KONG Holiday Plush Dog toys $2.99 (75% off)",
+      "title": "Ozark Trail Men's Fleece Neck Gaiter $5.59 + Free Shipping w/ Walmart+ or on $35+",
       "store": "Walmart",
-      "price": 2.99,
-      "discount_pct": 75.0,
-      "url": "https://www.walmart.com/search?q=KONG+Holiday+Plush+Dog+toys+%2875%25+off%29"
+      "price": 5.59,
+      "discount_pct": 84.0,
+      "url": "https://www.walmart.com/search?q=Ozark+Trail+Men%27s+Fleece+Neck+Gaiter+%2B+Free+Shipping+w%2F+Walmart%2B"
     },
     {
       "title": "70% off Christmas clearance (select toys incl)",
@@ -42,5 +42,5 @@
     }
   ],
   "azure_cutoff": "2026-12-23",
-  "total_deals": 179
+  "total_deals": 178
 }
