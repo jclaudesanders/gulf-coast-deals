@@ -1304,6 +1304,11 @@
     "classified_at": "2026-12-20T17:40:01.528371+00:00",
     "method": "gemini"
   },
+  "home depot|locations: 5-pc ryobi quick clip driving set $1.95 + free s&h": {
+    "category": "tools",
+    "classified_at": "2027-01-02T18:55:20.251152+00:00",
+    "method": "gemini"
+  },
   "home depot|m18 18-volt 5.0 ah lithium-ion xc extended capacity battery pack": {
     "category": "tools",
     "classified_at": "2026-12-27T18:25:27.050847+00:00",
@@ -2594,6 +2599,11 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "sam's club|4-pack 14.1-oz member's mark shortbread tins & more after-christmas clearance @ sam's club from $3.81": {
+    "category": "pantry",
+    "classified_at": "2027-01-02T18:55:20.251152+00:00",
+    "method": "gemini"
+  },
   "sam's club|[sam's club] barbie dream land beach boardwalk buildup (2 dolls) - $19.69 + free ship plus $50+": {
     "category": "other",
     "classified_at": "2026-12-26T17:59:07.326721+00:00",
@@ -2804,6 +2814,11 @@
     "classified_at": "2026-12-19T16:08:50.826308+00:00",
     "method": "gemini"
   },
+  "target|target board & card games: buy one, get one 50% off": {
+    "category": "other",
+    "classified_at": "2027-01-02T18:55:20.251152+00:00",
+    "method": "gemini"
+  },
   "target|target christmas clearance: 4-pack stocking holders $21, 2-pack tree hand towels $6, gift bags from $1.80 & more": {
     "category": "other",
     "classified_at": "2026-12-27T18:25:27.050847+00:00",
@@ -2947,6 +2962,11 @@
   "walmart|(open box) nanoleaf 4d screen mirror camera & smart lightstrip kit for tvs and monitors up to 65\u201d $21": {
     "category": "other",
     "classified_at": "2026-12-21T21:36:05.107996+00:00",
+    "method": "gemini"
+  },
+  "walmart|1-gallon prestone windshield washer fluid & de-icer $4.45": {
+    "category": "auto",
+    "classified_at": "2027-01-02T18:55:20.251152+00:00",
     "method": "gemini"
   },
   "walmart|1872-pc lego icons back to the future time machine building set + $60 wm cash $170 + free s&h": {
@@ -3122,6 +3142,11 @@
   "walmart|scenario large tote handbag (brown or black) $10.38 + free shipping w/ walmart+ or on $35+": {
     "category": "other",
     "classified_at": "2026-12-21T21:36:05.107996+00:00",
+    "method": "gemini"
+  },
+  "walmart|scenario women's scoop neck rib knit midi dress (various colors) from $5.05 + free shipping w/ walmart+ or on $35+": {
+    "category": "other",
+    "classified_at": "2027-01-02T18:55:20.251152+00:00",
     "method": "gemini"
   },
   "walmart|scenario women's tops clearance $4.41+": {
